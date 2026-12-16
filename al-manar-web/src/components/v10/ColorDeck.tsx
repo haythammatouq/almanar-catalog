@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Locale } from "@/i18n/config";
 import { v10 } from "@/content/v10";
 import { hexToRgb, luminance, palette, searchPalette } from "@/content/palette";
@@ -22,6 +22,47 @@ export function ColorDeck({ locale: l, compact = false }: { locale: Locale; comp
   const [family, setFamily] = useState<string | "all">(paint.family);
   const [query, setQuery] = useState("");
   const [copied, setCopied] = useState(false);
+  const fams = useRef<HTMLDivElement>(null);
+  const [ends, setEnds] = useState({ prev: false, next: false });
+
+  // The family row scrolls sideways: swipe, arrows, or a mouse wheel. Arrows show only where there is more.
+  useEffect(() => {
+    const el = fams.current;
+    if (!el) return;
+    const update = () => {
+      const off = Math.abs(el.scrollLeft), max = el.scrollWidth - el.clientWidth;   // RTL scrollLeft runs negative
+      setEnds({ prev: off > 2, next: off < max - 2 });
+    };
+    const wheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || el.scrollWidth <= el.clientWidth) return;
+      const rtl = getComputedStyle(el).direction === "rtl";
+      const off = Math.abs(el.scrollLeft), max = el.scrollWidth - el.clientWidth;
+      if ((e.deltaY > 0 && off >= max - 1) || (e.deltaY < 0 && off <= 1)) return;   // at an end: let the page scroll
+      e.preventDefault();
+      el.scrollLeft += rtl ? -e.deltaY : e.deltaY;
+    };
+    update();
+    el.addEventListener("scroll", update, { passive: true });
+    el.addEventListener("wheel", wheel, { passive: false });
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => { el.removeEventListener("scroll", update); el.removeEventListener("wheel", wheel); ro.disconnect(); };
+  }, []);
+
+  // keep the chosen family in view
+  useEffect(() => {
+    const el = fams.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!el || !fams.current) return;
+    const row = fams.current, r = row.getBoundingClientRect(), b = el.getBoundingClientRect();
+    if (b.left < r.left + 40 || b.right > r.right - 40) row.scrollBy({ left: b.left + b.width / 2 - (r.left + r.width / 2), behavior: "smooth" });
+  }, [family, query]);
+
+  const page = (dir: 1 | -1) => {
+    const el = fams.current;
+    if (!el) return;
+    const rtl = getComputedStyle(el).direction === "rtl";
+    el.scrollBy({ left: dir * (rtl ? -1 : 1) * el.clientWidth * 0.75, behavior: "smooth" });
+  };
 
   const list = useMemo(() => {
     if (query.trim()) return searchPalette(query);
@@ -51,7 +92,11 @@ export function ColorDeck({ locale: l, compact = false }: { locale: Locale; comp
         </div>
       )}
 
-      <div className="deck__fams" role="group" aria-label={D.families[l]}>
+      <div className="deck__famsbar" data-prev={ends.prev || undefined} data-next={ends.next || undefined}>
+      <button type="button" className="deck__arrow deck__arrow--prev" aria-label={D.prev[l]} onClick={() => page(-1)} tabIndex={ends.prev ? 0 : -1} aria-hidden={!ends.prev}>
+        <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="m12 4-6 6 6 6" /></svg>
+      </button>
+      <div ref={fams} className="deck__fams" role="group" aria-label={D.families[l]}>
         {!compact && (
           <button type="button" className="deck__fam" aria-pressed={!query && family === "all"} onClick={() => { setQuery(""); setFamily("all"); }}>
             <span className="deck__strip deck__strip--all" aria-hidden="true" />
@@ -70,6 +115,10 @@ export function ColorDeck({ locale: l, compact = false }: { locale: Locale; comp
             {f.name[l]}
           </button>
         ))}
+      </div>
+      <button type="button" className="deck__arrow deck__arrow--next" aria-label={D.next[l]} onClick={() => page(1)} tabIndex={ends.next ? 0 : -1} aria-hidden={!ends.next}>
+        <svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="m8 4 6 6-6 6" /></svg>
+      </button>
       </div>
 
       {list.length === 0 ? (

@@ -74,6 +74,8 @@ export const v10 = {
       families: { ar: "عائلات الألوان", en: "Colour families" } satisfies L10n,
       colors: { ar: "الألوان", en: "Colours" } satisfies L10n,
       all: { ar: "الكل", en: "All" } satisfies L10n,
+      prev: { ar: "العائلات السابقة", en: "Previous families" } satisfies L10n,
+      next: { ar: "المزيد من العائلات", en: "More families" } satisfies L10n,
       results: { ar: (n: number) => `${n} من 120 لونًا`, en: (n: number) => `${n} of 120 colours` },
       empty: { ar: "لا يوجد لون بهذا الاسم أو الكود.", en: "No colour matches that name or code." } satisfies L10n,
       selected: { ar: "اللون المختار", en: "Selected colour" } satisfies L10n,

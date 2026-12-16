@@ -49,6 +49,7 @@ export function Pour({ locale, children }: { locale: Locale; children: ReactNode
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
+      new Image().src = asset("/media/v10/office.webp");   // the backdrop the live scene swaps to
       import("./pourScene").then(({ createPourScene }) => {
         if (cancelled) return;
         scene.current = createPourScene(cv, {
@@ -58,7 +59,7 @@ export function Pour({ locale, children }: { locale: Locale; children: ReactNode
         });
         unsub = subscribePaint(() => scene.current?.setColor(getPaint().hex));
       }).catch(() => setLive(false));
-    }, { rootMargin: "60% 0px" });
+    }, { rootMargin: "250% 0px" });   // start early: the pail should be live before the visitor arrives
     io.observe(cv);
     return () => { cancelled = true; io.disconnect(); unsub(); scene.current?.dispose(); scene.current = null; };
   }, []);

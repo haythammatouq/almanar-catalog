@@ -168,11 +168,14 @@ html[lang="ar"] .v-line:nth-child(2) > span {
    so the three.js camera (a copy of the Blender camera) lines up with the desk in the image */
 .v-craft__frame {
   position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius);
-  background: #b9ad9c var(--img-office) center / 100% 100% no-repeat;
+  /* until the live scene is ready (slow phone networks, no WebGL) a still of the same shot shows the pail
+     standing on the desk; once live, the backdrop is the empty office and the pail is the 3D one */
+  background: #b9ad9c var(--img-pour-poster) center / 100% 100% no-repeat;
   box-shadow: 0 40px 80px -40px rgb(0 0 0 / 0.55);
 }
 .v-craft__frame > canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease; }
-.v-craft__frame[data-live="true"] > canvas { opacity: 1; }
+.v-craft__frame[data-live="true"] { background-image: var(--img-office); }
+.v-craft__frame[data-live="true"] > canvas { opacity: 1; transition: none; }
 .v-craft__pick { margin-top: var(--space-6); font-family: var(--font-display); font-size: var(--step-1); color: var(--c-heading); }
 .v-craft__window::before {
   content: ""; position: absolute; inset: -18% -12%; z-index: -1; pointer-events: none;
@@ -304,7 +307,29 @@ html[lang="en"] .v-light__title { font-style: italic; font-weight: 400; line-hei
 .deck__search input:focus-visible { outline: none; }
 .deck__search:focus-within { border-color: var(--c-gold); }
 .deck__count { font-size: var(--step--2); color: var(--c-muted); white-space: nowrap; }
-.deck__fams { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; padding-block: 2px; }
+/* the family row scrolls sideways; arrows and soft edges appear only on the side that has more */
+.deck__famsbar { position: relative; min-width: 0; }
+.deck__fams { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; padding-block: 2px; scroll-snap-type: x proximity; overscroll-behavior-x: contain; }
+.deck__fams > * { scroll-snap-align: start; }
+.deck__famsbar::before, .deck__famsbar::after {
+  content: ""; position: absolute; inset-block: 0; width: 3.5rem; pointer-events: none; z-index: 1; opacity: 0; transition: opacity 0.25s ease;
+}
+.deck__famsbar::before { inset-inline-start: 0; background: linear-gradient(to var(--to-start), var(--c-bg) 35%, transparent); }
+.deck__famsbar::after { inset-inline-end: 0; background: linear-gradient(to var(--to-end), var(--c-bg) 35%, transparent); }
+.deck__famsbar { --to-start: left; --to-end: right; }
+html[dir="rtl"] .deck__famsbar { --to-start: right; --to-end: left; }
+.deck__famsbar[data-prev]::before, .deck__famsbar[data-next]::after { opacity: 1; }
+.deck__arrow {
+  position: absolute; inset-block-start: 50%; translate: 0 -50%; z-index: 2; display: grid; place-items: center;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--c-gold-line); background: var(--c-surface); color: var(--c-heading);
+  box-shadow: 0 6px 18px -8px rgb(0 0 0 / 0.5); cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.25s ease, border-color 0.2s ease;
+}
+.deck__arrow:hover, .deck__arrow:focus-visible { border-color: var(--c-gold); }
+.deck__arrow svg { width: 1.1rem; height: 1.1rem; }
+html[dir="rtl"] .deck__arrow svg { scale: -1 1; }
+.deck__arrow--prev { inset-inline-start: -0.25rem; }
+.deck__arrow--next { inset-inline-end: -0.25rem; }
+.deck__famsbar[data-prev] .deck__arrow--prev, .deck__famsbar[data-next] .deck__arrow--next { opacity: 1; pointer-events: auto; }
 .deck__fams::-webkit-scrollbar { display: none; }
 .deck__fam {
   flex: none; display: inline-grid; gap: 0.35rem; justify-items: start; padding: 0.5rem 0.7rem 0.55rem; min-width: 7.5rem;
