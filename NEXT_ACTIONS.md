@@ -51,3 +51,11 @@ In priority order. Read `CLAUDE.md` and `PROJECT_STATUS.md` first. Current work:
 3. **Performance pass:** Lighthouse and a DevTools trace on the production build, desktop and mobile emulation.
 4. **QA not yet covered:** Safari, Firefox, tablets, 2560 px and 4K screens, real phones.
 5. **Inner pages (`/about`, `/products`, …)** still use the V5 layout with aliased tokens. They are no longer linked from the V7 navigation; restyle or remove them once the client decides.
+
+## Public preview on GitHub Pages (2026-12-16)
+- Live: https://haythammatouq.github.io/almanar-catalog/ — repo `haythammatouq/almanar-catalog` (public), remote `github`.
+- The client confirmed the KM Paints / Vinyl Silk pack design is theirs and approved public use (2026-12-16).
+- GitHub `main` is a clean snapshot without `Reference_Assets/` (never published). `.github/workflows/pages.yml` rebuilds and deploys on each push (`al-manar-web/scripts/build-pages.mjs`: static export under `/almanar-catalog`).
+- To publish an update, commit locally, then run from the repo root (Git Bash):
+  `export GIT_INDEX_FILE=.git/publish-index; git read-tree HEAD; git rm -r -q --cached Reference_Assets; T=$(git write-tree); unset GIT_INDEX_FILE; rm .git/publish-index; git fetch github; C=$(git commit-tree $T -p github/main -m "Update site"); git push github $C:refs/heads/main`
+- The preview is `noindex`. Products: production shows no products until real ones are added (fixtures are dev-only).

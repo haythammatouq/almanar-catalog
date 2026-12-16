@@ -160,7 +160,7 @@ html[lang="ar"] .v-line:nth-child(2) > span {
 @media (max-width: 899px) { .v-origin__grid { grid-template-columns: 1fr; } .v-origin__text { grid-column: 1; } }
 
 /* ------------------------------------------------------------ 02 craft: the lit window */
-.v-craft { position: relative; height: 270vh; }
+.v-craft { position: relative; height: 175vh; }
 .v-craft__sticky { position: sticky; top: 0; height: 100svh; display: grid; align-items: center; overflow: hidden; }
 .v-craft__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); align-items: center; }
 .v-craft__window { position: relative; margin: 0; }
@@ -180,9 +180,21 @@ html[lang="ar"] .v-line:nth-child(2) > span {
 }
 .v-craft__window figcaption { margin-top: var(--space-3); font-size: var(--step--2); color: var(--c-muted); }
 @media (max-width: 899px) {
-  .v-craft { height: 210vh; }
-  .v-craft__grid { grid-template-columns: 1fr; gap: var(--space-5); }
-  .v-craft__text .v-body { font-size: var(--step-0); }
+  /* Phones: the text, colours and scene don't fit one screen, so only the scene is pinned (under the
+     header) while the copy and the colour chips scroll beneath it; the scroll still tips and lifts the pail. */
+  .v-craft { height: auto; }
+  .v-craft__sticky { position: static; height: auto; overflow: visible; display: block; padding-block: var(--space-7); }
+  .v-craft__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+  .v-craft__text { display: contents; }
+  .v-craft__text > .v-label { order: 1; }
+  .v-craft__text > .v-h2 { order: 2; }
+  .v-craft__window { order: 3; position: sticky; top: var(--hdr-h); z-index: 2; align-self: start; background: var(--c-bg); padding-block: var(--space-2) var(--space-3); }
+  .v-craft__window::before { display: none; }
+  .v-craft__text > .v-craft__pick { order: 4; margin-top: 0; }
+  .v-craft__text > .deck { order: 5; margin-top: 0; }
+  .v-craft__text > .v-body { order: 6; font-size: var(--step-0); }
+  .v-craft .deck[data-compact] .deck__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.45rem; }
+  .v-craft .deck[data-compact] .deck__fam { padding: 0.6rem 0.7rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .v-craft { height: auto; }
@@ -250,7 +262,7 @@ html[lang="en"] .v-light__title { font-style: italic; font-weight: 400; line-hei
 .v-room {
   --room: var(--img-room); --room-pos: 50% 50%;
   position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 16 / 9; max-height: 84svh; width: 100%;
-  margin-inline: auto; border-radius: var(--radius); background: #1d1a17; touch-action: pan-y; cursor: crosshair;
+  margin-inline: auto; border-radius: var(--radius); background: #1d1a17; touch-action: none; cursor: crosshair;
 }
 .v-room > span, .v-room__lit > span { position: absolute; inset: 0; pointer-events: none; }
 .v-room__base, .v-room__img { background: var(--room) var(--room-pos) / cover no-repeat; }
@@ -283,7 +295,8 @@ html[lang="en"] .v-light__title { font-style: italic; font-weight: 400; line-hei
 .v-light__note { margin-top: var(--space-4); font-size: var(--step--2); color: var(--c-muted); max-width: 70ch; }
 
 /* ------------------------------------------------------------ colour library (deck) */
-.deck { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
+.deck { display: grid; gap: var(--space-4); margin-top: var(--space-5); min-width: 0; }
+.deck > * { min-width: 0; }
 .deck__search { position: relative; display: flex; align-items: center; gap: var(--space-3); border-bottom: 1px solid var(--c-border); padding-block: 0.35rem; }
 .deck__search svg { width: 1.1rem; height: 1.1rem; color: var(--c-gold); flex: none; }
 .deck__search input { flex: 1; min-width: 0; background: none; border: 0; padding: 0.5rem 0; font: inherit; font-size: var(--step-1); color: var(--c-heading); }

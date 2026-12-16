@@ -14,8 +14,8 @@ import cam from "./officeCam.json";
  * with ripples travelling down it; on the desk it spreads into a low, glossy pool whose radius grows
  * with the poured volume and whose rim wanders slightly. A new colour pours a new pool over the old one.
  *
- * setProgress(0..1) comes from the section's scroll: the pail tilts about its lip, then pours.
- * Pouring itself runs in time, so the pool keeps growing while the visitor reads.
+ * setProgress(0..1) comes from the section's scroll and drives the pail both ways: scrolling down tips it
+ * and pours, scrolling up lifts it upright again. The paint already poured stays on the desk.
  * With reduced motion the scene is drawn once, at rest, and redrawn only when the colour changes.
  */
 export type PourScene = {
@@ -32,6 +32,9 @@ const R_LIP = 0.0105;                // stream radius at the lip
 const POOL_H = 0.0032;               // pool thickness at its centre
 const Q = 0.0000105;                 // flow (m^3/s): a 0.11 m pool in about 12 s
 const MAX_LAYERS = 4;
+const VMAX = Q * 26;                 // the full pool at the end of the scroll
+const TILT_END = 0.15;               // scroll progress at which the pail is fully tilted
+const FILL_END = 0.6;                // ...and at which the pool is full
 const TILT_MAX = THREE.MathUtils.degToRad(80);
 const PAIL_SCALE = 0.6;              // a smaller pail than the hero's, sized for a desk
 const ease = (t: number) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
@@ -162,6 +165,7 @@ export function createPourScene(canvas: HTMLCanvasElement, opts: Opts): PourScen
 
   // ---- state
   let progress = 0, shown = 0;
+  let fill = 0;                        // 0..1 how much of the poured paint is on the desk (follows scroll)
   let color = opts.color;
   let flowing = 0;                     // 0..1 how much of the stream exists (head reaches the desk at 1)
   let tail = 0;                        // 0..1 how much of the stream has detached from the lip (on stop)
@@ -190,8 +194,8 @@ export function createPourScene(canvas: HTMLCanvasElement, opts: Opts): PourScen
     rig.scale.setScalar(PAIL_SCALE);
     rig.add(gltf.scene);
     ready = true;
-    addPool(color, opts.still ? Q * 9 : 0);
-    if (opts.still) { shown = progress = 0.8; flowing = 1; }
+    addPool(color, VMAX);
+    if (opts.still) { shown = progress = 0.8; flowing = 1; fill = 0.45; }
     opts.onReady();
     kick();
   }, undefined, (e) => { if (!disposed) opts.onError(e); });
@@ -260,7 +264,10 @@ export function createPourScene(canvas: HTMLCanvasElement, opts: Opts): PourScen
   function updatePool(p: Pool, t: number, isTop: boolean) {
     const g = p.mesh.geometry;
     const pos = g.attributes.position.array as Float32Array;
-    const R = Math.sqrt(p.vol / (Math.PI * POOL_H * 0.75)) || 0.0001;
+    const vol = p.vol * fill;           // the first pour spreads with the scroll
+    p.mesh.visible = vol > 1e-9;
+    if (!p.mesh.visible) return;
+    const R = Math.sqrt(vol / (Math.PI * POOL_H * 0.75)) || 0.0001;
     const H = POOL_H * Math.min(1, R / 0.02);           // a young pool is thinner
     pos[0] = 0; pos[1] = H; pos[2] = 0;
     const coil = isTop && flowing > 0.98 && tail === 0;
@@ -294,7 +301,8 @@ export function createPourScene(canvas: HTMLCanvasElement, opts: Opts): PourScen
     const t = elapsed;
     shown += (progress - shown) * (opts.still ? 1 : 1 - Math.pow(0.002, dt));
 
-    const theta = TILT_MAX * ease(shown / 0.3);
+    // the scroll drives the pail both ways: down tips it and pours, up lifts it upright
+    const theta = TILT_MAX * ease(shown / TILT_END);
     placePail(theta);
 
     // pouring once the pail is past ~85% of its tilt
@@ -308,8 +316,12 @@ export function createPourScene(canvas: HTMLCanvasElement, opts: Opts): PourScen
         tail = Math.min(flowing, tail + dt / tf);     // the stream detaches and falls
         if (tail >= flowing) { flowing = 0; tail = 0; }
       }
+      const target = shown <= TILT_END ? 0 : clamp((shown - TILT_END) / (FILL_END - TILT_END), 0, 1);
+      // the pool grows once the stream has landed, at a pouring pace, and stays on the desk when the pail lifts
+      if (target > fill && flowing >= 1 && tail === 0) fill = Math.min(target, fill + dt / 1.4);
+      // a newer colour layer keeps pouring over the old ones while the pail pours
       const top = pools[pools.length - 1];
-      if (top && pouring && flowing >= 1) top.vol = Math.min(top.vol + Q * dt, Q * 26);
+      if (top && pools.length > 1 && pouring && flowing >= 1) top.vol = Math.min(top.vol + (VMAX / 4) * dt, VMAX * 0.85);
     }
     updateStream(t);
     pools.forEach((p, i) => updatePool(p, t, i === pools.length - 1));
@@ -342,9 +354,10 @@ export function createPourScene(canvas: HTMLCanvasElement, opts: Opts): PourScen
       if (paintInside) (paintInside.material as THREE.MeshPhysicalMaterial).color.set(hex);
       // a new pool of the new colour starts where the stream lands; with nothing pouring the top pool changes colour
       const pouringNow = flowing >= 1 && tail === 0;
-      if (opts.still) { const top = pools[pools.length - 1]; addPool(hex, (top?.vol ?? Q * 9) * 0.7); }
-      else if (pouringNow || pools.length === 0) addPool(hex);
-      else pools[pools.length - 1]?.mat.color.set(hex);
+      if (opts.still) addPool(hex, VMAX * 0.7);
+      else if (pouringNow && fill > 0.02) addPool(hex);
+      else if (fill <= 0.02) pools.forEach((pl) => pl.mat.color.set(hex));   // nothing on the desk yet
+      else pools[pools.length - 1].mat.color.set(hex);
       kick();
     },
     dispose() {

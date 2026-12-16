@@ -28,14 +28,20 @@ export function LightWall({ locale }: { locale: Locale }) {
     const apply = () => { raf = 0; el.style.setProperty("--lx", `${x}%`); el.style.setProperty("--ly", `${y}%`); };
     const move = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
-      x = ((e.clientX - r.left) / r.width) * 100;
-      y = ((e.clientY - r.top) / r.height) * 100;
+      x = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+      y = Math.min(100, Math.max(0, ((e.clientY - r.top) / r.height) * 100));
       setHeld(true);
       if (!raf) raf = requestAnimationFrame(apply);
     };
+    // On touch the room is a light pad: a finger on it moves the light in every direction instead of
+    // scrolling the page (touch-action: none in CSS), and keeps steering it if it slides off the edge.
+    const down = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") el.setPointerCapture?.(e.pointerId);
+      move(e);
+    };
     el.addEventListener("pointermove", move);
-    el.addEventListener("pointerdown", move);
-    return () => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerdown", move); cancelAnimationFrame(raf); };
+    el.addEventListener("pointerdown", down);
+    return () => { el.removeEventListener("pointermove", move); el.removeEventListener("pointerdown", down); cancelAnimationFrame(raf); };
   }, []);
 
   return (

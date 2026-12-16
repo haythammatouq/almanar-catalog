@@ -67,7 +67,7 @@ export function Pour({ locale, children }: { locale: Locale; children: ReactNode
     const el = root.current;
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     ScrollTrigger.create({
-      trigger: el, start: "top 60%", end: "bottom bottom",
+      trigger: el, start: "top top", end: "bottom bottom",
       onUpdate: (s) => scene.current?.setProgress(s.progress),
     });
   }, { scope: root });

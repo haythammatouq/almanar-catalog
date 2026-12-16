@@ -1,6 +1,8 @@
 @import "../styles/tokens.css";
 
 *, *::before, *::after { box-sizing: border-box; }
+/* nothing decorative (light beams, marquees) may widen the page on a phone; clip keeps sticky working */
+html, body { overflow-x: clip; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--hdr-h) + 0.5rem); background: var(--c-bg); }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 body {
