@@ -1,0 +1,31 @@
+# dependencies / builds
+node_modules/
+.next/
+out/
+al-manar-web/test-results/
+al-manar-web/playwright-report/
+*.tsbuildinfo
+next-env.d.ts
+
+# env / secrets
+.env*
+!.env.example
+
+# Blender: backups, caches and PNG render masters (regenerate with the scripts; see BLENDER_PRODUCTION_GUIDE.md)
+*.blend1
+*.blend2
+production/blender/cache/
+production/blender/renders/seq_*/
+production/blender/renders/*.log
+production/npm_install.log
+
+# OS
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# V7: PNG film masters and previews (regenerate with production/blender/scripts/render_v7_film.py)
+production/blender/renders/v7_seq/
+production/blender/renders/v7_keys/
+production/blender/scenes/am_v7_test.blend
+al-manar-web/test-results-dev/

@@ -1,0 +1,2 @@
+/** Runs in <head> before first paint: applies the saved mode (default dark). Dependency-free on purpose. */
+export const themeBootScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('am-theme');d.setAttribute('data-theme',t==='light'?'light':'dark');if(t==='light'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#F3EEE6')}}catch(e){d.setAttribute('data-theme','dark')}})();`;

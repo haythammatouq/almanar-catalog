@@ -1,0 +1,250 @@
+/* ==========================================================================
+   Story: pinned product film + 18 typographic scenes (V7)
+   Every scene has its own composition. --lp is progress inside the active scene.
+   ========================================================================== */
+.story { position: relative; background: var(--am-mineral-2); }
+
+/* ---------- stacked fallback (no JS / reduced motion) */
+.story__stage { position: relative; }
+.story__canvas, .story__veil, .story__rail, .story__progress, .story__skip, .story__loading { display: none; }
+.story:not(.is-enhanced) .story__scenes { display: grid; gap: var(--space-8); padding-block: var(--space-9); width: min(100% - 2 * var(--gutter), 1100px); margin-inline: auto; }
+.story:not(.is-enhanced) .scene { display: grid; gap: var(--space-5); }
+.story:not(.is-enhanced) .scene__still { width: 100%; height: auto; border-radius: var(--radius-m); }
+.story:not(.is-enhanced) .scene__numeral { font-family: var(--font-accent); font-size: var(--step-5); line-height: 1; color: var(--am-orange-deep); }
+.story:not(.is-enhanced) .scene__title { font-size: var(--step-3); font-weight: 400; }
+.story:not(.is-enhanced) .scene__body { margin-top: var(--space-3); max-width: var(--measure); color: var(--fg-muted); }
+.story:not(.is-enhanced) .scene__kicker { color: var(--accent-text); font-size: var(--step--1); margin-bottom: var(--space-2); }
+.story:not(.is-enhanced) .scene__items { margin-top: var(--space-3); padding-inline-start: 1.2rem; }
+.story:not(.is-enhanced) .scene__chip { display: block; width: 3rem; height: 0.6rem; border-radius: 99px; background: var(--swatch); margin-bottom: var(--space-3); }
+.story:not(.is-enhanced) .scene__cta { margin-top: var(--space-5); }
+
+/* ---------- pinned stage */
+.story.is-enhanced { height: 1650svh; }
+.story.is-enhanced .story__stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: #8f9391; }
+.story.is-enhanced .story__canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.story.is-enhanced .scene__still { display: none; }
+.story.is-enhanced .story__veil {
+  display: block; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgb(237 237 233 / 0.55), transparent 32%);
+  transition: background var(--dur-scene) ease;
+}
+.story__stage[data-chapter="vision"] .story__veil { background: linear-gradient(to top, rgb(15 43 37 / 0.35), transparent 40%); }
+.story.is-enhanced .story__loading { display: block; position: absolute; inset-block-end: 2rem; inset-inline-start: var(--gutter); font-size: var(--step--1); color: var(--am-ink); }
+.story.is-enhanced:not(.is-ready) .story__stage { background: var(--am-mineral-2); }
+
+.story.is-enhanced .story__scenes { position: absolute; inset: 0; }
+.story.is-enhanced .scene { position: absolute; inset: 0; pointer-events: none; visibility: hidden; transition: visibility 0s 420ms; }
+.story.is-enhanced .scene.is-active { visibility: visible; transition: none; }
+.story[data-switching] .scene, .story[data-switching] .scene > * { transition: none !important; }
+.story.is-enhanced .scene.is-active a { pointer-events: auto; }
+.story.is-enhanced .scene > * { opacity: 0; transition: opacity 380ms ease, translate 800ms var(--ease-out), clip-path 900ms var(--ease-paint), scale 900ms var(--ease-out); }
+.story.is-enhanced .scene.is-active > * { opacity: 1; }
+
+/* generic card */
+.story.is-enhanced .scene__card { position: absolute; max-width: 34rem; }
+.story.is-enhanced .scene__kicker { font-size: var(--step--1); color: var(--accent-text); margin-bottom: var(--space-3); display: flex; align-items: center; gap: 0.6rem; }
+.story.is-enhanced .scene__kicker::before { content: ""; width: 2.2rem; height: 2px; background: var(--am-orange); }
+.story.is-enhanced .scene__title { font-weight: 400; font-size: var(--step-3); line-height: 1.22; }
+.story.is-enhanced .scene__body { margin-top: var(--space-4); font-size: var(--step-0); color: var(--am-ink-2); max-width: 46ch; }
+.story.is-enhanced .scene__numeral { position: absolute; margin: 0; line-height: 0.8; pointer-events: none; }
+.story.is-enhanced .scene__items { list-style: none; margin: var(--space-5) 0 0; padding: 0; }
+.story.is-enhanced .scene__chip { display: block; }
+
+/* glass card shared by several scenes */
+.scene--product .scene__card, .scene--material .scene__card, .scene--year .scene__card, .scene--counter .scene__card, .scene--reveal .scene__card {
+  padding: var(--space-6); border-radius: var(--radius-l);
+  background: color-mix(in oklab, var(--am-mineral) 82%, transparent);
+  backdrop-filter: blur(16px) saturate(1.15);
+  box-shadow: 0 24px 50px -36px rgb(27 32 30 / 0.55);
+}
+
+/* 01 identity: the name, centred under the pack */
+.story.is-enhanced .scene--title .scene__card {
+  inset-inline: 0; bottom: 0; max-width: none; text-align: center; translate: 0 2rem;
+  /* a lower third that fades up from the mineral ground, so the name never sits on the busy label */
+  padding: 22svh var(--gutter) 8svh;
+  background: linear-gradient(to top, var(--am-mineral) 0 62%, color-mix(in oklab, var(--am-mineral) 80%, transparent) 80%, transparent);
+}
+.story.is-enhanced .scene--title .scene__card > * { max-width: 52rem; margin-inline: auto; }
+.scene--title .scene__title { font-size: var(--step-4) !important; font-weight: 300 !important; }
+.scene--title .scene__body { margin-inline: auto; }
+.story.is-enhanced .scene--title.is-active .scene__card { translate: 0 0; }
+
+/* 02 product: glass card at the start edge */
+.story.is-enhanced .scene--product .scene__card { inset-inline-start: var(--gutter); top: 50%; translate: 0 -40%; width: min(30rem, 40vw); }
+.story.is-enhanced .scene--product.is-active .scene__card { translate: 0 -50%; }
+
+/* 03 1995: giant outlined year that recedes as you scroll */
+.story.is-enhanced .scene--year .scene__numeral {
+  inset-inline-end: 3vw; top: 50%; translate: 0 -50%;
+  font-family: var(--font-accent); font-weight: 700; font-size: min(36vw, 62svh);
+  color: transparent; -webkit-text-stroke: 2px var(--am-orange);
+  scale: calc(1.12 - var(--lp, 0) * 0.14);
+}
+.story.is-enhanced .scene--year .scene__card { inset-inline-start: var(--gutter); bottom: 10svh; width: min(28rem, 40vw); }
+
+/* 04 heritage: a forest panel paints in from the start edge */
+.story.is-enhanced .scene--heritage .scene__card {
+  inset-block: 0; inset-inline-start: 0; width: min(44vw, 40rem); max-width: none;
+  display: flex; flex-direction: column; justify-content: center; padding: 6rem var(--gutter) 3rem;
+  background: var(--am-forest); color: var(--fg-on-dark);
+  clip-path: inset(0 0 0 100%);
+}
+html[dir="ltr"] .story.is-enhanced .scene--heritage .scene__card { clip-path: inset(0 100% 0 0); }
+.story.is-enhanced .scene--heritage.is-active .scene__card { clip-path: inset(0 0 0 0) !important; }
+.scene--heritage .scene__kicker { color: var(--am-amber) !important; }
+.scene--heritage .scene__body { color: var(--fg-on-dark-muted) !important; font-size: var(--step-0); }
+
+/* 05 experience: the counter runs to 30 */
+.story.is-enhanced .scene--counter .scene__numeral {
+  inset-inline-end: var(--gutter); top: 50%; translate: 0 -55%;
+  font-family: var(--font-display); font-weight: 200; font-size: min(30vw, 52svh); color: var(--am-orange);
+  font-variant-numeric: tabular-nums; letter-spacing: -0.04em;
+}
+.scene--counter .scene__numeral sup { font-size: 0.4em; vertical-align: top; color: var(--am-amber); }
+.story.is-enhanced .scene--counter .scene__card { inset-inline-start: var(--gutter); bottom: 12svh; width: min(28rem, 40vw); }
+
+/* 06 philosophy: mineral column with three foundations */
+.story.is-enhanced .scene--editorial .scene__card {
+  inset-block: 0; inset-inline-end: 0; width: min(40vw, 36rem); max-width: none;
+  display: flex; flex-direction: column; justify-content: center; padding: 6rem var(--gutter) 3rem;
+  background: var(--am-mineral); translate: 8% 0;
+}
+html[dir="rtl"] .story.is-enhanced .scene--editorial .scene__card { translate: -8% 0; }
+.story.is-enhanced .scene--editorial.is-active .scene__card { translate: 0 0; }
+.scene--editorial .scene__items li { font-family: var(--font-display); font-weight: 300; font-size: var(--step-2); padding-block: var(--space-4); border-top: 1px solid var(--line); display: flex; gap: 1rem; align-items: baseline; }
+.scene--editorial .scene__items li::before { content: ""; flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--am-orange); translate: 0 -0.15em; }
+
+/* 07 reveal: let the film speak, small title at the top */
+.story.is-enhanced .scene--reveal .scene__card { inset-inline: 0; top: 7rem; margin-inline: auto; width: fit-content; max-width: 90vw; text-align: center; padding: var(--space-4) var(--space-6); border-radius: 999px; }
+.scene--reveal .scene__kicker { justify-content: center; margin-bottom: 0.2rem !important; }
+.scene--reveal .scene__title { font-size: var(--step-2) !important; }
+
+/* 08 material: card bottom end */
+.story.is-enhanced .scene--material .scene__card { inset-inline-end: var(--gutter); bottom: 8svh; width: min(30rem, 42vw); translate: 0 2rem; }
+.story.is-enhanced .scene--material.is-active .scene__card { translate: 0 0; }
+
+/* 09 vision: deep forest half panel, serif voice */
+.story.is-enhanced .scene--panel-dark .scene__card,
+.story.is-enhanced .scene--panel-light .scene__card {
+  inset-block: 0; width: min(50vw, 46rem); max-width: none;
+  display: flex; flex-direction: column; justify-content: center; padding: 6rem var(--gutter) 3rem;
+}
+.story.is-enhanced .scene--panel-dark .scene__card { inset-inline-start: 0; background: var(--am-forest-2); color: var(--fg-on-dark); clip-path: inset(0 0 0 100%); }
+html[dir="ltr"] .story.is-enhanced .scene--panel-dark .scene__card { clip-path: inset(0 100% 0 0); }
+.story.is-enhanced .scene--panel-light .scene__card { inset-inline-start: 0; background: var(--am-mineral); clip-path: inset(100% 0 0 0); }
+.story.is-enhanced .scene--panel-dark.is-active .scene__card,
+.story.is-enhanced .scene--panel-light.is-active .scene__card { clip-path: inset(0 0 0 0) !important; }
+.scene--panel-dark .scene__title, .scene--panel-light .scene__title { font-family: var(--font-accent) !important; font-weight: 700 !important; font-size: var(--step-4) !important; }
+.scene--panel-dark .scene__title { color: var(--am-amber); }
+.scene--panel-light .scene__title { color: var(--am-orange-deep); }
+.scene--panel-dark .scene__body, .scene--panel-light .scene__body { font-size: var(--step-1) !important; line-height: 1.8; max-width: 34ch !important; margin-top: var(--space-5) !important; }
+.scene--panel-dark .scene__body { color: var(--fg-on-dark) !important; }
+
+/* 11-15 values: paint chips that collect into a fanned deck */
+.story.is-enhanced .scene--value .scene__card {
+  inset-inline-start: calc(var(--gutter) + var(--i) * 2.2rem); bottom: 9svh; width: min(21rem, 70vw);
+  background: var(--am-white); border-radius: var(--radius-m); overflow: hidden; padding: 0 0 var(--space-5);
+  box-shadow: 0 30px 50px -30px rgb(27 32 30 / 0.55);
+  rotate: calc((var(--i) - 2) * 2.2deg); translate: 0 40svh;
+}
+.story.is-enhanced .scene--value.is-active .scene__card { translate: 0 0; }
+.story__stage[data-chapter="values"] .scene--value.is-past { visibility: visible; transition: none; }
+.story__stage[data-chapter="values"] .scene--value.is-past > * { opacity: 1; }
+.story__stage[data-chapter="values"] .scene--value.is-past .scene__card { translate: 0 0; filter: brightness(0.96); }
+.story__stage[data-chapter="values"] .scene--value.is-past .scene__body { opacity: 0; }
+.scene--value .scene__chip { height: 8.5rem; background: var(--swatch); }
+.scene--value .scene__title { padding: var(--space-4) var(--space-5) 0; font-size: var(--step-3) !important; }
+.scene--value .scene__body { padding-inline: var(--space-5); margin-top: var(--space-2) !important; transition: opacity 300ms ease; }
+
+/* 16 partners: the audience list as one flowing line of type */
+.story.is-enhanced .scene--partners .scene__card {
+  inset-inline: 0; bottom: 0; max-width: none; padding: var(--space-7) var(--gutter) var(--space-7);
+  background: linear-gradient(to top, var(--am-mineral) 60%, transparent); translate: 0 3rem;
+}
+.story.is-enhanced .scene--partners.is-active .scene__card { translate: 0 0; }
+.scene--partners .scene__items { display: flex; flex-wrap: wrap; gap: 0.2rem 1.4rem; }
+.scene--partners .scene__items li { font-family: var(--font-display); font-weight: 300; font-size: var(--step-3); display: flex; align-items: center; gap: 1.4rem; }
+.scene--partners .scene__items li + li::before { content: ""; width: 0.55rem; height: 0.55rem; border-radius: 50%; background: var(--am-orange); }
+
+/* 17 legacy: the closing line in serif across a mineral wash */
+.story.is-enhanced .scene--closing .scene__numeral {
+  inset-inline-start: 50%; top: 14svh; translate: 50% 0; font-family: var(--font-accent); font-size: var(--step-2); color: var(--am-orange-deep);
+}
+html[dir="ltr"] .story.is-enhanced .scene--closing .scene__numeral { translate: -50% 0; }
+.story.is-enhanced .scene--closing .scene__card {
+  inset-inline: 0; top: 50%; translate: 0 -40%; margin-inline: auto; max-width: 56rem; text-align: center;
+  padding: var(--space-7) var(--space-6); border-radius: var(--radius-l);
+  background: color-mix(in oklab, var(--am-mineral) 86%, transparent); backdrop-filter: blur(10px);
+}
+.story.is-enhanced .scene--closing.is-active .scene__card { translate: 0 -50%; }
+.scene--closing .scene__title { font-family: var(--font-accent) !important; font-weight: 700 !important; font-size: var(--step-4) !important; line-height: 1.45 !important; }
+
+/* 18 universe: hand-off to the catalog */
+.story.is-enhanced .scene--universe .scene__card { inset-inline-start: var(--gutter); bottom: 12svh; }
+.scene--universe .scene__title { font-size: var(--step-4) !important; font-weight: 300 !important; }
+.scene--universe .scene__cta { margin-top: var(--space-5); }
+
+/* ---------- chapter rail */
+.story.is-enhanced .story__rail { display: block; position: absolute; inset-inline-end: var(--gutter); top: 50%; translate: 0 -50%; z-index: 3; }
+.story__rail ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.15rem; }
+.story__rail button {
+  display: flex; align-items: center; gap: 0.6rem; flex-direction: row-reverse; min-height: 32px;
+  background: none; border: 0; padding: 0.2rem 0; cursor: pointer; color: var(--am-ink); font-size: 0.78rem;
+}
+.story__rail button::after { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; border: 1px solid currentColor; transition: background var(--dur-base) ease, scale var(--dur-base) var(--ease-out); }
+.story__rail button span { opacity: 0; translate: 0.4rem 0; transition: opacity var(--dur-base) ease, translate var(--dur-base) var(--ease-out); background: color-mix(in oklab, var(--am-mineral) 85%, transparent); padding: 0.1rem 0.55rem; border-radius: 99px; }
+.story__rail:hover button span, .story__rail button:focus-visible span, .story__rail button[aria-current="step"] span { opacity: 1; translate: 0 0; }
+.story__rail button[aria-current="step"]::after { background: var(--am-orange); border-color: var(--am-orange); scale: 1.3; }
+.story__stage[data-chapter="vision"] .story__rail button { color: var(--am-ink); }
+
+.story.is-enhanced .story__progress { display: block; position: absolute; inset-inline: 0; bottom: 0; height: 3px; background: rgb(27 32 30 / 0.1); z-index: 3; }
+.story__bar { height: 100%; background: var(--am-orange); transform: scaleX(0); transform-origin: right; }
+html[dir="ltr"] .story__bar { transform-origin: left; }
+.story.is-enhanced .story__skip {
+  display: inline-flex; align-items: center; position: absolute; z-index: 3; bottom: 1rem; inset-inline-end: var(--gutter);
+  min-height: 40px; padding: 0 1rem; border-radius: 999px; font-size: 0.8rem; text-decoration: none;
+  background: color-mix(in oklab, var(--am-mineral) 75%, transparent); backdrop-filter: blur(8px);
+}
+
+/* the paint stroke that crosses the stage on every chapter change */
+.story.is-enhanced .story__stage::after {
+  content: ""; position: absolute; inset-inline: 0; top: 0; height: 3px; background: var(--am-orange); z-index: 4;
+  transform: scaleX(var(--lp, 0)); transform-origin: right; opacity: 0.85;
+}
+html[dir="ltr"] .story.is-enhanced .story__stage::after { transform-origin: left; }
+
+/* ---------- mobile composition: cards become bottom sheets over the cropped film */
+@media (max-width: 760px) {
+  .story.is-enhanced { height: 1500svh; }
+  .story.is-enhanced .story__rail { display: none; }
+  .story.is-enhanced .scene__card,
+  .story.is-enhanced .scene--product .scene__card, .story.is-enhanced .scene--year .scene__card,
+  .story.is-enhanced .scene--counter .scene__card, .story.is-enhanced .scene--material .scene__card,
+  .story.is-enhanced .scene--universe .scene__card, .story.is-enhanced .scene--title .scene__card {
+    inset-inline: 0.75rem; inset-block: auto 3.6rem; top: auto; width: auto; max-width: none; translate: 0 1.5rem; margin: 0;
+  }
+  .story.is-enhanced .scene.is-active .scene__card { translate: 0 0; }
+  .story.is-enhanced .scene--title .scene__card { background: color-mix(in oklab, var(--am-mineral) 85%, transparent); padding: var(--space-5); border-radius: var(--radius-l); }
+  .scene--title .scene__title { font-size: var(--step-3) !important; }
+  .story.is-enhanced .scene--heritage .scene__card, .story.is-enhanced .scene--editorial .scene__card,
+  .story.is-enhanced .scene--panel-dark .scene__card, .story.is-enhanced .scene--panel-light .scene__card {
+    inset-inline: 0; inset-block: auto 0; width: auto; max-height: 64svh; padding: var(--space-6) var(--gutter) 4rem; translate: 0 0;
+    border-radius: var(--radius-l) var(--radius-l) 0 0; clip-path: inset(100% 0 0 0);
+  }
+  html[dir] .story.is-enhanced .scene--heritage .scene__card, html[dir] .story.is-enhanced .scene--panel-dark .scene__card { clip-path: inset(100% 0 0 0); }
+  .story.is-enhanced .scene--editorial .scene__card { clip-path: inset(100% 0 0 0); }
+  .story.is-enhanced .scene--editorial.is-active .scene__card { clip-path: inset(0) !important; }
+  .scene--panel-dark .scene__title, .scene--panel-light .scene__title { font-size: var(--step-3) !important; }
+  .scene--panel-dark .scene__body, .scene--panel-light .scene__body { font-size: var(--step-0) !important; }
+  .scene--editorial .scene__items li { font-size: var(--step-1); padding-block: var(--space-3); }
+  .story.is-enhanced .scene--year .scene__numeral { inset-inline: 0; text-align: center; top: 16svh; translate: 0 0; font-size: 34vw; }
+  .story.is-enhanced .scene--counter .scene__numeral { inset-inline: 0; text-align: center; top: 13svh; translate: 0 0; font-size: 40vw; }
+  .story.is-enhanced .scene--value .scene__card { inset-inline-start: calc(1rem + var(--i) * 0.9rem); bottom: 4.5rem; width: 72vw; }
+  .scene--value .scene__chip { height: 5.5rem; }
+  .scene--partners .scene__items li { font-size: var(--step-1); gap: 0.8rem; }
+  .story.is-enhanced .scene--closing .scene__card { inset-inline: 0.75rem; padding: var(--space-6) var(--space-4); }
+  .scene--closing .scene__title { font-size: var(--step-3) !important; }
+  .story.is-enhanced .scene--reveal .scene__card { top: 5.2rem; }
+  .story.is-enhanced .story__skip { bottom: 0.7rem; }
+}

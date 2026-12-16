@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!--
+  Provisional pack label for the Blender visualisation (V7).
+  It follows the composition of the supplied reference: orange body, sweeping amber arcs,
+  a picture window, a name badge on top and a ribbon at the bottom.
+  It deliberately carries NO third-party logo, mascot, product name or performance claim.
+  The brand area is set in type only (the company name); the official logo replaces it later.
+  Unwrapped cylinder: 4096×1024 px, front centre at x = 2048.
+  Colourway is chosen with ?c=orange|forest|blue|terracotta|charcoal|stone.
+-->
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Alex; src: url(fonts/alexandria-ar.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+6??, U+750-77F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Alex; src: url(fonts/alexandria-lat.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+00-FF, U+2000-206F; }
+@font-face { font-family: Amiri; src: url(fonts/amiri-ar-700.woff2) format("woff2"); font-weight: 700; unicode-range: U+6??, U+750-77F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Amiri; src: url(fonts/amiri-lat-700.woff2) format("woff2"); font-weight: 700; unicode-range: U+00-FF, U+2000-206F; }
+@font-face { font-family: Amiri; src: url(fonts/amiri-ar-400i.woff2) format("woff2"); font-weight: 400; font-style: italic; unicode-range: U+6??, U+750-77F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Amiri; src: url(fonts/amiri-lat-400i.woff2) format("woff2"); font-weight: 400; font-style: italic; unicode-range: U+00-FF, U+2000-206F; }
+@font-face { font-family: Plex; src: url(fonts/plex-ar-500.woff2) format("woff2"); font-weight: 500; unicode-range: U+6??, U+750-77F, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Plex; src: url(fonts/plex-lat-500.woff2) format("woff2"); font-weight: 500; unicode-range: U+00-FF, U+2000-206F; }
+
+:root { --b1:#f27b22; --b2:#d24d17; --a1:#f5a821; --a2:#fbd25a; --a3:#ffffff; --ink:#173e35; --badge:#173e35; --rim:#f0a421; --ribbon:#f7f2e8; --ribbon-ink:#173e35; --accent-ink:#b9450f; --side-ink:rgba(255,255,255,.92); }
+html[data-c=forest]    { --b1:#25614f; --b2:#123a30; --a1:#e2601c; --a2:#f0a421; --a3:#f3efe6; --badge:#f3efe6; --rim:#e2601c; --side-ink:rgba(243,239,230,.9); }
+html[data-c=blue]      { --b1:#557d93; --b2:#2c4f62; --a1:#f0a421; --a2:#f6d27a; --a3:#ffffff; }
+html[data-c=terracotta]{ --b1:#c76a4e; --b2:#8e3f2c; --a1:#f0b45a; --a2:#f8dcaa; --a3:#ffffff; }
+html[data-c=charcoal]  { --b1:#3b423f; --b2:#1b201e; --a1:#e2601c; --a2:#f0a421; --a3:#e9e6df; --badge:#e2601c; --rim:#f0a421; }
+html[data-c=stone]     { --b1:#efece5; --b2:#d8d3c8; --a1:#e2601c; --a2:#f0a421; --a3:#173e35; --side-ink:#173e35; }
+
+* { box-sizing: border-box; margin: 0; }
+html, body { width: 4096px; height: 1024px; overflow: hidden; }
+body { position: relative; background: linear-gradient(180deg, var(--b1) 0%, var(--b2) 100%); font-family: Alex, sans-serif; }
+svg.arcs { position: absolute; inset: 0; }
+.grain { position: absolute; inset: 0; opacity: .08; mix-blend-mode: soft-light;
+  background-image: repeating-linear-gradient(90deg, #000 0 1px, transparent 1px 3px), repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 4px); }
+
+/* picture window: an architectural colour vignette (no photo, nothing third-party) */
+.window { position: absolute; left: 1480px; top: 150px; width: 1136px; height: 690px; border-radius: 120px 120px 34px 34px; overflow: hidden;
+  box-shadow: 0 0 0 14px var(--a3), 0 0 0 26px var(--a1), 0 30px 60px rgba(0,0,0,.25); background: #ece8df; }
+.window .wall  { position: absolute; inset: 0 0 32% 0; background: linear-gradient(100deg, #f2eee6 0%, #e6e0d4 60%, #d9d2c4 100%); }
+.window .side  { position: absolute; left: 0; top: 0; bottom: 32%; width: 22%; background: linear-gradient(90deg, #c4542a, #d96a35); clip-path: polygon(0 0, 100% 12%, 100% 100%, 0 100%); }
+.window .arch  { position: absolute; left: 40%; top: 15%; width: 26%; height: 53%; border-radius: 999px 999px 0 0; background: linear-gradient(180deg, #24574a, #173e35); box-shadow: inset 0 0 0 10px #e9e3d7; }
+.window .niche { position: absolute; left: 47%; top: 34%; width: 12%; height: 34%; border-radius: 999px 999px 0 0; background: linear-gradient(180deg, #f0a421, #e2601c); opacity: .9; }
+.window .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 32%; background: linear-gradient(180deg, #a8673f 0%, #7d4526 100%); }
+.window .floor::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(0,0,0,.08) 0 2px, transparent 2px 120px); transform: perspective(400px) rotateX(40deg); transform-origin: top; }
+.window .rug   { position: absolute; left: 30%; width: 46%; bottom: 7%; height: 12%; border-radius: 50%; background: radial-gradient(ellipse at center, #e2601c 0%, #b9450f 70%, transparent 71%); }
+.window .plinth{ position: absolute; left: 70%; bottom: 26%; width: 13%; height: 16%; background: linear-gradient(90deg, #efe9de, #d2c9b8); }
+.window .vase  { position: absolute; left: 73.5%; bottom: 42%; width: 6%; height: 15%; border-radius: 40% 40% 30% 30%; background: linear-gradient(90deg, #173e35, #2c6b5b); }
+.window .beam  { position: absolute; inset: 0; background: linear-gradient(118deg, transparent 0 46%, rgba(255,250,235,.45) 52%, transparent 66%); }
+.window .glass { position: absolute; inset: 0; background: linear-gradient(160deg, rgba(255,255,255,.28), transparent 40%); }
+
+/* name badge (typographic interim identity, no symbol) */
+.badge { position: absolute; left: 2048px; top: 56px; transform: translateX(-50%); width: 820px; height: 300px; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, color-mix(in oklab, var(--badge) 80%, white) 0%, var(--badge) 60%); box-shadow: 0 0 0 12px var(--rim), 0 0 0 20px var(--a3), 0 24px 40px rgba(0,0,0,.35);
+  display: grid; place-content: center; text-align: center; color: #fbf8f1; }
+html[data-c=forest] .badge, html[data-c=stone] .badge { color: #173e35; }
+html[data-c=stone] .badge { --badge:#173e35; color: #fbf8f1; }
+.badge .ar { font-weight: 700; font-size: 112px; line-height: 1.05; }
+.badge .en { font-weight: 500; font-size: 34px; letter-spacing: .32em; margin-top: 8px; direction: ltr; }
+.badge .est { font-weight: 400; font-size: 26px; letter-spacing: .4em; margin-top: 10px; color: var(--rim); direction: ltr; }
+
+/* ribbon */
+.ribbon { position: absolute; left: 2048px; top: 790px; transform: translateX(-50%); width: 1180px; height: 170px; border-radius: 85px;
+  background: linear-gradient(180deg, #fffdf8, var(--ribbon)); box-shadow: 0 0 0 8px var(--a1), 0 16px 30px rgba(0,0,0,.25);
+  display: flex; align-items: center; justify-content: center; gap: 46px; }
+.ribbon .ar { font-family: Amiri; font-weight: 700; font-size: 92px; color: var(--ribbon-ink); }
+.ribbon .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--a1); }
+.ribbon .en { font-family: Amiri; font-style: italic; font-size: 78px; color: var(--accent-ink); direction: ltr; }
+
+/* sides */
+.side-text { position: absolute; top: 380px; color: var(--side-ink); text-align: center; width: 640px; }
+.side-text .ar { font-family: Plex; font-weight: 500; font-size: 54px; line-height: 1.5; }
+.side-text .en { font-family: Alex; font-weight: 400; font-size: 30px; letter-spacing: .2em; margin-top: 18px; direction: ltr; }
+.seal { position: absolute; top: 330px; width: 300px; height: 300px; border-radius: 50%; border: 10px solid var(--a3); display: grid; place-content: center; text-align: center; color: var(--side-ink); }
+.seal b { font-family: Amiri; font-size: 110px; line-height: 1; direction: ltr; }
+.seal span { font-family: Alex; font-size: 28px; letter-spacing: .3em; direction: ltr; }
+</style>
+</head>
+<body>
+<svg class="arcs" viewBox="0 0 4096 1024" preserveAspectRatio="none" aria-hidden="true">
+  <!-- sweeping bands, echoing the reference's arc composition -->
+  <path d="M -50 900 C 700 980, 1200 640, 1500 120 L 1560 120 C 1280 700, 760 1040, -50 1000 Z" fill="var(--a1)" opacity=".95"/>
+  <path d="M -50 840 C 640 900, 1150 600, 1440 90 L 1470 90 C 1200 640, 680 930, -50 880 Z" fill="var(--a2)" opacity=".9"/>
+  <path d="M -50 815 C 620 870, 1120 580, 1410 70 L 1422 70 C 1140 600, 640 885, -50 830 Z" fill="var(--a3)" opacity=".85"/>
+  <path d="M 4146 900 C 3396 980, 2896 640, 2596 120 L 2536 120 C 2816 700, 3336 1040, 4146 1000 Z" fill="var(--a1)" opacity=".95"/>
+  <path d="M 4146 840 C 3456 900, 2946 600, 2656 90 L 2626 90 C 2896 640, 3416 930, 4146 880 Z" fill="var(--a2)" opacity=".9"/>
+  <path d="M 4146 815 C 3476 870, 2976 580, 2686 70 L 2674 70 C 2956 600, 3456 885, 4146 830 Z" fill="var(--a3)" opacity=".85"/>
+  <path d="M 1300 1024 C 1700 900, 2400 900, 2800 1024 Z" fill="var(--b2)" opacity=".5"/>
+</svg>
+<div class="grain"></div>
+
+<div class="window" aria-hidden="true">
+  <div class="wall"></div><div class="side"></div><div class="arch"></div><div class="niche"></div>
+  <div class="floor"></div><div class="rug"></div><div class="plinth"></div><div class="vase"></div><div class="beam"></div><div class="glass"></div>
+</div>
+
+<div class="badge"><div class="ar">المنار الدولية</div><div class="en">AL MANAR INTERNATIONAL</div><div class="est">EST. 1995</div></div>
+<div class="ribbon"><span class="ar">دهانات ومعاجين</span><i class="dot"></i><span class="en">Paints &amp; Putties</span></div>
+
+<div class="side-text" style="left: 150px"><div class="ar">صناعة أردنية<br>منذ عام 1995</div><div class="en">MADE IN JORDAN</div></div>
+<div class="seal" style="left: 3560px"><b>1995</b><span>EST.</span></div>
+
+<script>
+  const c = new URLSearchParams(location.search).get("c");
+  if (c) document.documentElement.dataset.c = c;
+</script>
+</body>
+</html>

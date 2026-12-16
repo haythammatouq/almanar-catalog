@@ -1,0 +1,116 @@
+/* ==========================================================================
+   "Imagine the colour": the wall visualiser
+   ========================================================================== */
+.cs { background: var(--c-surface); padding-block: var(--section-y); }
+.cs__head { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-6); align-items: end; }
+.cs__title { font-weight: 300; font-size: var(--step-4); color: var(--c-heading); max-width: 16ch; }
+.cs__intro { color: var(--c-muted); font-size: var(--step-1); max-width: 32ch; justify-self: end; }
+.cs__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem); gap: clamp(1.5rem, 1rem + 2.5vw, 4rem); align-items: start; margin-top: var(--space-7); }
+
+.cs__stagewrap { position: sticky; top: 5rem; }
+.cs__stage {
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #b3ab9f;
+  box-shadow: var(--shadow-panel);
+}
+.cs__stage::after { content: ""; position: absolute; inset: 0; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06); pointer-events: none; }
+.room { width: 100%; height: 100%; isolation: isolate; }
+.room__paint { transition: fill calc(650ms * var(--motion-k)) ease; }
+.room__edge.is-hard .room__feather { display: none; }
+.cs__hint {
+  position: absolute; inset-inline: 0; bottom: 1.2rem; margin-inline: auto; width: fit-content;
+  padding: 0.45rem 1rem; background: rgb(20 14 12 / 0.55); color: #fff; font-size: var(--step--1);
+  backdrop-filter: blur(6px);
+}
+
+/* before / after */
+.cs__split { position: absolute; top: 0; bottom: 0; width: 0; border-inline-start: 1px solid var(--c-gold); pointer-events: none; }
+.cs__split i {
+  position: absolute; top: 50%; inset-inline-start: 0; width: 46px; height: 46px; translate: calc(-50% * var(--dir, 1)) -50%;
+  border-radius: 50%; background: var(--c-surface); box-shadow: 0 0 0 1px var(--c-gold), 0 10px 20px -10px rgb(0 0 0 / 0.5);
+}
+html[dir="rtl"] .cs__split i { --dir: -1; }
+.cs__split i::before, .cs__split i::after {
+  content: ""; position: absolute; top: 50%; width: 7px; height: 7px; border: solid var(--c-heading); border-width: 0 0 1.5px 1.5px;
+}
+.cs__split i::before { left: 12px; rotate: 45deg; translate: 0 -50%; }
+.cs__split i::after { right: 12px; rotate: -135deg; translate: 0 -50%; }
+.cs__range { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; appearance: none; }
+.cs__range:focus-visible + * { outline: none; }
+.cs__stage:has(.cs__range:focus-visible) { outline: 2px solid var(--focus); outline-offset: 4px; }
+.cs__tag {
+  position: absolute; top: 1rem; padding: 0.3rem 0.8rem; font-size: var(--step--1); pointer-events: none;
+  background: rgb(255 255 255 / 0.88); color: var(--c-text);
+}
+.cs__tag--after { inset-inline-start: 1rem; }
+.cs__tag--before { inset-inline-end: 1rem; }
+
+.cs__toolbar { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: var(--space-4); }
+.cs__tool {
+  min-height: 44px; padding: 0 1.1rem; border-radius: var(--radius); cursor: pointer; background: transparent;
+  border: 1px solid var(--c-line); font-size: var(--step--1); color: var(--c-text);
+  transition: border-color var(--dur-quick) ease, background var(--dur-quick) ease, color var(--dur-quick) ease;
+}
+.cs__tool:hover { border-color: var(--c-gold); }
+.cs__tool[aria-pressed="true"] { background: var(--c-primary); border-color: var(--c-primary); color: var(--c-on-dark); }
+.cs__note { margin-top: var(--space-4); font-size: 0.8rem; color: var(--c-muted); max-width: 64ch; }
+
+/* panel */
+.cs__panel { display: grid; gap: var(--space-5); }
+.cs__current { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr) auto; gap: var(--space-4); align-items: center; padding-bottom: var(--space-5); border-bottom: 1px solid var(--c-line); }
+.cs__chip { width: 4.25rem; aspect-ratio: 1; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 0 0 5px var(--c-surface), 0 0 0 6px var(--c-gold-soft); transition: background calc(650ms * var(--motion-k)) ease; }
+.cs__label { font-size: var(--step--1); color: var(--c-muted); }
+.cs__name { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.3; color: var(--c-heading); }
+.cs__hex { font-family: var(--f-bodoni), serif; letter-spacing: 0.16em; font-size: 0.8rem; color: var(--c-muted); text-align: start; }
+.cs__fav { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--c-line); background: none; cursor: pointer; border-radius: 50%; }
+.cs__fav svg { width: 20px; height: 20px; fill: none; stroke: var(--c-heading); stroke-width: 1.4; }
+.cs__fav[aria-pressed="true"] svg { fill: var(--c-accent); stroke: var(--c-accent); }
+.cs__fav:hover { border-color: var(--c-gold); }
+
+.cs__groups { display: grid; }
+.cs__group { border-bottom: 1px solid var(--c-line); }
+.cs__group summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 46px; cursor: pointer; list-style: none;
+  font-size: var(--step--1);
+}
+.cs__group summary::-webkit-details-marker { display: none; }
+.cs__group summary:hover { color: var(--c-heading); }
+.cs__group[open] summary { color: var(--c-heading); font-weight: 500; }
+.cs__strip { display: flex; gap: 2px; }
+.cs__strip i { width: 9px; height: 14px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.06); }
+.cs__swatches { list-style: none; margin: 0; padding: 0.25rem 0 1rem; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.45rem; }
+.cs__group[open] .cs__swatches { animation: cs-open calc(420ms * var(--motion-k)) var(--ease-out); }
+@keyframes cs-open { from { opacity: 0; translate: 0 -6px; } }
+.cs__swatch {
+  display: block; width: 100%; aspect-ratio: 1; min-height: 40px; border: 0; padding: 0; cursor: pointer; border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.08); transition: transform var(--dur-quick) var(--ease-out);
+}
+.cs__swatch:hover { transform: translateY(-2px); }
+.cs__swatch[aria-pressed="true"] { outline: 1.5px solid var(--c-heading); outline-offset: 3px; }
+
+.cs__custom { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-4); align-items: end; }
+.cs__picker { display: grid; gap: 0.35rem; font-size: var(--step--1); color: var(--c-muted); }
+.cs__picker input { width: 52px; height: 44px; padding: 0; border: 1px solid var(--c-line); background: none; cursor: pointer; }
+.cs__hexfield { display: grid; gap: 0.35rem; }
+.cs__hexfield label { font-size: var(--step--1); color: var(--c-muted); }
+.cs__hexfield input {
+  min-height: 44px; padding: 0 0.2rem; border: 0; border-bottom: 1px solid color-mix(in oklab, var(--c-text) 30%, transparent);
+  background: none; font-family: var(--f-bodoni), serif; letter-spacing: 0.14em; font-size: 1rem; text-transform: uppercase;
+}
+.cs__hexfield input:focus-visible { outline: none; border-bottom-color: var(--c-gold); box-shadow: 0 1px 0 var(--c-gold); }
+.cs__hexfield input[aria-invalid="true"] { border-bottom-color: #9b2c1f; }
+.cs__error { color: #8a2418; font-size: 0.8rem; }
+.cs__favs { display: grid; gap: 0.5rem; }
+.cs__empty { font-size: var(--step--1); color: var(--c-muted); }
+.cs__swatches--fav { padding: 0; }
+
+@media (max-width: 960px) {
+  .cs__head { grid-template-columns: 1fr; }
+  .cs__intro { justify-self: start; }
+  .cs__grid { grid-template-columns: 1fr; gap: var(--space-4); }
+  .cs__stagewrap { display: contents; }
+  .cs__stage { position: sticky; top: 4.25rem; z-index: 3; order: 1; aspect-ratio: 16 / 10; box-shadow: 0 18px 30px -24px rgb(0 0 0 / 0.6); }
+  .cs__toolbar { order: 2; margin-top: 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .cs__tool { flex: none; }
+  .cs__panel { order: 3; }
+  .cs__note { order: 4; }
+}

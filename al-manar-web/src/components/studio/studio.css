@@ -1,0 +1,42 @@
+/* Design Studio: fixed neutral styling so editing the site's tokens never makes the panel unreadable. */
+.studio { font-family: system-ui, sans-serif; font-size: 13px; line-height: 1.4; color: #1b1b1b; }
+.studio__toggle {
+  position: fixed; z-index: 160; bottom: 1rem; left: 4.2rem; min-height: 40px; padding: 0 0.9rem; cursor: pointer;
+  background: #1b1b1b; color: #f3efe7; border: 1px solid #c8a96b; font: 600 11px/1 system-ui, sans-serif; letter-spacing: 0.14em; text-transform: uppercase;
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.6);
+}
+.studio__panel {
+  position: fixed; z-index: 155; top: 0; bottom: 0; left: 0; width: min(360px, 100vw); overflow-y: auto; overscroll-behavior: contain;
+  background: #fbfaf7; border-right: 1px solid #ddd6ca; box-shadow: 20px 0 50px -30px rgb(0 0 0 / 0.5); padding: 1rem 1rem 5rem;
+}
+.studio__head { position: sticky; top: -1rem; z-index: 1; background: #fbfaf7; margin: -1rem -1rem 0; padding: 1rem; border-bottom: 1px solid #e6e0d5; }
+.studio__brand { font: 600 12px/1.2 system-ui; letter-spacing: 0.22em; }
+.studio__sub { margin-top: 0.3rem; color: #6b665e; font-size: 12px; }
+.studio__msg { margin-top: 0.6rem; padding: 0.45rem 0.6rem; background: #f3ecdc; border-left: 3px solid #c8a96b; font-size: 12px; }
+.studio section { padding-block: 1rem; border-bottom: 1px solid #ebe5da; }
+.studio h2 { font: 600 11px/1 system-ui; letter-spacing: 0.16em; text-transform: uppercase; color: #6b665e; margin-bottom: 0.7rem; }
+.studio button { font: inherit; cursor: pointer; min-height: 34px; padding: 0 0.7rem; border: 1px solid #d4ccbf; background: #fff; color: #1b1b1b; border-radius: 2px; }
+.studio button:hover:not(:disabled) { border-color: #1b1b1b; }
+.studio button:disabled { opacity: 0.45; cursor: default; }
+.studio button[aria-pressed="true"], .studio button.is-main { background: #1b1b1b; color: #fff; border-color: #1b1b1b; }
+.studio :focus-visible { outline: 2px solid #b8863b; outline-offset: 2px; }
+.studio__row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.7rem; }
+.studio section .studio__row { margin-top: 0; }
+.studio__seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3rem; }
+.studio__themes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+.studio__themes button { width: 100%; display: flex; align-items: center; gap: 0.6rem; text-align: left; }
+.studio__swatches { display: flex; }
+.studio__swatches i { width: 14px; height: 18px; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.1); }
+.studio__colors { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.studio__colors li { display: grid; grid-template-columns: 1fr 34px 86px; gap: 0.4rem; align-items: center; }
+.studio__colors input[type="color"] { width: 34px; height: 30px; padding: 0; border: 1px solid #d4ccbf; background: none; cursor: pointer; }
+.studio__hex { width: 100%; min-height: 30px; padding: 0 0.4rem; border: 1px solid #d4ccbf; font: 12px/1 ui-monospace, monospace; text-transform: uppercase; }
+.studio__hex[aria-invalid="true"] { border-color: #b3261e; background: #fdf1f0; }
+.studio__field { display: grid; gap: 0.3rem; margin-bottom: 0.7rem; }
+.studio__field span { display: flex; justify-content: space-between; }
+.studio__field output { color: #6b665e; }
+.studio__field select { min-height: 34px; border: 1px solid #d4ccbf; background: #fff; padding: 0 0.4rem; }
+.studio__field input[type="range"] { width: 100%; accent-color: #1b1b1b; }
+
+/* step aside while a drawer or product overlay is open */
+html:has(.filters.is-open, dialog[open]) .studio__toggle { display: none; }

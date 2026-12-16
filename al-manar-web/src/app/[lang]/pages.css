@@ -1,0 +1,50 @@
+/* About */
+.about-hero { position: relative; overflow: hidden; }
+.about-hero h1 { font-size: var(--step-4); max-width: 20ch; line-height: 1.35; position: relative; }
+.about-hero__year {
+  position: absolute; inset-inline-end: calc(var(--gutter) * -0.3); bottom: -0.18em; font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(8rem, 4rem + 22vw, 26rem); line-height: 1; color: transparent; -webkit-text-stroke: 1px rgb(243 238 228 / 0.22);
+  pointer-events: none;
+}
+.about-prose { font-size: var(--step-1); line-height: 1.9; }
+html[lang="en"] .about-prose { line-height: 1.65; }
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7); position: relative; }
+.timeline::before { content: ""; position: absolute; inset-inline: 0; top: 2.4rem; height: 1px; background: var(--line); }
+.timeline li { position: relative; padding-top: 4rem; max-width: 40ch; }
+.timeline__mark { position: absolute; top: 0; font-family: var(--font-display); font-size: var(--step-3); line-height: 1; }
+.timeline li::after { content: ""; position: absolute; top: calc(2.4rem - 4px); inset-inline-start: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--am-cobalt); }
+@media (max-width: 700px) { .timeline { grid-template-columns: 1fr; } }
+.vm { padding-block: var(--space-9); }
+.vm__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+.vm__title { font-family: var(--font-body); font-size: var(--step-0); font-weight: 500; color: var(--am-cobalt-light); margin-bottom: var(--space-5); }
+.vm__body { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.7; }
+@media (max-width: 860px) { .vm__grid { grid-template-columns: 1fr; } }
+.values { list-style: none; margin: 0; padding: 0; counter-reset: v; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.values li { counter-increment: v; padding: var(--space-6) var(--space-5) var(--space-6) 0; border-inline-end: 1px solid var(--line); }
+html[dir="rtl"] .values li { padding: var(--space-6) 0 var(--space-6) var(--space-5); }
+.values li:last-child { border-inline-end: 0; }
+.values li::before { content: counter(v, decimal-leading-zero); display: block; font-family: var(--font-display); color: var(--am-cobalt); margin-bottom: var(--space-5); direction: ltr; text-align: start; }
+.values h3 { font-size: var(--step-2); margin-bottom: var(--space-3); }
+.values p { color: var(--fg-muted); }
+@media (max-width: 1000px) { .values { grid-template-columns: 1fr 1fr; } .values li { border-inline-end: 0; border-bottom: 1px solid var(--line); } }
+@media (max-width: 560px) { .values { grid-template-columns: 1fr; } }
+.audiences { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.audiences li { font-family: var(--font-display); font-size: var(--step-2); padding: 0.35rem 1.1rem; border: 1px solid var(--line); border-radius: 999px; }
+.about-closing { margin-top: var(--space-6); font-family: var(--font-display); font-size: var(--step-2); line-height: 1.6; }
+
+/* Quality */
+.commitments { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.commitments li { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-6); padding-block: var(--space-6); border-bottom: 1px solid var(--line); }
+.commitments h3 { font-size: var(--step-2); }
+.commitments p { font-size: var(--step-1); color: var(--fg-muted); max-width: 46ch; }
+@media (max-width: 760px) { .commitments li { grid-template-columns: 1fr; gap: var(--space-3); } }
+.note { font-size: var(--step--1); color: var(--fg-muted); border-inline-start: 2px solid var(--am-cobalt); padding-inline-start: var(--space-4); max-width: 60ch; }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); border-top: 1px solid var(--line); padding-top: var(--space-7); }
+.contact-grid h2 { font-size: var(--step--1); font-family: var(--font-body); color: var(--fg-muted); font-weight: 500; margin-bottom: var(--space-3); }
+.contact-grid .big { font-family: var(--font-display); font-size: var(--step-2); text-decoration: none; display: inline-block; }
+.contact-grid .btn-row { margin-top: var(--space-4); }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+.legal h2 { font-size: var(--step-2); margin: var(--space-7) 0 var(--space-3); }
+.legal p, .legal li { max-width: 68ch; }

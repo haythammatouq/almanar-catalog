@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<!-- V7 gate 1: three hero directions, rendered with the real Blender pack cut-out. Internal design exploration only. -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Al Manar V7 hero explorations</title>
+<style>
+@font-face { font-family: Alex; src: url(../packaging/fonts/alexandria-ar.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+6??, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Alex; src: url(../packaging/fonts/alexandria-lat.woff2) format("woff2"); font-weight: 100 900; unicode-range: U+00-FF, U+2000-206F; }
+@font-face { font-family: Amiri; src: url(../packaging/fonts/amiri-ar-700.woff2) format("woff2"); font-weight: 700; unicode-range: U+6??, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Amiri; src: url(../packaging/fonts/amiri-lat-700.woff2) format("woff2"); font-weight: 700; unicode-range: U+00-FF, U+2000-206F; }
+@font-face { font-family: Plex; src: url(../packaging/fonts/plex-ar-500.woff2) format("woff2"); font-weight: 500; unicode-range: U+6??, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Plex; src: url(../packaging/fonts/plex-lat-500.woff2) format("woff2"); font-weight: 500; unicode-range: U+00-FF, U+2000-206F; }
+* { box-sizing: border-box; margin: 0; }
+body { font-family: Plex, sans-serif; }
+section { position: relative; height: 100vh; min-height: 640px; overflow: hidden; display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; padding: 0 6vw; }
+.tag { position: absolute; top: 18px; left: 18px; font: 600 13px Alex; letter-spacing: .1em; background: #000; color: #fff; padding: 6px 10px; direction: ltr; z-index: 9; }
+nav { position: absolute; top: 0; inset-inline: 0; display: flex; justify-content: space-between; align-items: center; padding: 26px 6vw; font: 400 15px Plex; z-index: 5; }
+nav b { font: 700 22px Alex; }
+nav span { display: flex; gap: 30px; }
+.pack { position: relative; justify-self: center; height: 74vh; z-index: 2; }
+h1 { font-family: Alex; line-height: 1.12; }
+.cta { display: flex; gap: 14px; margin-top: 40px; }
+.cta a { font: 500 16px Plex; padding: 16px 28px; text-decoration: none; border-radius: 999px; }
+
+/* A: contemporary architectural luxury */
+#a { background: #edede9; color: #1b201e; }
+#a .arch { position: absolute; inset-inline-end: 9vw; bottom: 0; width: 34vw; height: 82vh; border-radius: 999px 999px 0 0; background: linear-gradient(180deg, #24574a, #173e35); }
+#a .arch::after { content: ""; position: absolute; inset: 18px 18px 0; border-radius: inherit; border: 1px solid rgba(255,255,255,.25); border-bottom: 0; }
+#a .floor { position: absolute; inset: auto 0 0 0; height: 15vh; background: #e2e1db; border-top: 1px solid #cfcbc2; }
+#a .shadow { position: absolute; bottom: 12vh; inset-inline-end: 15vw; width: 22vw; height: 4vh; background: radial-gradient(closest-side, rgba(0,0,0,.35), transparent); z-index: 1; }
+#a .pack { grid-column: 2; grid-row: 1; height: 66vh; align-self: end; margin-bottom: 13vh; }
+#a .copy { grid-column: 1; grid-row: 1; }
+#a .est { font: 400 18px Amiri; color: #b9450f; }
+#a h1 { font-weight: 300; font-size: clamp(3rem, 5.6vw, 6.4rem); margin-top: 18px; }
+#a p { margin-top: 26px; font-size: 19px; color: #555c58; max-width: 30ch; line-height: 1.8; }
+#a .cta a:first-child { background: #1b201e; color: #fff; }
+#a .cta a:last-child { border: 1px solid #1b201e; color: #1b201e; }
+
+/* B: art of color */
+#b { background: #f3f2ee; color: #1b201e; }
+#b .field { position: absolute; inset-block: 0; inset-inline-end: 0; width: 52vw; background: #e2601c; clip-path: polygon(14% 0, 100% 0, 100% 100%, 0 100%); }
+#b .field2 { position: absolute; inset-block: 0; inset-inline-end: 0; width: 52vw; background: #f0a421; clip-path: polygon(12% 0, 15% 0, 1.5% 100%, -1% 100%); }
+#b .stroke { position: absolute; inset-inline-end: 4vw; top: 14vh; width: 44vw; height: 70vh; z-index: 1; }
+#b .pack { grid-column: 2; grid-row: 1; height: 70vh; filter: drop-shadow(0 40px 40px rgba(60,20,0,.35)); }
+#b .copy { grid-column: 1; grid-row: 1; }
+#b .swatches { display: flex; gap: 10px; margin-bottom: 28px; }
+#b .swatches i { width: 46px; height: 12px; border-radius: 6px; }
+#b h1 { font-weight: 600; font-size: clamp(3rem, 5.2vw, 6rem); }
+#b h1 em { font: 700 1em Amiri; font-style: normal; color: #b9450f; display: block; }
+#b p { margin-top: 24px; font-size: 19px; color: #555c58; line-height: 1.8; }
+#b .cta a:first-child { background: #e2601c; color: #fff; }
+#b .cta a:last-child { border: 1px solid #1b201e; color: #1b201e; }
+
+/* C: cinematic industrial heritage */
+#c { background: radial-gradient(ellipse 60% 70% at 30% 55%, #2c4a41 0%, #0f2b25 55%, #08160f 100%); color: #f3f1ea; }
+#c .year { position: absolute; inset-inline-end: 4vw; top: 50%; transform: translateY(-50%); font: 700 34vw/0.8 Amiri; color: transparent; -webkit-text-stroke: 1px rgba(240,164,33,.4); direction: ltr; }
+#c .beam { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(240,164,33,.12) 45%, transparent 60%); }
+#c .pack { grid-column: 2; grid-row: 1; height: 68vh; filter: drop-shadow(0 50px 50px rgba(0,0,0,.6)) drop-shadow(0 0 60px rgba(240,164,33,.15)); }
+#c .copy { grid-column: 1; grid-row: 1; }
+#c h1 { font: 700 clamp(3rem, 5.2vw, 6rem)/1.25 Amiri; }
+#c .k { font: 300 18px Alex; color: #f0a421; letter-spacing: .02em; }
+#c p { margin-top: 24px; font-size: 19px; color: #b8c4bd; line-height: 1.8; max-width: 32ch; }
+#c .cta a:first-child { background: #f0a421; color: #0f2b25; }
+#c .cta a:last-child { border: 1px solid rgba(243,241,234,.5); color: #f3f1ea; }
+</style>
+</head>
+<body>
+
+<section id="a">
+  <div class="tag">A — CONTEMPORARY ARCHITECTURAL LUXURY</div>
+  <nav><b>المنار الدولية</b><span>الرئيسية · قصتنا · منتجاتنا · تواصل معنا</span><span>English</span></nav>
+  <div class="arch"></div><div class="floor"></div><div class="shadow"></div>
+  <img class="pack" src="../../al-manar-web/public/media/v7/pack_hero.webp" alt="">
+  <div class="copy">
+    <div class="est">منذ 1995</div>
+    <h1>نصنع الجودة…<br>ونمنح الأسطح حياة.</h1>
+    <p>مؤسسة المنار الدولية لصناعة الدهانات والمعاجين، خبرة تمتد منذ عام 1995.</p>
+    <div class="cta"><a href="#">استكشف منتجاتنا</a><a href="#">اكتشف قصتنا</a></div>
+  </div>
+</section>
+
+<section id="b">
+  <div class="tag">B — ART OF COLOR</div>
+  <nav><b>المنار الدولية</b><span>الرئيسية · قصتنا · منتجاتنا · تواصل معنا</span><span>English</span></nav>
+  <div class="field"></div><div class="field2"></div>
+  <svg class="stroke" viewBox="0 0 400 300" preserveAspectRatio="none"><path d="M20 230 C 90 120, 180 280, 260 150 S 380 60, 390 90" fill="none" stroke="#f3f2ee" stroke-width="22" stroke-linecap="round" opacity=".9"/></svg>
+  <img class="pack" src="../../al-manar-web/public/media/v7/pack_hero.webp" alt="">
+  <div class="copy">
+    <div class="swatches"><i style="background:#e2601c"></i><i style="background:#f0a421"></i><i style="background:#173e35"></i><i style="background:#cfcbc2"></i></div>
+    <h1>أكثر من لون،<em>حكاية من الجودة.</em></h1>
+    <p>مؤسسة المنار الدولية لصناعة الدهانات والمعاجين، منذ 1995.</p>
+    <div class="cta"><a href="#">استكشف منتجاتنا</a><a href="#">اكتشف قصتنا</a></div>
+  </div>
+</section>
+
+<section id="c">
+  <div class="tag">C — CINEMATIC INDUSTRIAL HERITAGE</div>
+  <nav><b>المنار الدولية</b><span>الرئيسية · قصتنا · منتجاتنا · تواصل معنا</span><span>English</span></nav>
+  <div class="year">1995</div><div class="beam"></div>
+  <img class="pack" src="../../al-manar-web/public/media/v7/pack_hero.webp" alt="">
+  <div class="copy">
+    <div class="k">مؤسسة المنار الدولية لصناعة الدهانات والمعاجين</div>
+    <h1>منذ 1995،<br>نصنع الجودة.</h1>
+    <p>خبرة أردنية تمتد لأكثر من ثلاثة عقود في صناعة الدهانات والمعاجين.</p>
+    <div class="cta"><a href="#">استكشف منتجاتنا</a><a href="#">اكتشف قصتنا</a></div>
+  </div>
+</section>
+</body>
+</html>
