@@ -20,11 +20,11 @@ test("root redirects to Arabic RTL with the V10 headline and the pack stage", as
 
 test.describe("splash", () => {
   test("dismisses by itself within 2 s, with no Skip button, and never replays", async ({ page }) => {
-    await page.goto("/ar");
+    await page.goto("/ar", { waitUntil: "domcontentloaded" });
     const splash = page.locator(".splash");
     await expect(splash).toBeVisible();
     await expect(page.getByRole("button", { name: /تخطي|skip/i })).toHaveCount(0);
-    expect(await splash.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe("none");
+    await expect.poll(() => splash.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe("none"); // once the stylesheet has applied
     await expect(splash).toBeHidden({ timeout: 2000 });
     await page.reload();
     await expect(page.locator("html")).not.toHaveAttribute("data-splash", /.*/);
@@ -69,7 +69,8 @@ test("navigation anchors reach each section", async ({ page, isMobile }) => {
       await page.getByRole("navigation", { name: "التنقل الرئيسي" }).getByRole("link", { name }).click();
     }
     await expect(page).toHaveURL(new RegExp(`#${id}$`));
-    await expect(page.locator(`#${id}`)).toBeInViewport({ ratio: 0.05 });
+    // the section's own heading is on screen (the products chapter is many screens tall)
+    await expect(page.locator(`#${id} :is(h2, .v-label)`).first()).toBeInViewport({ timeout: 12000 }); // a long smooth scroll on a busy machine
   }
 });
 
@@ -79,7 +80,7 @@ test("hero CTA jumps straight to the collection, past the pinned chapters", asyn
   const cta = page.locator('.v-hero a[href="#products"]');
   await expect(cta).toHaveText("استكشف المنتجات");
   await cta.click();
-  await expect(page.locator("#products")).toBeInViewport({ ratio: 0.05 });
+  await expect(page.locator("#shop-title")).toBeInViewport();
 });
 
 test("desktop: no horizontal overflow in Arabic or English, values track included", async ({ page, isMobile }) => {
@@ -142,14 +143,18 @@ test("language switch flips to English LTR", async ({ page, isMobile }) => {
   await expect(page.locator("h1")).toContainText("Beyond Color.");
 });
 
-test("homepage collection shows one pack per brand and leads to the full catalog", async ({ page }) => {
+test("the whole catalog is in the homepage: a 25 kg pail per brand, every product, the warehouse, no link away", async ({ page }) => {
   await skipSplash(page);
   await page.goto("/ar");
   const shop = page.locator("#products");
   await expect(shop.getByRole("heading", { name: "مجموعة المنتجات" })).toBeVisible();
   await expect(page.getByText("عينة تطوير")).toHaveCount(0);
-  await expect(shop.locator(".pk-card")).toHaveCount(6);
-  await expect(shop.getByRole("link", { name: "تصفح الكتالوج الكامل" })).toHaveAttribute("href", "/ar/products");
+  await expect(shop.locator(".cx-front > li")).toHaveCount(6);
+  await expect(shop.locator(".cx-front__brand")).toHaveText(["Luxses", "RT", "Lakers", "OPTEMA PLAST", "SISAR", "STEEL"]);
+  await expect(page.locator(".cx-we__n")).toContainText("٦");
+  await expect(shop.locator(".cx-results .pk-card")).toHaveCount(23);
+  await expect(shop.locator("#warehouse")).toHaveCount(1);
+  await expect(shop.locator('a[href="/ar/products"], a[href$="/products/warehouse"]')).toHaveCount(0);
   const sitemap = await (await page.request.get("/sitemap.xml")).text();
   expect(sitemap).not.toMatch(/fixture|dev-sample/);
   expect(sitemap).toContain("/ar/products/rt-metal-primer");
@@ -236,4 +241,70 @@ test.describe("reduced motion", () => {
     await expect(page.locator(".pin-spacer")).toHaveCount(0);
     for (const el of await page.locator("[data-reveal]").all()) await expect(el).toHaveCSS("opacity", "1");
   });
+});
+
+test("a product opens in a popup on the homepage, with everything, and closes back to the page", async ({ page }) => {
+  await skipSplash(page);
+  await page.goto("/ar");
+  const card = page.locator(".cx-results .pk-card").filter({ hasText: "آر تي أساس حديد" }).first();
+  await card.scrollIntoViewIfNeeded();
+  await card.locator(".pk-card__name a").click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/\/ar\?p=rt-metal-primer/);
+  await expect(dialog.locator(".pd__title")).toHaveText("آر تي أساس حديد مضاد للصدأ");
+  await expect(dialog.locator(".pd__opt")).toHaveCount(3);
+  await expect(dialog.locator(".pd__cta")).toHaveAttribute("href", /^https:\/\/wa\.me\/962799920995\?text=/);
+  await expect(dialog.getByRole("heading", { name: "طريقة الاستخدام" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(page).toHaveURL(/\/ar(#products)?$/);
+  // a shared link opens straight into the popup
+  await page.goto("/ar?p=luxses-polycoat&v=am-19");
+  await expect(page.getByRole("dialog").locator(".pd__badge-v")).toHaveText("٢٥ كغم");
+});
+
+test("the 3D warehouse: a brand or a size brings one shelf in front, the aisle comes back", async ({ page }) => {
+  await page.goto("/ar");
+  await page.locator("#warehouse").scrollIntoViewIfNeeded();
+  const wh = page.locator(".wh");
+  if (!(await wh.waitFor({ timeout: 8000 }).then(() => true, () => false))) test.skip(true, "no WebGL here");
+  await page.locator(".wh__chip", { hasText: "RT" }).click();
+  await expect(wh).toHaveClass(/is-focus/);
+  await expect(page.locator(".wh__now")).toContainText("RT");
+  await expect(page.locator(".wh__now-c")).toContainText("٧");
+  const range = page.locator(".wh__scale input");
+  await range.focus();
+  await page.keyboard.press("End");
+  await expect(page.locator(".wh__scale-v")).not.toHaveText("كل الأحجام");
+  await page.getByRole("button", { name: "الممر كاملًا" }).click();
+  await expect(wh).not.toHaveClass(/is-focus/);
+});
+
+test("the brush cursor is off until chosen, then paints in the chosen colour", async ({ page, isMobile }) => {
+  test.skip(isMobile, "fine pointers only");
+  await page.goto("/ar");
+  await expect(page.locator("html")).not.toHaveClass(/has-cb/);
+  await page.locator(".brush-tg__btn").click();
+  await page.locator(".brush-tg__sw > button").nth(2).click();
+  await expect(page.locator("html")).toHaveClass(/has-cb/);
+  await page.locator(".brush-tg__off").click();
+  await expect(page.locator("html")).not.toHaveClass(/has-cb/);
+});
+
+test("a brand opens a popup with all its products; a product opens over it and Back returns to the brand", async ({ page }) => {
+  await skipSplash(page);
+  await page.goto("/ar");
+  await page.locator(".cx-front__step", { hasText: "RT" }).click();
+  await expect(page).toHaveURL(/\?b=rt$/);
+  const dlg = page.getByRole("dialog");
+  await expect(dlg.locator(".pm-brand__name")).toHaveText("RT");
+  await expect(dlg.locator(".pk-card")).toHaveCount(4);
+  await dlg.locator(".pk-card__body a").first().click();
+  await expect(page).toHaveURL(/b=rt&p=/);
+  await expect(dlg.locator(".pd__opt").first()).toBeVisible();
+  await page.goBack();
+  await expect(page.locator(".pm-brand__name")).toHaveText("RT");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });

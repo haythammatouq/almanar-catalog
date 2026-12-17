@@ -22,7 +22,7 @@ Not yet checked:
 |---|---|---|---|
 | Arabic name مؤسسة المنار الدولية لصناعة الدهانات والمعاجين | Client (spec §2) | None | Yes |
 | English "Al Manar International Paints & Putties Establishment" | Working translation | No; pending approval | Yes, marked working in code |
-| Founded 1995 | Client | None | Yes |
+| Founded 1990 | Client | None | Yes |
 | Location: Al-Rajeeb, Abu Alanda, Amman | Client | None. The exact pin is not approved | Yes; general maps search only |
 | Phone 0799920995 / WhatsApp | Client | None | Yes |
 | Facebook page and reel URLs | Client | Not opened | Yes, as links |

@@ -74,7 +74,7 @@
 .story.is-enhanced .scene--product .scene__card { inset-inline-start: var(--gutter); top: 50%; translate: 0 -40%; width: min(30rem, 40vw); }
 .story.is-enhanced .scene--product.is-active .scene__card { translate: 0 -50%; }
 
-/* 03 1995: giant outlined year that recedes as you scroll */
+/* 03 1990: giant outlined year that recedes as you scroll */
 .story.is-enhanced .scene--year .scene__numeral {
   inset-inline-end: 3vw; top: 50%; translate: 0 -50%;
   font-family: var(--font-accent); font-weight: 700; font-size: min(36vw, 62svh);

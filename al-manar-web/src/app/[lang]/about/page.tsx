@@ -36,7 +36,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       <section className="section rule-top wrap" aria-labelledby="timeline-title">
         <h2 id="timeline-title" className="section-title">{ar ? "المسيرة" : "Our journey"}</h2>
         <ol className="timeline">
-          <li><span className="timeline__mark">1995</span><p>{ar ? "انطلاق مؤسسة المنار الدولية لصناعة الدهانات والمعاجين في الأردن، برؤية طموحة لتقديم منتجات عالية الجودة." : "Al Manar International Paints & Putties Establishment begins in Jordan, with an ambitious vision of high-quality products."}</p></li>
+          <li><span className="timeline__mark">1990</span><p>{ar ? "انطلاق مؤسسة المنار الدولية لصناعة الدهانات والمعاجين في الأردن، برؤية طموحة لتقديم منتجات عالية الجودة." : "Al Manar International Paints & Putties Establishment begins in Jordan, with an ambitious vision of high-quality products."}</p></li>
           <li><span className="timeline__mark">{ar ? "اليوم" : "Today"}</span><p>{ar ? "أكثر من ثلاثة عقود من الخبرة في صناعة الدهانات والمعاجين، مع التزام مستمر بالجودة والتطوير." : "More than three decades of expertise in paints and putties, with an ongoing commitment to quality and development."}</p></li>
         </ol>
       </section>

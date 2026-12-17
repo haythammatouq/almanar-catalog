@@ -2,11 +2,16 @@
 
 In priority order. Read `CLAUDE.md` and `PROJECT_STATUS.md` first. Current work: V10 on branch `redesign/homepage-v10` (local only). V9 is backed up as tag `backup/v9-midnight` and its branch; V8 is on `redesign/homepage-v8-luxury`.
 
+## Catalog experience follow-ups
+- Rebuild the PDFs whenever the catalog data changes: `npm run build && npx next start -p 3100`, then `node scripts/build-catalog-pdf.mjs`.
+- The PDF and the warehouse show the pack artwork, including the KM Paints / "Al Manar Paint" pail: internal preview only until the rights are confirmed.
+- Optional: real 3D models (or photos from several angles) of the drum, pail and small tin would let the warehouse show true 3D packs instead of the flat artwork.
+- Optional: the client's best sellers, if they want a "most requested" mark.
+
 ## Product collection follow-ups (Catalog 34 V2)
-- 6 packs still have no confirmed size: am-12 (wall putty, medium), am-13 (Luxses vinyl eggshell gallon), am-14 (gloss, small), am-15 and am-19 (Polycoat small and large-wide, type also unknown), am-22 (Luxses vinyl matt drum). Add them as a new patch file beside `whatsapp-updates-2026-12-17.json` (same format) and extend `applyPatch` in `scripts/import-catalog.mjs`; never edit the bundle's `catalog.json`.
-- Super Bond 2000 (am-09): the supplier confirmed 3.6 L but the pack image reads 4.5 L. The image was not changed; get a corrected label from a trusted original before any final publication.
+- Every pack has a size. Any later change goes in a `src/data/collection/size-updates-*.json` file; a size printed on the pack always wins.
 - Ask for the TDS/SDS of every product. The four bitumen products and the kerb emulsion show no usage steps until then.
-- Confirm with the company: the interior/exterior listing of three products and Super Bond 2000 under Decorative Materials.
+- Confirm with the company: Super Bond 2000 under Decorative Materials, STEEL Matt Emulsion and Luxses Vinyl Eggshell listed as interior only, linseed oil under surface preparation.
 - Review the catalog with the client (`/ar/products`, `/en/products`). Publishing to GitHub Pages needs the client's go-ahead.
 - Optional cleanup: remove the unused `components/catalog/*` and the fixture repository once the client approves.
 

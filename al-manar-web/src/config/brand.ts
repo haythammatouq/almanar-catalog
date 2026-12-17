@@ -14,7 +14,7 @@ export const brand = {
   },
   shortName: { ar: "المنار الدولية", en: "AL MANAR INTERNATIONAL" },
   descriptor: { ar: "لصناعة الدهانات والمعاجين", en: "Paints & Putties" },
-  established: 1995,
+  established: 1990,
   logo: null as null | { light: string; dark: string; alt: { ar: string; en: string } },
   contact: {
     phoneDisplay: "0799920995",

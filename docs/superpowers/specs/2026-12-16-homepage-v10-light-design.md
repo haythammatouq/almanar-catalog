@@ -13,7 +13,7 @@ This is a motion idea, not a logo or a registered symbol. It can be removed with
 
 ## Goals
 - An unmistakable first impression: a real-time 3D pack (from the existing Blender model, with the faithful reference label), lit by a light that follows the pointer.
-- The company is the narrative: 1995, quality, vision, mission, five values and audiences. Each chapter has its own composition; no repeated card grid.
+- The company is the narrative: 1990, quality, vision, mission, five values and audiences. Each chapter has its own composition; no repeated card grid.
 - The catalog is one click away at all times (hero CTA plus nav) and keeps all of its V9 logic.
 - Contact stays big, clear and direct.
 
@@ -40,7 +40,7 @@ Every animation has a reduced-motion path. Local commits only.
   2. Hero (pinned ~1.6 viewports): WebGL pack with spot light following the pointer and a soft floor reflection.
      Scroll rotates the pack and lifts the lid, and the headline splits. Spec headline: "أكثر من لون… جودة تصنع الفرق." / "Beyond Color. Built on Trust.".
      CTAs: explore products and our story.
-  3. 1995: a giant numeral revealed by a scroll-driven light sweep, plus the founding paragraph in line reveals.
+  3. 1990: a giant numeral revealed by a scroll-driven light sweep, plus the founding paragraph in line reveals.
   4. The pour: bone studio band; the V7 pour frames 133–205 scrubbed on a canvas next to "الجودة تبدأ من التفاصيل".
   5. Vision and mission: words light up as you read (scroll-scrubbed highlight).
   6. Values: a horizontal pinned track of five tall paint panels, each its own colour (RTL-aware). Vertical stack on mobile.

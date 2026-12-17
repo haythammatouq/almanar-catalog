@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { BrushToggle } from "./BrushToggle";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { otherLocale, type Locale } from "@/i18n/config";
 import { ui } from "@/content/ui";
@@ -93,6 +94,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           </ul>
         </nav>
         <div className="header-actions">
+          <BrushToggle locale={locale} />
           <ThemeSwitch locale={locale} />
           <a className="hdr-lang" href={otherHref} hrefLang={other} lang={other} aria-label={ui.nav.switchLabel[locale]}>
             {ui.nav.switchTo[locale]}

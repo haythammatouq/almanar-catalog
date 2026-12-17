@@ -3,7 +3,7 @@ import "./splash.css";
 
 /**
  * V10 splash, about 1.5 s, CSS only: in the dark, a vertical beam of light sweeps across the screen and
- * lights the name as it passes (Arabic, then AL MANAR INTERNATIONAL · EST. 1995), then everything fades.
+ * lights the name as it passes (Arabic, then AL MANAR INTERNATIONAL · EST. 1990), then everything fades.
  * It cannot get stuck, because nothing in React controls it:
  *  1. The inline head script (splashScript) shows it once per session, and only without
  *     reduced motion, by setting html[data-splash="1"] before first paint.

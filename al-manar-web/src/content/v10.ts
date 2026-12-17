@@ -7,7 +7,7 @@ import { about, headlines } from "./company";
  */
 export const v10 = {
   hero: {
-    kicker: { ar: "منذ 1995 · عمّان", en: "Since 1995 · Amman" } satisfies L10n,
+    kicker: { ar: "منذ 1990 · عمّان", en: "Since 1990 · Amman" } satisfies L10n,
     lines: [
       { ar: "أكثر من لون…", en: "Beyond Color." },
       { ar: "جودة تصنع الفرق.", en: "Built on Trust." },

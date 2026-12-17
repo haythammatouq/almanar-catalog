@@ -1,5 +1,49 @@
 # Project Status: Al Manar International
 
+## Founding year is 1990 (2026-12-17)
+- The client set the founding year to 1990. `brand.established` and every text, doc and label now say 1990 (EST. 1990, منذ 1990). PDFs rebuilt.
+
+## The catalog lives in the homepage (2026-12-17)
+- Chapter 07 is now the whole catalog (`HomeCatalog`), in this order: "we carry 6 brands" (the count comes from the data, so a 7th brand shows by itself), the front row (the 25 kg pail of each brand, same size), the catalog tools, the 3D warehouse inline, the search-and-filter catalog, the room guide. Only the PDF download leaves the page.
+- Products open in a popup on the same page (`ProductModal`, ?p=slug&v=pack, shareable; Esc, close, backdrop and Back close it). The flying pack now stays above the popup and hands over only once the popup has settled and its image is decoded (no blank stage, no second load). The product, brand and warehouse pages remain for direct links and the sitemap.
+- 3D warehouse (`warehouseScene.ts`): the aisle walk is back (bays on alternating sides, each with as many shelves as its packs need, signs turning to face you, true pack colours). Over the 3D: a brand filter and the size scale; choosing a brand and/or a size puts one shelf with just those packs straight in front of you ("the whole aisle" returns to the walk). The separate size-scale section was folded into this. The brand bar on top always shows where you are.
+- Brush cursor: optional (off by default) from the header's brush button, which also picks the colour (6 swatches or any colour); smaller, follows the pointer with no lag, short stroke. Brush render from Blender (`production/blender/scripts/make_cursor_brush.py`).
+- 3D packs are the original artwork on cards that each turn to face the visitor (in the aisle, the brand shelf and the size scale), so every pack is seen front-on, whole and sharp; soft alpha edges, contact shadow. (A cylinder version was tried and rejected by the client.) Aisle shelves are turned ~20° towards the visitor, the walk starts further back and the gaze settles on the bay in front. The stage (filter/size scale) uses the 1200 px artwork, so it is sharp.
+- Brands: the front row and the brand plates both show each brand's largest pack (`brandHero`, the 25 kg pail) at one size; clicking either opens the brand popup (?b=brand) with all its products; a product opens over it and Back returns to the brand.
+- Tests: 74 passed, 4 skipped (new: 3D filter, optional brush, popup, brand popup).
+
+## No size-source wording on the site (2026-12-17)
+- Client: where a size came from ("confirmed by the company" / "printed on the pack") is internal. Removed from product cards, product pages, the size scale note and the lineup note, and from three descriptions (linseed oil, RT eggshell, Super Bond). The source stays only in the data (`quantityStatus`). PDFs rebuilt; Playwright 67 passed / 3 skipped.
+
+## Every pack has a size (2026-12-17)
+- Last sizes from the client: Luxses Vinyl Matt 700 drum (am-22) 25 kg, Luxses wall putty medium (am-12) 5 kg; the Luxses gloss tins are 0.5 L (small, am-14, corrected from 1 L), 1 L (medium, am-11) and 3.6 L (large, am-10). All 34 packs now have a size.
+
+## The pack's label wins; Polycoat in three sizes (2026-12-17)
+- Client rule: whatever is printed on the pack has priority over any message. So Super Bond 2000 (am-09) is 4.5 L (label), not the 3.6 L of the WhatsApp message; Luxses Vinyl Matt 700 is interior and exterior (both labels say so).
+- Polycoat is one product in 7, 10 and 25 kg (am-15, am-18, am-19), named "زفتة لوكسيس بوليكوت – مستحلب بيتوميني بارد"; the separate "cold petroleum" product is gone (patch `moveVariants`). 23 products, 34 packs; only am-12 and am-22 have no size.
+- Exception at the client's request: the Luxses Bond bucket (am-06) carried a meaningless "100 LITRE"; the website copy `public/media/products/06-Luxses-Bond.png` now reads "1 KG" as the supplier said. The original in Reference_Assets is untouched.
+- PDFs rebuilt; Playwright 67 passed / 3 skipped, vitest 20/20.
+
+## Sizes from the client's chat, one name per product (2026-12-17)
+- The client gave three more sizes with photos of the packs: Luxses Vinyl Eggshell 700 (am-13) 5 kg, the small Luxses gloss tin (am-14) 1 L, the smallest Luxses Polycoat (am-15) 7 kg. Stored in `src/data/collection/size-updates-2026-12-17-chat.json`; 31 of 34 packs now have a size.
+- Every size of a product now carries the same name (the importer's `unifyNames`; a product with two different pack names stops the import). Arabic spelling follows the supplier and labels: لوكسيس, فاينل, إكشل.
+- Luxses Vinyl Matt 700 is now "لوكسيس إملشن فاينل مطفي 700" on both sizes and listed under interior paints only, because the supplier confirmed interior for the 5 kg pack and asked not to extend it to the drum unasked.
+- PDFs rebuilt; tests: vitest 20/20, Playwright collection 19 passed.
+
+## Catalog experience: motion, 3D and tools (2026-12-17)
+All under `src/components/collection/fx/`, `warehouse/` and the products layout; every effect has a reduced-motion path and the content works without it.
+- **Paint intro**: an amber paint curtain opens /products once per session. **Brush titles**: headings are written by a brush (`BrushTitle`). **Cursor brush**: on fine pointers the cursor is a brush that leaves a short paint trail over links.
+- **Pack flight**: a pack image flies from its card to the product page. **Tin lid**: a metal lid drops, twists and lifts between categories. **Drip**: cards that leave a filter melt and drip; arriving cards fill with paint. **Search spotlight**: typing lights the matches and fogs the rest; the results follow after 650 ms, Enter or blur.
+- **Brand tint**: the page glow takes the colour of the brand on screen (colours measured from the pack images by the import script).
+- **Inquiry pail** (سطل): a fixed pail fills as packs are added from cards or product pages; quantities, clear, and one WhatsApp message listing name, brand, size, count and pack ref (localStorage only).
+- **Brand walls** `/[lang]/products/brands/[brand]`: brush-written name in the brand colour, a draggable shelf of every pack by size, the brand's products. In the sitemap.
+- **Size scale** (#scale): a slider over every confirmed size (kg and L listed side by side, never converted); the packs of that size drop and bounce by weight class.
+- **Warehouse** `/[lang]/products/warehouse`: a Three.js aisle, one lit bay per brand in its colour, every pack on a shelf at its relative size; the scroll walks it (one ScrollTrigger), hover shows a card, click opens the pack. Lazy-loaded; with reduced motion or no WebGL only the HTML shelf list shows.
+- **Room guide** (#guide): a cutaway house; each part maps to one existing category (navigation only, no usage claims) and can filter the catalog.
+- **Magazine PDF**: `/[lang]/products/print` (A4, noindex, 18 pages) and `public/catalog/al-manar-catalog-{ar,en}.pdf` (~10 MB each), rebuilt with `node scripts/build-catalog-pdf.mjs [server]`. Linked from the tools strip on /products.
+- The proxy now answers unknown product and brand paths with a real 404 on the first visit too.
+- Checks: tsc, lint, build, vitest 20/20, Playwright 65 passed / 3 skipped (new `tests/e2e/catalog-fx.spec.ts`), no sideways overflow at 375 px.
+
 ## Catalog sizes from the supplier's WhatsApp (2026-12-17)
 `Reference_Assets/Catalog_34_V2/whatsapp-updates-2026-12-17.json` (the client's patch) is applied by `scripts/import-catalog.mjs` on top of the untouched bundle: 23 packs get a confirmed size (kg or L, never converted), the supplier's name for the pack, and colours where given (kerb emulsion black/yellow; gloss oil paint "several colours"). The size status reads "Size confirmed by the company", distinct from "Printed on the pack". Luxses Hardware was split into hot black bitumen (am-28 15 kg, am-23 20 kg) and cold black petroleum bitumen (am-01 1 kg); Polycoat lost am-21 (white water-based, 25 kg) and am-18 (cold petroleum, 10 kg) to their own products. Now 24 products, 34 packs. Contradicted copy (kerb paint, RT eggshell sheen) is corrected in `src/data/collection/copy-fixes.json`; split products show no usage steps until the TDS arrives. The catalog hero's size ladder now shows confirmed sizes from 0.5 L to 25 kg. Images untouched.
 
@@ -16,7 +60,7 @@ The client's product bundle (`Al_Manar_Claude_Catalog_34_V2.zip`) is live in the
 **Not approved by the client.** The concept plays on المنار as a lighthouse: light moves across a dark stage, and wherever it lands, colour appears.
 Design: `docs/superpowers/specs/2026-12-16-homepage-v10-light-design.md`. Plan: `docs/superpowers/plans/2026-12-16-homepage-v10-light.md`.
 - **Backup:** V9 is kept as tag `backup/v9-midnight` and branch `redesign/homepage-v9-midnight`. Nothing was deleted.
-- **Homepage order:** splash (light beam, ≤1.6 s) → hero → 01 origin (1995) → 02 craft (film excerpt) → 03 vision/mission → 04 five values → 05 light wall → 06 partners → 07 catalog → 08 contact → footer.
+- **Homepage order:** splash (light beam, ≤1.6 s) → hero → 01 origin (1990) → 02 craft (film excerpt) → 03 vision/mission → 04 five values → 05 light wall → 06 partners → 07 catalog → 08 contact → footer.
 - **Hero:** a live three.js scene of the pack, loaded from `public/media/v10/pack.glb` (2.1 MB).
   - The GLB is exported from the V7 Blender scene by `production/blender/scripts/export_pack_glb.py`.
   - A spotlight follows the pointer, and the lid opens as you scroll.
@@ -53,7 +97,7 @@ Design: `docs/superpowers/specs/2026-12-16-homepage-v10-light-design.md`. Plan: 
 
 ## V9 "Midnight luxury, catalog-first" (2026-12-15, branch `redesign/homepage-v9-midnight`, local only, from V8)
 **Not approved by the client.** Homepage and catalog only; no Blender, 3D or video work.
-- Homepage is now: splash (2D, ≤1.4 s, once per session) → nav → compact hero (~76svh) → full catalog → company (1995) → contact & location → footer.
+- Homepage is now: splash (2D, ≤1.4 s, once per session) → nav → compact hero (~76svh) → full catalog → company (1990) → contact & location → footer.
   The V8 story, values band and colour studio are off the homepage; their source files are kept.
 - Theme: Midnight dark (default) and Platinum light, both separately art-directed in `src/styles/tokens.css` (proposed tokens, not official branding).
   The switch is in the nav, persisted in `localStorage am-theme`, and applied by an inline head script (no flash).
@@ -74,7 +118,7 @@ Checkpoint **2026-12-15**, V8 "Luxury design first" homepage, branch `redesign/h
 
 ## V8: built and verified locally
 - **Identity system:** proposed (unofficial) palette, burgundy #50152A + midnight navy #101D35 + champagne gold #C8A96B + ivory #FAF7F2. Six alternate themes in `al-manar-web/src/config/themes.ts`. Type: Bodoni Moda + Noto Kufi Arabic (display), Jost + Noto Sans Arabic (body). Tokens are in `src/styles/tokens.css`.
-- **Splash** (`components/Splash.tsx`): 2D gold hairline with masked type (AL MANAR INTERNATIONAL / Arabic name / EST. 1995), about 1.7 s.
+- **Splash** (`components/Splash.tsx`): 2D gold hairline with masked type (AL MANAR INTERNATIONAL / Arabic name / EST. 1990), about 1.7 s.
   - No Skip button; it never blocks the page.
   - A 2.4 s watchdog, Escape, and a CSS failsafe all dismiss it.
   - Plays once per session; off with reduced motion or without JS.
@@ -84,7 +128,7 @@ Checkpoint **2026-12-15**, V8 "Luxury design first" homepage, branch `redesign/h
   - B Midnight Navy: editorial, centred.
   - C Ivory: burgundy type with a primary-colour panel.
   - All use the existing pack render (`/media/v7/pack_hero.webp`).
-- **Story** (1995, one viewport) and **vision / mission / five values** (one compact dark band).
+- **Story** (1990, one viewport) and **vision / mission / five values** (one compact dark band).
 - **Colour experience** (`components/home/ColorStudio.tsx`, `RoomScene.tsx`):
   - Room: a 2D SVG architectural room. Only the wall is painted; light, texture and mouldings stay on top.
   - Scroll: a scroll-driven, reversible paint edge over about one viewport.
@@ -125,10 +169,10 @@ Checkpoint **2026-12-15**, V8 "Luxury design first" homepage, branch `redesign/h
 - **Navigation:** wordmark, floating anchor capsule (الرئيسية / قصتنا / منتجاتنا / تواصل معنا) with the in-view section highlighted, language switch, WhatsApp. Phones get a bottom sheet.
 - **Hero** (direction A of three browser explorations in `production/design/hero-explorations.html`):
   - The 3D pack stands in a forest arch.
-  - Copy: "منذ 1995 / نصنع الجودة… ونمنح الأسطح حياة." (EN: "More Than Color. A Legacy of Quality.").
+  - Copy: "منذ 1990 / نصنع الجودة… ونمنح الأسطح حياة." (EN: "More Than Color. A Legacy of Quality.").
   - Headlines are editable in `content/company.ts`.
 - **Story:** 18 scroll-driven scenes over the new 240-frame film (`content/storyboard.ts`, `components/story/`), one GSAP ScrollTrigger. Each scene has its own composition:
-  - Outlined 1995 that recedes as you scroll; a counter running to 30+.
+  - Outlined 1990 that recedes as you scroll; a counter running to 30+.
   - Forest and mineral panels that paint in.
   - Value "paint chips" that collect into a fanned deck.
   - A flowing partner line and a serif closing.

@@ -27,7 +27,7 @@ Date: 2026-12-15. All commands were run in `al-manar-web/` against the productio
 ## Bugs found and fixed this round
 - Visitors whose browser was set to English were sent to `/en` from the root. The root now always defaults to Arabic and remembers the visitor's choice.
 - The story could measure its scroll length before the pinned layout was applied. The class is now applied first, and the story refreshes again once the page and fonts have loaded.
-- On the About page, the outlined "1995" was anchored under the headline because of its forced LTR direction.
+- On the About page, the outlined "1990" was anchored under the headline because of its forced LTR direction.
 - The wordmark's second line wrapped at 375 px.
 - Story labels lost contrast over the bright pail. They now have a dark text shadow.
 - The vision and mission scenes are now on the start side, set in the body face for readability.

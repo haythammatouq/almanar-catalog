@@ -1,4 +1,4 @@
-# AL MANAR INTERNATIONAL — PAINTS & PUTTIES — EST. 1995
+# AL MANAR INTERNATIONAL — PAINTS & PUTTIES — EST. 1990
 ## The Legacy Beyond Color | Cinematic Digital Flagship
 ### V5.0 consolidated implementation specification and initial production handoff
 
@@ -20,7 +20,7 @@ Act as a coordinated creative director, industrial brand strategist, UI/UX and A
 
 - Sole approved Arabic company name: **مؤسسة المنار الدولية لصناعة الدهانات والمعاجين**.
 - Working English translation, pending official approval: **Al Manar International Paints & Putties Establishment**; short display name **AL MANAR INTERNATIONAL**.
-- Establishment year: 1995, according to company-provided content.
+- Establishment year: 1990, according to company-provided content.
 - Industry: paints and putties manufacturing.
 - Location: المملكة الأردنية الهاشمية – عمّان – أبو علندا – الرجيب. English: Amman, Abu Alanda, Al-Rajeeb, Jordan.
 - Telephone: 0799920995; international: +962799920995; link: `tel:+962799920995`.
@@ -36,7 +36,7 @@ Conduct focused public research using the exact name, telephone, provided page, 
 
 At the time of this brief only one 3D-rendered paint-bucket image is available to the client. The latest Claude handoff identifies it as a KM Paints “Vinyl Silk” bucket. The relationship between that packaging and Al Manar International is **not confirmed**. Treat the image as a visual/geometry/lighting reference only until the client confirms provenance and usage rights. Do not adopt KM Paints, Vinyl Silk, or any other visible brand as the institution's identity or publish the bucket as a verified product. Do not substitute any previous mistaken brand name. Preserve the original source unchanged. If using a provisional model publicly would imply an unsupported affiliation, use a neutral unbranded visualization instead; keep unapproved product images in private development assets. Do not invent rear label text or imitate third-party marks on public assets.
 
-The original company logo, original packaging artwork, dimensions, product photos, approved catalog, technical data, factory photos and further brand information are not yet available. Do not block development on these. Use the official company name and 1995 as elegant temporary typography; do not generate a fake logo. Treat estimated geometry, materials and colors as provisional. Extract a provisional visual palette from the image only where it does not misrepresent the company. Final colors require approved assets.
+The original company logo, original packaging artwork, dimensions, product photos, approved catalog, technical data, factory photos and further brand information are not yet available. Do not block development on these. Use the official company name and 1990 as elegant temporary typography; do not generate a fake logo. Treat estimated geometry, materials and colors as provisional. Extract a provisional visual palette from the image only where it does not misrepresent the company. Final colors require approved assets.
 
 Save the client-supplied reference to `Reference_Assets/Products/Hero_Product/` when available as a local file. If only attached in chat, use the supported attachment mechanism; do not invent an accessible path. The client may later place the image there. If it is not accessible yet, proceed with the website foundation, story and replaceable cinematic architecture; do not pretend to have inspected it.
 
@@ -56,7 +56,7 @@ Ask only for genuinely necessary inputs or authorization (credentials, paid serv
 
 ## 5. Creative direction and design system
 
-Creative concept: **THE LEGACY BEYOND COLOR**; cinematic industrial luxury. Proposed editable headline: **أكثر من لون... جودة تصنع الفرق.** / **Beyond Color. Built on Trust.** Alternative: **خبرة عريقة، جودة مستمرة، وثقة تُبنى منذ عام 1995.** / **A Legacy of Quality. Since 1995.** These are creative proposals, not registered slogans.
+Creative concept: **THE LEGACY BEYOND COLOR**; cinematic industrial luxury. Proposed editable headline: **أكثر من لون... جودة تصنع الفرق.** / **Beyond Color. Built on Trust.** Alternative: **خبرة عريقة، جودة مستمرة، وثقة تُبنى منذ عام 1990.** / **A Legacy of Quality. Since 1990.** These are creative proposals, not registered slogans.
 
 Make the experience feel like a carefully directed luxury industrial commercial and a premium architectural-material showroom: realistic product imagery, strong editorial composition, sophisticated typography, deliberate contrast, generous negative space, precise alignment, controlled lighting, high-quality materials and meaningful motion. Draw inspiration from the execution quality of premium automotive/product presentations and award-winning interactive experiences without copying identities or layouts. Avoid generic SaaS layouts, repetitive rounded cards, random gradients, neon, excessive glassmorphism, cheap particles, artificial 3D, decorative clutter and CSS paint blobs. Luxury is not synonymous with black and gold; use approved brand colors when available.
 
@@ -74,9 +74,9 @@ Premium navigation: authentic logo when available, otherwise typographic company
 
 Five chapters: The Signature → The Legacy → The Philosophy → The Transformation → The Product Universe. Before the catalog, the **company is the narrative protagonist and the bucket is the visual protagonist**. Every meaningful scroll segment reveals something about the establishment; do not leave a long silent product video followed by a small About section. Story includes identity, establishment, heritage, manufacturing philosophy, vision, mission, values and audiences. Dedicated About page also contains all approved narrative.
 
-Splash: 2–3 seconds, skippable, session-aware/non-repeating on internal navigation, no forced audio or blocked content. In a premium studio, a controlled paint/material reveal introduces authentic logo when provided, or official company typography and EST. 1995 for now, then dissolves/wipes into the hero. Avoid loading spinner aesthetics and duplicate hydration animations. Reduced-motion and mobile alternatives; failure of media must not delay access.
+Splash: 2–3 seconds, skippable, session-aware/non-repeating on internal navigation, no forced audio or blocked content. In a premium studio, a controlled paint/material reveal introduces authentic logo when provided, or official company typography and EST. 1990 for now, then dissolves/wipes into the hero. Avoid loading spinner aesthetics and duplicate hydration animations. Reduced-motion and mobile alternatives; failure of media must not delay access.
 
-Hero: full viewport, strong commercial product composition (approved image/model or clearly provisional neutral visualization), realistic lighting/reflections/contact shadows and subtle motion. Main Arabic headline and English equivalent from section 5, company name, صناعة أردنية منذ عام 1995. Actions: اكتشف قصتنا / Discover Our Story, استعرض المنتجات / Explore Products, تواصل معنا / Contact Us. Elegant scroll cue. No forced journey before catalog access.
+Hero: full viewport, strong commercial product composition (approved image/model or clearly provisional neutral visualization), realistic lighting/reflections/contact shadows and subtle motion. Main Arabic headline and English equivalent from section 5, company name, صناعة أردنية منذ عام 1990. Actions: اكتشف قصتنا / Discover Our Story, استعرض المنتجات / Explore Products, تواصل معنا / Contact Us. Elegant scroll cue. No forced journey before catalog access.
 
 ## 8. Signature scroll-driven journey: 18-scene storyboard
 
@@ -84,10 +84,10 @@ Initial target 8–12 desktop viewport heights, extend or shorten according to a
 
 | Progress | Visual direction | Corporate narrative |
 |---|---|---|
-| 0–5% | Controlled studio darkness, product silhouette, identity reveal | AL MANAR INTERNATIONAL / EST. 1995 / جودة نبني بها الثقة ونصنع بها الفرق. |
-| 5–10% | Bucket becomes visible | مؤسسة المنار الدولية لصناعة الدهانات والمعاجين — صناعة أردنية منذ عام 1995. |
+| 0–5% | Controlled studio darkness, product silhouette, identity reveal | AL MANAR INTERNATIONAL / EST. 1990 / جودة نبني بها الثقة ونصنع بها الفرق. |
+| 5–10% | Bucket becomes visible | مؤسسة المنار الدولية لصناعة الدهانات والمعاجين — صناعة أردنية منذ عام 1990. |
 | 10–15% | Slow product rotation and identity/packaging close-up, only approved artwork | هوية صناعية راسخة. خبرة وجودة وثقة. Do not invent logo symbolism. |
-| 15–22% | Camera approaches; lid begins separating; 1995 editorial typography | من هنا بدأت المسيرة. انطلقت المؤسسة برؤية طموحة لتقديم منتجات عالية الجودة تلبي احتياجات الأسواق وتواكب تطورات قطاع البناء والتشطيبات. |
+| 15–22% | Camera approaches; lid begins separating; 1990 editorial typography | من هنا بدأت المسيرة. انطلقت المؤسسة برؤية طموحة لتقديم منتجات عالية الجودة تلبي احتياجات الأسواق وتواكب تطورات قطاع البناء والتشطيبات. |
 | 22–30% | Lid rises; interior gradually revealed | أكثر من ثلاثة عقود من الخبرة. مسيرة صناعية ترتكز على الجودة والتطوير المستمر والموثوقية. |
 | 30–37% | Fully open; material macro and realistic lighting | الجودة تبدأ من التفاصيل. الاهتمام بجودة التصنيع، وتطوير المنتجات، واختيار المواد الخام بعناية. |
 | 37–44% | Macro material depth, highlights and reflections | التطوير المستمر. مواكبة أحدث التوجهات في صناعة الدهانات ومواد التشطيب وتلبية احتياجات السوق. |
@@ -100,7 +100,7 @@ Initial target 8–12 desktop viewport heights, extend or shorten according to a
 | 79–84% | Wider architectural surface transformation | 05 الالتزام / COMMITMENT — الحرص على رضا العملاء وتلبية تطلعاتهم. |
 | 84–89% | Brush or roller enters, distributes material | من جودة التصنيع إلى جودة النتيجة. Proposed marketing statement, not a technical claim. |
 | 89–94% | Camera reveals architectural composition | نعمل من أجل شركائنا: التجار، الموزعون، المقاولون، شركات الإنشاءات، محلات مواد البناء، الأفراد. |
-| 94–97% | Painted surface fills frame; company identity returns | المنار الدولية… خبرة عريقة، جودة مستمرة، وثقة تُبنى منذ عام 1995. |
+| 94–97% | Painted surface fills frame; company identity returns | المنار الدولية… خبرة عريقة، جودة مستمرة، وثقة تُبنى منذ عام 1990. |
 | 97–100% | Painted surface transitions into showroom | اكتشف عالم منتجات المنار الدولية / Discover Our Product Universe. Reveal approved categories/products, not fictional catalog data. |
 
 Translate scenes into professional English without altering factual meaning. Integrate approved factory/brand imagery only when available; do not present generated imagery as the factory. Narrative can use shorter copy while preserving source meaning. Maintain direct access to complete content on About.
@@ -147,9 +147,9 @@ Photography pipeline: consistent studio lighting, scale, angle, aspect ratios an
 
 مؤسسة المنار الدولية لصناعة الدهانات والمعاجين
 
-خبرة تمتد منذ عام 1995… جودة نبني بها الثقة ونصنع بها الفرق.
+خبرة تمتد منذ عام 1990… جودة نبني بها الثقة ونصنع بها الفرق.
 
-تُعد مؤسسة المنار الدولية لصناعة الدهانات والمعاجين من المؤسسات الصناعية الأردنية التي تمتلك مسيرة تمتد منذ عام 1995 في مجال صناعة الدهانات والمعاجين، حيث انطلقت برؤية طموحة تهدف إلى تقديم منتجات عالية الجودة تلبي احتياجات الأسواق وتواكب تطورات قطاع البناء والتشطيبات.
+تُعد مؤسسة المنار الدولية لصناعة الدهانات والمعاجين من المؤسسات الصناعية الأردنية التي تمتلك مسيرة تمتد منذ عام 1990 في مجال صناعة الدهانات والمعاجين، حيث انطلقت برؤية طموحة تهدف إلى تقديم منتجات عالية الجودة تلبي احتياجات الأسواق وتواكب تطورات قطاع البناء والتشطيبات.
 
 على مدار أكثر من ثلاثة عقود، حرصت المؤسسة على ترسيخ مكانتها من خلال الاهتمام بجودة التصنيع، وتطوير المنتجات، واختيار المواد الخام بعناية، بما يضمن تقديم حلول عملية تجمع بين الأداء المتميز والموثوقية والقيمة الحقيقية للعملاء.
 
@@ -175,9 +175,9 @@ Photography pipeline: consistent studio lighting, scale, angle, aspect ratios an
 
 المملكة الأردنية الهاشمية – عمّان – أبو علندا – الرجيب.
 
-المنار الدولية… خبرة عريقة، جودة مستمرة، وثقة تُبنى منذ عام 1995.
+المنار الدولية… خبرة عريقة، جودة مستمرة، وثقة تُبنى منذ عام 1990.
 
-Provide an accurate professional English translation; preserve the complete Arabic source on About Us. Build a dedicated editorial company profile with a timeline starting 1995, identity, history, manufacturing philosophy, quality, vision/mission/values, customer segments, location and partnership invitation. All content available independently of animation. Do not invent additional dates or achievements.
+Provide an accurate professional English translation; preserve the complete Arabic source on About Us. Build a dedicated editorial company profile with a timeline starting 1990, identity, history, manufacturing philosophy, quality, vision/mission/values, customer segments, location and partnership invitation. All content available independently of animation. Do not invent additional dates or achievements.
 
 ## 14. Quality, business, media and contact
 
@@ -187,7 +187,7 @@ Business & Distribution: premium B2B experience for merchants, wholesalers, dist
 
 WhatsApp URL generation with correct URL encoding and localized Arabic/English messages, using selected real product/variant. General Arabic: مرحبًا، أرغب بالاستفسار عن منتجات مؤسسة المنار الدولية لصناعة الدهانات والمعاجين. شكرًا لكم. Product: مرحبًا، أرغب بالاستفسار عن منتج [اسم المنتج] بحجم [الحجم]، وأود معرفة المزيد من التفاصيل. شكرًا لكم. B2B: مرحبًا، أرغب بالتواصل مع مؤسسة المنار الدولية لمناقشة فرص التعاون التجاري والتوزيع والاستفسار عن المنتجات. Floating WhatsApp control must not obstruct content. Opening WhatsApp is not sending a message; do not claim delivery.
 
-Contact: company name, 1995, supplied location and phone, click-to-call, WhatsApp, Facebook, copy number, directions and business/product inquiry. Use a general Google Maps search for supplied location until exact map pin approved; no fabricated coordinates, hours or email. Facebook reel separate, direct link if embed unreliable. Avoid unnecessary tracking.
+Contact: company name, 1990, supplied location and phone, click-to-call, WhatsApp, Facebook, copy number, directions and business/product inquiry. Use a general Google Maps search for supplied location until exact map pin approved; no fabricated coordinates, hours or email. Facebook reel separate, direct link if embed unreliable. Avoid unnecessary tracking.
 
 Media Gallery/Technical Resources: approved product photos/renders, videos, factory photos, demonstrations, Facebook media, PDFs/TDS/SDS, captions, full-screen accessible viewers and responsive optimized media. Hide unavailable material. Inspiration page may use clearly labelled creative illustrations when approved, not false factory/project photography. Optional later modules: interactive color visualization (screen colors may differ), before/after, comparison, 360°, material estimation using verified coverage only, dealer locator, downloadable catalog, QR codes and shareable selections. Do not activate unverified modules or delay core site for them.
 

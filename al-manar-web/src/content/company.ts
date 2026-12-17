@@ -7,13 +7,13 @@ import type { L10n } from "@/i18n/config";
  */
 export const about = {
   tagline: {
-    ar: "خبرة تمتد منذ عام 1995… جودة نبني بها الثقة ونصنع بها الفرق.",
-    en: "Expertise since 1995… quality on which we build trust and make the difference.",
+    ar: "خبرة تمتد منذ عام 1990… جودة نبني بها الثقة ونصنع بها الفرق.",
+    en: "Expertise since 1990… quality on which we build trust and make the difference.",
   },
   paragraphs: [
     {
-      ar: "تُعد مؤسسة المنار الدولية لصناعة الدهانات والمعاجين من المؤسسات الصناعية الأردنية التي تمتلك مسيرة تمتد منذ عام 1995 في مجال صناعة الدهانات والمعاجين، حيث انطلقت برؤية طموحة تهدف إلى تقديم منتجات عالية الجودة تلبي احتياجات الأسواق وتواكب تطورات قطاع البناء والتشطيبات.",
-      en: "Al Manar International Paints & Putties Establishment is a Jordanian industrial establishment whose journey in manufacturing paints and putties dates back to 1995. It began with an ambitious vision: to deliver high-quality products that meet market needs and keep pace with developments in the construction and finishing sector.",
+      ar: "تُعد مؤسسة المنار الدولية لصناعة الدهانات والمعاجين من المؤسسات الصناعية الأردنية التي تمتلك مسيرة تمتد منذ عام 1990 في مجال صناعة الدهانات والمعاجين، حيث انطلقت برؤية طموحة تهدف إلى تقديم منتجات عالية الجودة تلبي احتياجات الأسواق وتواكب تطورات قطاع البناء والتشطيبات.",
+      en: "Al Manar International Paints & Putties Establishment is a Jordanian industrial establishment whose journey in manufacturing paints and putties dates back to 1990. It began with an ambitious vision: to deliver high-quality products that meet market needs and keep pace with developments in the construction and finishing sector.",
     },
     {
       ar: "على مدار أكثر من ثلاثة عقود، حرصت المؤسسة على ترسيخ مكانتها من خلال الاهتمام بجودة التصنيع، وتطوير المنتجات، واختيار المواد الخام بعناية، بما يضمن تقديم حلول عملية تجمع بين الأداء المتميز والموثوقية والقيمة الحقيقية للعملاء.",
@@ -58,21 +58,21 @@ export const about = {
     body: { ar: "عمّان، المملكة الأردنية الهاشمية.", en: "Amman, Hashemite Kingdom of Jordan." },
   },
   closing: {
-    ar: "المنار الدولية… خبرة عريقة، جودة مستمرة، وثقة تُبنى منذ عام 1995.",
-    en: "Al Manar International… deep-rooted expertise, consistent quality and trust built since 1995.",
+    ar: "المنار الدولية… خبرة عريقة، جودة مستمرة، وثقة تُبنى منذ عام 1990.",
+    en: "Al Manar International… deep-rooted expertise, consistent quality and trust built since 1990.",
   },
 };
 
 /** Homepage headlines (V8 brief). Editable copy, not registered slogans. */
 export const headlines = {
-  since: { ar: "منذ 1995", en: "Since 1995" },
+  since: { ar: "منذ 1990", en: "Since 1990" },
   primary: { ar: "جودة تتجاوز اللون.", en: "Quality beyond colour." },
   v8: { ar: "أكثر من لون… إرث من الجودة.", en: "Beyond Color. A Legacy of Quality." },
-  alternative: { ar: "منذ 1995، نصنع الفرق في كل سطح.", en: "Since 1995, making the difference on every surface." },
+  alternative: { ar: "منذ 1990، نصنع الفرق في كل سطح.", en: "Since 1990, making the difference on every surface." },
   v7: { ar: "نصنع الجودة… ونمنح الأسطح حياة.", en: "More Than Color. A Legacy of Quality." },
   supporting: {
-    ar: "مؤسسة المنار الدولية لصناعة الدهانات والمعاجين، خبرة تمتد منذ عام 1995.",
-    en: "Al Manar International Paints & Putties Establishment, with experience dating back to 1995.",
+    ar: "مؤسسة المنار الدولية لصناعة الدهانات والمعاجين، خبرة تمتد منذ عام 1990.",
+    en: "Al Manar International Paints & Putties Establishment, with experience dating back to 1990.",
   },
-  madeIn: { ar: "صناعة أردنية منذ عام 1995", en: "Made in Jordan since 1995" },
+  madeIn: { ar: "صناعة أردنية منذ عام 1990", en: "Made in Jordan since 1990" },
 };

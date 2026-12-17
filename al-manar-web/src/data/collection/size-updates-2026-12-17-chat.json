@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 1,
+  "type": "size_updates",
+  "sourceDate": "2026-12-17",
+  "source": "Sizes stated by the client in the project chat, each with a photo of the pack artwork. The client's rule: what is printed on the pack wins over any message.",
+  "updates": [
+    {
+      "existingProductId": "luxses-vinyl-eggshell",
+      "variantId": "am-13",
+      "filename": "13-Luxses-Vinyl-Eggshell-Metal.png",
+      "sourceTextAr": "هذا 5 كيلو",
+      "quantityStatus": "confirmed_whatsapp",
+      "quantity": 5,
+      "unit": "kg",
+      "displayLabel": {
+        "ar": "5 كغم",
+        "en": "5 kg"
+      }
+    },
+    {
+      "existingProductId": "luxses-super-paint-gloss",
+      "variantId": "am-14",
+      "filename": "14-Luxses-Super-Paint-Gloss-Small.png",
+      "sourceTextAr": "الصغير 0.5 والوسط 1 والكبير 3.6 (صحّح 1 لتر السابق)",
+      "quantityStatus": "confirmed_whatsapp",
+      "quantity": 0.5,
+      "unit": "L",
+      "displayLabel": {
+        "ar": "0.5 لتر",
+        "en": "0.5 L"
+      }
+    },
+    {
+      "existingProductId": "luxses-polycoat",
+      "variantId": "am-15",
+      "filename": "15-Luxses-Polycoat-Small.png",
+      "sourceTextAr": "وهذا أصغر واحد 7 كيلو",
+      "quantityStatus": "confirmed_whatsapp",
+      "quantity": 7,
+      "unit": "kg",
+      "displayLabel": {
+        "ar": "7 كغم",
+        "en": "7 kg"
+      }
+    },
+    {
+      "existingProductId": "luxses-polycoat",
+      "variantId": "am-19",
+      "filename": "19-Luxses-Polycoat-Large-Wide.png",
+      "sourceTextAr": "بوليكوت فيه منه أحجام: 7 و10 و25",
+      "quantityStatus": "confirmed_whatsapp",
+      "quantity": 25,
+      "unit": "kg",
+      "displayLabel": {
+        "ar": "25 كغم",
+        "en": "25 kg"
+      }
+    },
+    {
+      "existingProductId": "luxses-super-bond-2000",
+      "variantId": "am-09",
+      "filename": "09-Luxses-Super-Bond-2000.png",
+      "sourceTextAr": "اعتمد أي شيء مكتوب على العبوة: الملصق 4.5 LITER (الواتساب قال 3.6 لتر)",
+      "quantityStatus": "confirmed_original_label",
+      "quantity": 4.5,
+      "unit": "L",
+      "displayLabel": {
+        "ar": "4.5 لتر",
+        "en": "4.5 L"
+      }
+    },
+    {
+      "existingProductId": "luxses-vinyl-matt-700",
+      "variantId": "am-22",
+      "filename": "22-Luxses-Vinyl-Matt-White-700-Large.png",
+      "sourceTextAr": "22 = 25 كيلو",
+      "quantityStatus": "confirmed_whatsapp",
+      "quantity": 25,
+      "unit": "kg",
+      "displayLabel": {
+        "ar": "25 كغم",
+        "en": "25 kg"
+      }
+    },
+    {
+      "existingProductId": "luxses-wall-putty",
+      "variantId": "am-12",
+      "filename": "12-Luxses-Wall-Putty-Medium.png",
+      "sourceTextAr": "12 = 5 كيلو",
+      "quantityStatus": "confirmed_whatsapp",
+      "quantity": 5,
+      "unit": "kg",
+      "displayLabel": {
+        "ar": "5 كغم",
+        "en": "5 kg"
+      }
+    }
+  ],
+  "suggestedGrouping": [],
+  "moveVariants": [
+    {
+      "variantId": "am-18",
+      "fromProductId": "luxses-polycoat-cold-petroleum",
+      "toProductId": "luxses-polycoat",
+      "reason": "The client: Polycoat comes in 7, 10 and 25 kg (am-15, am-18, am-19), with a photo of each."
+    }
+  ]
+}

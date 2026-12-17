@@ -1,6 +1,6 @@
 # Al Manar International: cinematic corporate website
 
-This is the bilingual corporate site (Arabic RTL by default, English LTR) for **مؤسسة المنار الدولية لصناعة الدهانات والمعاجين** (est. 1995). It tells the company's story through a scroll-driven sequence rendered in Blender.
+This is the bilingual corporate site (Arabic RTL by default, English LTR) for **مؤسسة المنار الدولية لصناعة الدهانات والمعاجين** (est. 1990). It tells the company's story through a scroll-driven sequence rendered in Blender.
 
 Start with `CLAUDE.md` (rules), then `PROJECT_STATUS.md` (current state) and `NEXT_ACTIONS.md` (what is next). The authoritative brief is `AL_MANAR_MASTER_SPEC_V5.md`.
 

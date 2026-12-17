@@ -25,9 +25,15 @@ export const ui = {
     },
   },
   /* V9 homepage (catalog first) */
+  brush: {
+    label: { ar: "فرشاة الرسم", en: "Paint brush" },
+    off: { ar: "بدون فرشاة", en: "No brush" },
+    colour: { ar: "لون", en: "Colour" },
+    any: { ar: "اختر أي لون", en: "Pick any colour" },
+  },
   v9: {
     headline: { ar: "جودة تتجاوز اللون.", en: "Quality beyond colour." },
-    support: { ar: "مؤسسة المنار الدولية لصناعة الدهانات والمعاجين، خبرة صناعية منذ عام 1995.", en: "Al Manar International Paints & Putties Establishment, manufacturing expertise since 1995." },
+    support: { ar: "مؤسسة المنار الدولية لصناعة الدهانات والمعاجين، خبرة صناعية منذ عام 1990.", en: "Al Manar International Paints & Putties Establishment, manufacturing expertise since 1990." },
     explore: { ar: "استكشف المنتجات", en: "Explore the products" },
     collection: { ar: "مجموعة المنتجات", en: "The Collection" },
     collectionLine: { ar: "الدهانات والمعاجين ومواد التشطيب، في مجموعة واحدة.", en: "Paints, putties and finishing materials, in one collection." },
@@ -38,7 +44,7 @@ export const ui = {
     remove: { ar: "إزالة", en: "Remove" },
     more: { ar: "اعرض المزيد", en: "Show more" },
     aboutTitle: { ar: "أكثر من ثلاثة عقود من الخبرة.", en: "More than three decades of expertise." },
-    aboutBody: { ar: "تعمل مؤسسة المنار الدولية لصناعة الدهانات والمعاجين منذ عام 1995 على تقديم منتجات موثوقة تجمع بين جودة التصنيع والتطوير المستمر.", en: "Since 1995, Al Manar International Paints & Putties Establishment has delivered reliable products that combine manufacturing quality with continuous development." },
+    aboutBody: { ar: "تعمل مؤسسة المنار الدولية لصناعة الدهانات والمعاجين منذ عام 1990 على تقديم منتجات موثوقة تجمع بين جودة التصنيع والتطوير المستمر.", en: "Since 1990, Al Manar International Paints & Putties Establishment has delivered reliable products that combine manufacturing quality with continuous development." },
     contactTitle: { ar: "تواصل معنا", en: "Get in touch" },
     themeDark: { ar: "الوضع الداكن", en: "Dark mode" },
     themeLight: { ar: "الوضع الفاتح", en: "Light mode" },
@@ -55,8 +61,8 @@ export const ui = {
     },
     storyTitle: { ar: "أكثر من ثلاثة عقود من الخبرة.", en: "More than three decades of expertise." },
     storyBody: {
-      ar: "منذ عام 1995، تعمل مؤسسة المنار الدولية لصناعة الدهانات والمعاجين على تقديم منتجات موثوقة تجمع بين جودة التصنيع، والتطوير المستمر، واختيار المواد الخام بعناية، لتلبية احتياجات قطاع البناء والتشطيبات.",
-      en: "Since 1995, Al Manar International Paints & Putties Establishment has delivered reliable products that combine manufacturing quality, continuous development and carefully selected raw materials, to meet the needs of the construction and finishing sector.",
+      ar: "منذ عام 1990، تعمل مؤسسة المنار الدولية لصناعة الدهانات والمعاجين على تقديم منتجات موثوقة تجمع بين جودة التصنيع، والتطوير المستمر، واختيار المواد الخام بعناية، لتلبية احتياجات قطاع البناء والتشطيبات.",
+      en: "Since 1990, Al Manar International Paints & Putties Establishment has delivered reliable products that combine manufacturing quality, continuous development and carefully selected raw materials, to meet the needs of the construction and finishing sector.",
     },
     storyPlace: { ar: "عمّان، الأردن", en: "Amman, Jordan" },
     storySince: { ar: "صناعة أردنية منذ", en: "Made in Jordan since" },

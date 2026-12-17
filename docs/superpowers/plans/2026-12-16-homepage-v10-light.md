@@ -78,14 +78,14 @@
   - `setProgress` maps 0→1 to a Y rotation of 0→1.2π, the lid rising to 0.12 m and tilting, and a camera dolly.
   - The loop renders only while the hero is on screen (IntersectionObserver).
 - [ ] HeroStage shows `/media/v7/pack_hero.webp` as `.hero__fallback`. It loads three only when `canUseWebGL() && !reduceMotion && !saveData`, then crossfades to the canvas on ready.
-- [ ] Hero markup: kicker "EST. 1995 · AMMAN", the split-line headline, the support line, CTAs `#products` and `#story`, and a scroll cue.
+- [ ] Hero markup: kicker "EST. 1990 · AMMAN", the split-line headline, the support line, CTAs `#products` and `#story`, and a scroll cue.
 - [ ] Commit.
 
 ### Task 5: Story chapters and the Motion controller
 **Files:** Create `content/v10.ts`, `components/v10/Motion.tsx`, `components/v10/Pour.tsx`, `components/v10/LightWall.tsx`, `components/v10/story.css`. Modify `app/[lang]/page.tsx`, `app/[lang]/home.css`.
 - [ ] `Motion.tsx`: one `useGSAP`/`gsap.context`, `matchMedia` for `(prefers-reduced-motion: no-preference)` and `(min-width: 900px)`. Scenes:
   - `[data-lines]` line reveals
-  - `[data-sweep]` 1995 light sweep
+  - `[data-sweep]` 1990 light sweep
   - `[data-words]` word highlight scrub
   - `[data-track]` horizontal values pin (desktop only, direction from `dir`)
   - `[data-wipe]` clip-path wipes
@@ -94,7 +94,7 @@
 - [ ] `LightWall.tsx`: the `wall_raw` photo; the painted layer is revealed by a radial mask at the pointer (or by a drag or tap on touch). Five swatches (the paint tokens) tint the paint layer. A note says the colours are illustrative.
 - [ ] Page order:
   1. Hero
-  2. `#story`: 1995, pour/quality, vision and mission, values track
+  2. `#story`: 1990, pour/quality, vision and mission, values track
   3. Light wall
   4. Audiences marquee
   5. `#products`: catalog, restyled heading

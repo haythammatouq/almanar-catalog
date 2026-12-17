@@ -4,7 +4,7 @@ import { asLocale } from "@/i18n/server";
 import { ui } from "@/content/ui";
 import { v10 } from "@/content/v10";
 import { messages, whatsappUrl } from "@/lib/whatsapp";
-import { CollectionShowcase } from "@/components/collection/CollectionShowcase";
+import { HomeCatalog } from "@/components/collection/home/HomeCatalog";
 import { LocationCard } from "@/components/home/LocationCard";
 import { WaIcon } from "@/components/WhatsAppFloat";
 import { Hero, Words } from "@/components/v10/Hero";
@@ -17,8 +17,8 @@ import "@/components/v10/v10.css";
 
 /*
  * V10 "Light reveals colour" homepage (2026-12-16, design proposal, not client-approved).
- * Hero (live 3D pack) → story: 1995 · quality (pour) · vision & mission · values → light & colour →
- * partners → the complete collection → contact. The V9 homepage is kept at tag backup/v9-midnight.
+ * Hero (live 3D pack) → story: 1990 · quality (pour) · vision & mission · values → light & colour →
+ * partners → the complete catalog, inside the page (products open in a popup) → contact. The V9 homepage is kept at tag backup/v9-midnight.
  * Every word is semantic HTML; motion is layered on by <Motion /> and stays optional.
  */
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -33,7 +33,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <PointerLight />
       <Hero locale={l} />
 
-      {/* ------------------------------------------------ 01 origin: 1995 */}
+      {/* ------------------------------------------------ 01 origin: 1990 */}
       <section id="story" className="v-origin" aria-labelledby="origin-title">
         <div className="wrap v-origin__grid">
           <p className="v-label"><span aria-hidden="true">01</span>{C.origin.label[l]}</p>
@@ -121,8 +121,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <h2 id="shop-title" className="shop__title v-h2">{v10.products.title[l]}</h2>
             <p className="shop__line">{v10.products.line[l]}</p>
           </header>
-          <CollectionShowcase locale={l} />
         </div>
+        <HomeCatalog locale={l} />
       </section>
 
       {/* ------------------------------------------------ 08 contact */}

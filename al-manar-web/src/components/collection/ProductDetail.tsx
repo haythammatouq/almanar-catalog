@@ -1,13 +1,15 @@
 "use client";
 
-import { useEffect, useRef, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, type KeyboardEvent } from "react";
 import type { Locale } from "@/i18n/config";
 import { brand as company } from "@/config/brand";
 import { collection as C } from "@/content/collection";
-import { isConfirmed, packImage, packLabel, packName, packOf, packsBySize, sizeSource, type CollectionProduct, type Pack } from "@/data/collection";
+import { packImage, packLabel, packName, packOf, packsBySize, type CollectionProduct } from "@/data/collection";
 import { useQuery } from "@/lib/query-state";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { PackFigure } from "./PackFigure";
+import { land } from "./fx/flight";
+import { addToPail } from "./Pail";
 
 /**
  * The product hero: a large lit stage with the selected pack, the size lineup (every pack of the
@@ -15,14 +17,20 @@ import { PackFigure } from "./PackFigure";
  * that pack. The choice is variant.id in ?v=, so the URL is shareable; an absent or unknown id falls
  * back to the product's default pack. Switching never reloads the page.
  */
-export function ProductDetail({ product: p, locale: l, children }: { product: CollectionProduct; locale: Locale; children?: React.ReactNode }) {
+export function ProductDetail({ product: p, locale: l, children, titleAs: Title = "h1", titleId }: { product: CollectionProduct; locale: Locale; children?: React.ReactNode; titleAs?: "h1" | "h2"; titleId?: string }) {
   const [query, setQuery] = useQuery();
   const pack = packOf(p, query.get("v"));
   const packs = packsBySize(p);
   const group = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const arrived = useRef(pack.id);
+
+  // A pack flying in from the catalog lands on this stage.
+  useLayoutEffect(() => {
+    land(arrived.current, stage.current?.querySelector<HTMLImageElement>(".pk-fig.is-on") ?? null);
+  }, []);
   const label = packLabel(pack, l);
   const name = packName(p, pack, l);
-  const status = (v: Pack) => ({ label: C.confirmed, company: C.confirmedCompany, none: C.unconfirmed })[sizeSource(v) ?? "none"][l];
 
   // Warm the cache with the other packs of this product, so a switch is instant.
   useEffect(() => {
@@ -53,7 +61,7 @@ export function ProductDetail({ product: p, locale: l, children }: { product: Co
 
   return (
     <div className="pd">
-      <div className="pd__stage pk-stage pk-stage--hero">
+      <div className="pd__stage pk-stage pk-stage--hero" ref={stage}>
         <span className="pk-stage__light" />
         <span className="pk-stage__beam" />
         <span className="pk-stage__floor" />
@@ -69,7 +77,7 @@ export function ProductDetail({ product: p, locale: l, children }: { product: Co
 
       <div className="pd__info">
         <p className="pd__brand"><span lang="en">{p.brand}</span></p>
-        <h1 className="pd__title">{p.name[l]}</h1>
+        <Title className="pd__title" id={titleId}>{p.name[l]}</Title>
         <p className="pd__alt" lang={l === "ar" ? "en" : "ar"}>{p.name[l === "ar" ? "en" : "ar"]}</p>
         <p className="pd__lede">{p.description[l]}</p>
         {(pack.colors || pack.colorsNote) && (
@@ -99,7 +107,6 @@ export function ProductDetail({ product: p, locale: l, children }: { product: Co
                     <PackFigure product={p} pack={v} locale={l} className="is-on" />
                   </span>
                   <span className="pd__opt-label">{packLabel(v, l)}</span>
-                  <span className={`pd__opt-k${isConfirmed(v) ? " is-ok" : ""}`}>{status(v)}</span>
                 </button>
               );
             })}
@@ -112,6 +119,13 @@ export function ProductDetail({ product: p, locale: l, children }: { product: Co
             <span>{C.ask[l]}</span>
             <span className="pd__cta-pack">{label}</span>
           </a>
+          <button
+            type="button" className="pd__add"
+            onClick={() => addToPail(pack.id, stage.current?.querySelector<HTMLImageElement>(".pk-fig.is-on") ?? null)}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.4 10.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8Z M5 9c0-6 14-6 14 0" /><path d="M12 12v5M9.5 14.5h5" /></svg>
+            {C.pail.add[l]}
+          </button>
           <a className="pd__call" href={company.contact.phoneHref}>{C.call[l]}</a>
         </div>
 

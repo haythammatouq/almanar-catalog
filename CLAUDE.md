@@ -9,7 +9,7 @@
 - Docs at root: spec, status, storyboard, asset manifest, etc.
 
 ## Brand rules (non-negotiable)
-- Only approved name: **مؤسسة المنار الدولية لصناعة الدهانات والمعاجين**. Working English: *Al Manar International Paints & Putties Establishment* / **AL MANAR INTERNATIONAL** (pending approval). EST. 1995.
+- Only approved name: **مؤسسة المنار الدولية لصناعة الدهانات والمعاجين**. Working English: *Al Manar International Paints & Putties Establishment* / **AL MANAR INTERNATIONAL** (pending approval). EST. 1990.
 - No invented logo, symbol, slogan claims, products, specs, certifications, customers, numbers, email, hours or map coordinates. Unknown fields stay hidden.
 - The bucket image in `Reference_Assets/Products/Hero_Product/` shows KM Paints / Vinyl Silk / "Al Manar Paint" branding whose relation to the company is **unconfirmed**. V7 (2026-12-15): the client asked to keep the original pack design, so the 3D pack carries a faithful unwrap of that artwork (`production/blender/scripts/make_reference_label.py`). Never redesign or alter it. This is approved for internal preview only: confirm ownership/rights before any public use or deploy.
 - Location: only the client's Google Maps link `https://maps.app.goo.gl/W1KRC7Ve4XWTT5L48` and the coordinates resolved from it (in `brand.ts`). The old Al-Rajeeb address and map search were rejected.

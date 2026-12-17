@@ -443,3 +443,35 @@ html[lang="en"] .pd__h { text-transform: uppercase; letter-spacing: 0.18em; font
 .cx-show__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid var(--c-line); color: var(--c-muted); font-size: var(--step--1); }
 .cx-show__foot p { margin: 0; }
 @media (max-width: 699px) { .cx-show__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------------------------------------------------------------- the catalog inside the homepage */
+.cx--home { padding-top: 0; }
+.cx-stats--home { margin: var(--space-5) auto var(--space-7); }
+/* the front row: one 25 kg pail per brand, the same size, evenly spaced */
+.cx-front {
+  --H: clamp(120px, 13.5vw, 230px);
+  list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: end; gap: clamp(0.5rem, 2vw, 2rem); container-type: inline-size;
+}
+.cx-front__step { position: relative; z-index: 1; display: flex; justify-content: center; }
+.cx-front__step .cx-ladder__link { width: 100%; }
+.cx-front__brand {
+  margin-top: var(--space-4); font-family: var(--font-display); font-style: italic; font-size: var(--step-1); color: var(--c-heading);
+  padding-bottom: 0.25rem; border-bottom: 2px solid var(--tint, var(--c-gold));
+}
+.cx-front__step .cx-ladder__name { text-align: center; max-width: 16ch; }
+.cx-front__step::before {
+  content: ""; position: absolute; inset: -10% 5% 35%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in oklab, var(--tint) 30%, transparent), transparent);
+  opacity: 0.55; transition: opacity 0.4s;
+}
+.cx-front__step:hover::before { opacity: 1; }
+@media (max-width: 899px) {
+  .cx-front { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-6); --H: 25vw; }
+  .cx-front__brand { font-size: var(--step-0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cx-front__step { animation: cx-rise calc(1000ms * var(--motion-k)) var(--ease-out) both; animation-delay: calc(var(--k) * 90ms + 200ms); }
+}
+.wh-home { margin-top: var(--space-9, 6rem); }
+.cx-home-browse { position: relative; }

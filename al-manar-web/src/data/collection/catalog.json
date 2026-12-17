@@ -1,5 +1,13 @@
 {
  "schemaVersion": "2.0.0",
+ "brandColors": {
+  "Lakers": "#4c92d1",
+  "Luxses": "#cbae07",
+  "OPTEMA PLAST": "#a61f4e",
+  "RT": "#1ea0eb",
+  "SISAR": "#114bb0",
+  "STEEL": "#131069"
+ },
  "contentNotice": {
   "ar": "أوصاف أولية مبنية على ملصقات العبوات الأصلية وإرشادات عامة. لا تُغني عن نشرات المصنع. الأحجام التقديرية الداخلية ليست أحجاماً مؤكدة ولا تظهر للعميل.",
   "en": "Draft descriptions based on original package labels and general practice. Not manufacturer technical instructions. Internal size estimates must not appear to customers."
@@ -81,12 +89,12 @@
     "exterior-paints"
    ],
    "name": {
-    "ar": "لوكسس فينيل مات أبيض 700",
-    "en": "Luxses Vinyl Matt Emulsion – White 700"
+    "ar": "لوكسيس إملشن فاينل مطفي 700",
+    "en": "Luxses Vinyl Matt Emulsion 700"
    },
    "description": {
-    "ar": "دهان إملشن فينيل بلمسة مطفية، مخصص للجدران الداخلية والخارجية المناسبة حسب الملصق.",
-    "en": "Matt vinyl emulsion for suitable interior and exterior walls as marked on the packaging."
+    "ar": "دهان إملشن فاينل بلمسة مطفية، أبيض 700. الملصق: داخلي – خارجي، ومقاوم للرطوبة والعفن.",
+    "en": "A matt vinyl emulsion, White 700. The label reads Interior – Exterior and moisture and mould resistant."
    },
    "howToUse": {
     "ar": [
@@ -121,8 +129,8 @@
       "en": "5 kg"
      },
      "name": {
-      "ar": "لوكسيس إملشن مطفي داخلي",
-      "en": "Luxses Interior Matt Emulsion"
+      "ar": "لوكسيس إملشن فاينل مطفي 700",
+      "en": "Luxses Vinyl Matt Emulsion 700"
      },
      "box": {
       "x": 0.155,
@@ -138,12 +146,16 @@
      "image": "products/22-Luxses-Vinyl-Matt-White-700-Large.png",
      "visualSize": "large",
      "packaging": "plastic",
-     "quantity": null,
-     "unit": null,
-     "quantityStatus": "needs_supplier_confirmation",
+     "quantity": 25,
+     "unit": "kg",
+     "quantityStatus": "confirmed_whatsapp",
      "displayLabel": {
-      "ar": "كبير / درم",
-      "en": "Large / drum"
+      "ar": "25 كغم",
+      "en": "25 kg"
+     },
+     "name": {
+      "ar": "لوكسيس إملشن فاينل مطفي 700",
+      "en": "Luxses Vinyl Matt Emulsion 700"
      },
      "box": {
       "x": 0.125,
@@ -227,11 +239,11 @@
    ],
    "familyId": "luxses-eggshell-range",
    "name": {
-    "ar": "لوكسس فينيل إيغشل 700",
+    "ar": "لوكسيس فاينل إكشل 700",
     "en": "Luxses Vinyl Eggshell 700"
    },
    "description": {
-    "ar": "دهان فينيل بتشطيب إيغشل، بلمعة هادئة بين المطفي واللامع.",
+    "ar": "دهان فاينل بتشطيب إكشل، بلمعة هادئة بين المطفي واللامع.",
     "en": "Vinyl eggshell paint with a subtle sheen between matt and gloss."
    },
    "howToUse": {
@@ -259,12 +271,12 @@
      "image": "products/13-Luxses-Vinyl-Eggshell-Metal.png",
      "visualSize": "medium",
      "packaging": "metal",
-     "quantity": null,
-     "unit": null,
-     "quantityStatus": "needs_supplier_confirmation",
+     "quantity": 5,
+     "unit": "kg",
+     "quantityStatus": "confirmed_whatsapp",
      "displayLabel": {
-      "ar": "وسط / جالون",
-      "en": "Medium / gallon"
+      "ar": "5 كغم",
+      "en": "5 kg"
      },
      "box": {
       "x": 0.132,
@@ -289,7 +301,7 @@
     "en": "Luxses Interior & Exterior Vinyl Silk"
    },
    "description": {
-    "ar": "دهان إملشن فينيل بلمسة حريرية للأعمال الداخلية والخارجية المناسبة وفق الملصق.",
+    "ar": "دهان إملشن فاينل بلمسة حريرية للأعمال الداخلية والخارجية المناسبة وفق الملصق.",
     "en": "Vinyl emulsion with a silk sheen for suitable interior and exterior surfaces as labeled."
    },
    "howToUse": {
@@ -437,7 +449,7 @@
     "en": "RT Vinyl Silk Glossy Emulsion"
    },
    "description": {
-    "ar": "دهان فينيل سيلك مائي بلمسة حريرية، للداخل والخارج وفق الملصق.",
+    "ar": "دهان فاينل سيلك مائي بلمسة حريرية، للداخل والخارج وفق الملصق.",
     "en": "Water-based vinyl silk paint with a silk sheen, marked for interior/exterior use."
    },
    "howToUse": {
@@ -500,7 +512,7 @@
     "en": "Luxses Eggshell – Plastic Pail"
    },
    "description": {
-    "ar": "دهان إيغشل بتشطيب منخفض اللمعان، للسطوح الداخلية والخارجية المناسبة حسب الملصق.",
+    "ar": "دهان إكشل بتشطيب منخفض اللمعان، للسطوح الداخلية والخارجية المناسبة حسب الملصق.",
     "en": "Low-sheen eggshell paint marked for suitable interior and exterior surfaces."
    },
    "howToUse": {
@@ -562,8 +574,8 @@
     "en": "RT Matt Eggshell – Plastic Pail"
    },
    "description": {
-    "ar": "دهان إكشل مائي سمّته الشركة مطفيًا، للاستعمال الداخلي والخارجي وفق الملصق.",
-    "en": "Water-based eggshell paint, named matt by the supplier, marked for interior and exterior use."
+    "ar": "دهان إكشل مائي بلمسة مطفية، للاستعمال الداخلي والخارجي وفق الملصق.",
+    "en": "Water-based eggshell paint with a matt look, marked for interior and exterior use."
    },
    "howToUse": {
     "ar": [
@@ -624,7 +636,7 @@
     "en": "SISAR Matt Emulsion"
    },
    "description": {
-    "ar": "دهان إملشن فينيل مطفي للداخل والخارج وفق الملصق، يحمل رمز 400–500.",
+    "ar": "دهان إملشن فاينل مطفي للداخل والخارج وفق الملصق، يحمل رمز 400–500.",
     "en": "Matt vinyl emulsion marked for interior/exterior use with label code 400–500."
    },
    "howToUse": {
@@ -711,7 +723,7 @@
     "en": "Lakers Matt Emulsion"
    },
    "description": {
-    "ar": "دهان فينيل مات مطفي للداخل والخارج حسب الملصق، بدرجة الأبيض 700.",
+    "ar": "دهان فاينل مات مطفي للداخل والخارج حسب الملصق، بدرجة الأبيض 700.",
     "en": "Matt vinyl paint marked for interior/exterior use, White 700."
    },
    "howToUse": {
@@ -772,7 +784,7 @@
     "en": "STEEL Matt Emulsion"
    },
    "description": {
-    "ar": "دهان إملشن فينيل بتشطيب مطفي للأعمال المناسبة في الجدران، وفق تعليمات المنتج.",
+    "ar": "دهان إملشن فاينل بتشطيب مطفي للأعمال المناسبة في الجدران، وفق تعليمات المنتج.",
     "en": "Matt vinyl emulsion for suitable wall surfaces according to product directions."
    },
    "howToUse": {
@@ -899,8 +911,8 @@
     "en": "Luxses Super Bond 2000"
    },
    "description": {
-    "ar": "مادة ربط من سلسلة سوبر بوند 2000. يشير الملصق إلى استخدامها في تجميل الحجر؛ التطبيق والأسطح المتوافقة يحتاجان تأكيد المصنع.",
-    "en": "Super Bond 2000 bonding product; the label refers to stone enhancement. Confirm application and compatible substrates with the supplier."
+    "ar": "مادة ربط من سلسلة سوبر بوند 2000. يشير الملصق إلى استخدامها في تجميل الحجر؛ اسألنا عن طريقة التطبيق والأسطح المناسبة.",
+    "en": "Super Bond 2000 bonding product; the label refers to stone enhancement. Ask us about application and suitable surfaces."
    },
    "howToUse": {
     "ar": [
@@ -927,12 +939,12 @@
      "image": "products/09-Luxses-Super-Bond-2000.png",
      "visualSize": "medium",
      "packaging": "metal",
-     "quantity": 3.6,
+     "quantity": 4.5,
      "unit": "L",
-     "quantityStatus": "confirmed_whatsapp",
+     "quantityStatus": "confirmed_original_label",
      "displayLabel": {
-      "ar": "3.6 لتر",
-      "en": "3.6 L"
+      "ar": "4.5 لتر",
+      "en": "4.5 L"
      },
      "name": {
       "ar": "لوكسيس سوبر بوند 2000",
@@ -958,8 +970,8 @@
     "exterior-paints"
    ],
    "name": {
-    "ar": "لوكسس سوبر بينت زيتي لامع",
-    "en": "Luxses Super Paint – Gloss Finish"
+    "ar": "لوكسيس دهان زيتي لامع",
+    "en": "Luxses Gloss Oil Paint"
    },
    "description": {
     "ar": "دهان زيتي بتشطيب لامع للاستخدام الداخلي والخارجي على الأسطح التي يوافق عليها المصنع.",
@@ -990,12 +1002,16 @@
      "image": "products/14-Luxses-Super-Paint-Gloss-Small.png",
      "visualSize": "small",
      "packaging": "metal",
-     "quantity": null,
-     "unit": null,
-     "quantityStatus": "needs_supplier_confirmation",
+     "quantity": 0.5,
+     "unit": "L",
+     "quantityStatus": "confirmed_whatsapp",
      "displayLabel": {
-      "ar": "صغير",
-      "en": "Small"
+      "ar": "0.5 لتر",
+      "en": "0.5 L"
+     },
+     "name": {
+      "ar": "لوكسيس دهان زيتي لامع",
+      "en": "Luxses Gloss Oil Paint"
      },
      "box": {
       "x": 0.172,
@@ -1067,7 +1083,7 @@
     "wall-preparation"
    ],
    "name": {
-    "ar": "لوكسس معجون الجدران",
+    "ar": "لوكسيس معجونة جدران",
     "en": "Luxses Wall Putty"
    },
    "description": {
@@ -1124,12 +1140,16 @@
      "image": "products/12-Luxses-Wall-Putty-Medium.png",
      "visualSize": "medium",
      "packaging": "plastic",
-     "quantity": null,
-     "unit": null,
-     "quantityStatus": "needs_supplier_confirmation",
+     "quantity": 5,
+     "unit": "kg",
+     "quantityStatus": "confirmed_whatsapp",
      "displayLabel": {
-      "ar": "وسط / جالون",
-      "en": "Medium / gallon"
+      "ar": "5 كغم",
+      "en": "5 kg"
+     },
+     "name": {
+      "ar": "لوكسيس معجونة جدران",
+      "en": "Luxses Wall Putty"
      },
      "box": {
       "x": 0.076,
@@ -1220,7 +1240,7 @@
     "en": "Painting & finishing auxiliaries"
    },
    "name": {
-    "ar": "لوكسس زيت الكتان مزدوج الغلي",
+    "ar": "لوكسيس زيت الكتان مزدوج الغلي",
     "en": "Luxses Double Boiled Linseed Oil"
    },
    "description": {
@@ -1282,12 +1302,12 @@
     "en": "Painting & finishing auxiliaries"
    },
    "name": {
-    "ar": "لوكسس زيت الكتان مزدوج الغلي – 40% Reduced",
+    "ar": "لوكسيس زيت الكتان مزدوج الغلي – 40% Reduced",
     "en": "Luxses Double Boiled Linseed Oil – 40% Reduced"
    },
    "description": {
-    "ar": "زيت كتان مزدوج الغلي يحمل عبارة 40% Reduced ووزن 3.6 كغم على العبوة الأصلية.",
-    "en": "Double-boiled linseed oil labeled 40% Reduced, with a net weight of 3.6 kg on the original package."
+    "ar": "زيت كتان مزدوج الغلي، مخفّف بنسبة 40%.",
+    "en": "Double-boiled linseed oil, 40% reduced."
    },
    "howToUse": {
     "ar": [
@@ -1572,7 +1592,7 @@
    ],
    "familyId": "luxses-bitumen",
    "name": {
-    "ar": "لوكسس بوليكوت – عازل بيتوميني",
+    "ar": "زفتة لوكسيس بوليكوت – مستحلب بيتوميني بارد",
     "en": "Luxses Polycoat – Cold Applied Bitumen Emulsion"
    },
    "description": {
@@ -1604,12 +1624,16 @@
      "image": "products/15-Luxses-Polycoat-Small.png",
      "visualSize": "small",
      "packaging": "plastic",
-     "quantity": null,
-     "unit": null,
-     "quantityStatus": "needs_supplier_confirmation",
+     "quantity": 7,
+     "unit": "kg",
+     "quantityStatus": "confirmed_whatsapp",
      "displayLabel": {
-      "ar": "صغير",
-      "en": "Small"
+      "ar": "7 كغم",
+      "en": "7 kg"
+     },
+     "name": {
+      "ar": "زفتة لوكسيس بوليكوت – مستحلب بيتوميني بارد",
+      "en": "Luxses Polycoat – Cold Applied Bitumen Emulsion"
      },
      "box": {
       "x": 0.075,
@@ -1618,56 +1642,6 @@
       "h": 0.921
      }
     },
-    {
-     "id": "am-19",
-     "assetId": 19,
-     "filename": "19-Luxses-Polycoat-Large-Wide.png",
-     "image": "products/19-Luxses-Polycoat-Large-Wide.png",
-     "visualSize": "large-wide",
-     "packaging": "plastic",
-     "quantity": null,
-     "unit": null,
-     "quantityStatus": "needs_supplier_confirmation",
-     "displayLabel": {
-      "ar": "كبير عريض",
-      "en": "Large wide"
-     },
-     "box": {
-      "x": 0.055,
-      "y": 0.061,
-      "w": 0.89,
-      "h": 0.899
-     }
-    }
-   ]
-  },
-  {
-   "id": "luxses-polycoat-cold-petroleum",
-   "slug": "luxses-polycoat-cold-petroleum",
-   "brand": "Luxses",
-   "categoryId": "waterproofing",
-   "categoryIds": [
-    "waterproofing"
-   ],
-   "familyId": "luxses-bitumen",
-   "name": {
-    "ar": "زفتة لوكسيس نفطية باردة",
-    "en": "Luxses Cold Petroleum-Based Bitumen"
-   },
-   "description": {
-    "ar": "زفتة نفطية باردة من لوكسيس.",
-    "en": "Luxses cold petroleum-based bitumen."
-   },
-   "howToUse": {
-    "ar": [],
-    "en": []
-   },
-   "finish": null,
-   "labelCode": null,
-   "defaultVariantId": "am-18",
-   "contentStatus": "whatsapp_name_and_weight_only_pending_tds_sds",
-   "classificationStatus": "based_on_existing_label_review",
-   "variants": [
     {
      "id": "am-18",
      "assetId": 18,
@@ -1683,14 +1657,39 @@
       "en": "10 kg"
      },
      "name": {
-      "ar": "زفتة لوكسيس نفطية باردة",
-      "en": "Luxses Cold Petroleum-Based Bitumen"
+      "ar": "زفتة لوكسيس بوليكوت – مستحلب بيتوميني بارد",
+      "en": "Luxses Polycoat – Cold Applied Bitumen Emulsion"
      },
      "box": {
       "x": 0.031,
       "y": 0.045,
       "w": 0.935,
       "h": 0.924
+     }
+    },
+    {
+     "id": "am-19",
+     "assetId": 19,
+     "filename": "19-Luxses-Polycoat-Large-Wide.png",
+     "image": "products/19-Luxses-Polycoat-Large-Wide.png",
+     "visualSize": "large-wide",
+     "packaging": "plastic",
+     "quantity": 25,
+     "unit": "kg",
+     "quantityStatus": "confirmed_whatsapp",
+     "displayLabel": {
+      "ar": "25 كغم",
+      "en": "25 kg"
+     },
+     "name": {
+      "ar": "زفتة لوكسيس بوليكوت – مستحلب بيتوميني بارد",
+      "en": "Luxses Polycoat – Cold Applied Bitumen Emulsion"
+     },
+     "box": {
+      "x": 0.055,
+      "y": 0.061,
+      "w": 0.89,
+      "h": 0.899
      }
     }
    ]

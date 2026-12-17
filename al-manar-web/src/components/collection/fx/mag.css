@@ -1,0 +1,107 @@
+/* The magazine catalog: A4 pages on screen (stacked, with a shadow) and in print / PDF. */
+@page { size: A4; margin: 0; }
+
+body:has(.mag) :is(.site-header, .hdr, header[role="banner"]:not(.mag-run), footer, .wa-float, .pail, .pail__btn, .cb, .skip-link) { display: none !important; }
+body:has(.mag) main { padding: 0 !important; }
+body:has(.mag) { background: #2a2622; }
+
+.mag {
+  --mag-gold: #E9A23B; --mag-ink: #0b0a09; --mag-paper: #f6f1e9; --mag-text: #2a241d; --mag-muted: #7b6f60;
+  display: grid; justify-content: center; gap: 24px; padding: 32px 0 64px;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.mag-print {
+  position: fixed; z-index: 10; top: 16px; inset-inline-end: 16px; padding: 0.6rem 1.1rem; border-radius: 999px;
+  border: 1px solid var(--mag-gold); background: var(--mag-ink); color: var(--mag-gold); font: inherit; cursor: pointer;
+}
+.mag-page {
+  position: relative; width: 210mm; height: 297mm; overflow: hidden; box-sizing: border-box; padding: 18mm 16mm;
+  background: var(--mag-paper); color: var(--mag-text); box-shadow: 0 20px 60px -20px rgb(0 0 0 / 0.6);
+  break-after: page; page-break-after: always;
+}
+.mag-kicker { margin: 0 0 6mm; font-size: 9pt; letter-spacing: 0.14em; color: var(--mag-gold); font-weight: 600; }
+html[lang="en"] .mag-kicker { text-transform: uppercase; }
+.mag-folio { position: absolute; bottom: 9mm; inset-inline-end: 16mm; margin: 0; font-family: var(--font-numeral); font-size: 9pt; color: var(--mag-muted); }
+.mag-run { display: flex; justify-content: space-between; padding-bottom: 3mm; margin-bottom: 7mm; border-bottom: 0.4mm solid var(--tint, var(--mag-gold)); font-size: 8.5pt; color: var(--mag-muted); }
+.mag-run span:first-child { font-family: var(--font-latin); font-style: italic; font-size: 12pt; color: var(--mag-text); }
+.mag-note { position: absolute; bottom: 20mm; inset-inline: 16mm; margin: 0; font-size: 8pt; line-height: 1.6; color: var(--mag-muted); }
+
+/* cover */
+.mag-cover { background: var(--mag-ink); color: #f3ede3; display: flex; flex-direction: column; justify-content: flex-end; padding: 22mm 18mm; }
+.mag-cover__wash { position: absolute; inset: 0; background:
+  radial-gradient(60% 45% at 75% 22%, color-mix(in oklab, var(--mag-gold) 55%, transparent), transparent 70%),
+  radial-gradient(70% 50% at 10% 90%, color-mix(in oklab, var(--mag-gold) 18%, transparent), transparent 70%);
+}
+.mag-cover__wash::after { content: ""; position: absolute; inset: 14mm; border: 0.3mm solid color-mix(in oklab, var(--mag-gold) 60%, transparent); }
+.mag-cover > :not(.mag-cover__wash) { position: relative; }
+.mag-cover__est { margin: 0 0 auto; font-family: var(--font-numeral); letter-spacing: 0.3em; font-size: 9pt; color: var(--mag-gold); }
+.mag-cover__name { margin: 0; font-family: var(--font-ar-display); font-weight: 200; font-size: 26pt; line-height: 1.35; max-width: 15ch; }
+html[lang="en"] .mag-cover__name { font-family: var(--font-latin); font-weight: 400; font-size: 30pt; line-height: 1.05; }
+.mag-cover__title { margin: 8mm 0 0; font-family: var(--font-latin); font-style: italic; font-size: 64pt; line-height: 1; color: var(--mag-gold); }
+html[lang="ar"] .mag-cover__title { font-family: var(--font-ar-display); font-style: normal; font-weight: 200; font-size: 58pt; }
+.mag-cover__ed { margin: 4mm 0 0; font-size: 11pt; color: #cfc4b2; }
+.mag-cover__nums { display: flex; gap: 12mm; list-style: none; margin: 14mm 0 0; padding: 6mm 0 0; border-top: 0.3mm solid color-mix(in oklab, var(--mag-gold) 50%, transparent); }
+.mag-cover__nums li { display: grid; font-size: 9pt; color: #cfc4b2; }
+.mag-cover__nums strong { font-family: var(--font-numeral); font-weight: 400; font-size: 26pt; color: #f3ede3; }
+
+/* contents */
+.mag-toc ol { list-style: none; margin: 8mm 0 0; padding: 0; }
+.mag-toc li { display: grid; grid-template-columns: 14mm 1fr auto 14mm; align-items: baseline; gap: 4mm; padding: 6mm 0; border-bottom: 0.25mm solid #d9cfbf; }
+.mag-toc__n { font-family: var(--font-numeral); color: var(--tint); font-size: 12pt; }
+.mag-toc__name { font-family: var(--font-latin); font-style: italic; font-size: 26pt; line-height: 1; }
+.mag-toc__count { font-size: 9pt; color: var(--mag-muted); }
+.mag-toc__page { font-family: var(--font-numeral); font-size: 12pt; text-align: end; }
+
+/* brand opener */
+.mag-opener { background: var(--mag-ink); color: #f3ede3; }
+.mag-opener::before { content: ""; position: absolute; inset: 0; background: radial-gradient(80% 55% at 50% 30%, color-mix(in oklab, var(--tint) 55%, transparent), transparent 72%); }
+.mag-opener > * { position: relative; }
+.mag-opener .mag-kicker { color: color-mix(in oklab, var(--tint) 50%, #fff); }
+.mag-opener__n { position: absolute; top: 14mm; inset-inline-end: 16mm; font-family: var(--font-numeral); font-size: 80pt; line-height: 1; color: color-mix(in oklab, var(--tint) 60%, transparent); }
+.mag-opener__name { margin: 30mm 0 0; font-family: var(--font-latin); font-style: italic; font-weight: 400; font-size: 92pt; line-height: 0.95; }
+.mag-opener__count { margin: 6mm 0 0; font-size: 11pt; color: #cfc4b2; }
+.mag-opener__shelf {
+  --H: 52mm; position: absolute; inset-inline: 16mm; bottom: 26mm; display: flex; align-items: flex-end; justify-content: center; gap: 4mm;
+  list-style: none; margin: 0; padding: 0 0 3mm; border-bottom: 0.6mm solid color-mix(in oklab, var(--tint) 70%, #fff);
+}
+.mag-opener__shelf li { flex: none; }
+.mag .cx-ladder__fig .pk-fig { --img-shadow: drop-shadow(0 3mm 3mm rgb(0 0 0 / 0.35)); }
+
+/* product pages: four products to a page */
+.mag-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 8mm 10mm; height: calc(100% - 20mm); }
+.mag-prod { display: flex; flex-direction: column; min-height: 0; }
+.mag-prod__packs {
+  --H: 40mm; display: flex; align-items: flex-end; justify-content: center; gap: 3mm; height: 46mm; flex: none;
+  list-style: none; margin: 0 0 4mm; padding: 0 0 2mm; border-bottom: 0.4mm solid var(--tint);
+  background: radial-gradient(60% 80% at 50% 100%, color-mix(in oklab, var(--tint) 14%, transparent), transparent 70%);
+}
+.mag-prod__packs:has(li:nth-child(3)) { --H: 32mm; }
+.mag-prod__packs li { flex: none; }
+.mag-prod__cat { margin: 0; font-size: 7.5pt; letter-spacing: 0.08em; color: var(--tint); font-weight: 600; }
+.mag-prod__name { margin: 1.5mm 0 2mm; font-family: var(--font-ar-display); font-weight: 400; font-size: 13pt; line-height: 1.3; color: var(--mag-ink); }
+html[lang="en"] .mag-prod__name { font-family: var(--font-latin); font-size: 15pt; line-height: 1.1; }
+.mag-prod__desc { margin: 0; font-size: 8pt; line-height: 1.55; color: var(--mag-text); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+.mag-prod__sizes { display: flex; flex-wrap: wrap; align-items: baseline; gap: 1.5mm; margin: auto 0 0; padding-top: 3mm; }
+.mag-prod__sizes dt { font-size: 7.5pt; color: var(--mag-muted); margin-inline-end: 1mm; }
+.mag-prod__sizes dd { margin: 0; padding: 0.8mm 2.4mm; border: 0.25mm solid var(--tint); border-radius: 99px; font-size: 8pt; }
+.mag-prod__sizes dd em { font-style: normal; color: var(--mag-muted); margin-inline-start: 1.5mm; font-size: 7pt; }
+
+/* back page */
+.mag-back { background: var(--mag-ink); color: #f3ede3; display: flex; flex-direction: column; justify-content: center; }
+.mag-back__name { margin: 0 0 12mm; font-family: var(--font-ar-display); font-weight: 200; font-size: 24pt; line-height: 1.35; }
+html[lang="en"] .mag-back__name { font-family: var(--font-latin); font-weight: 400; }
+.mag-back__list { display: grid; gap: 6mm; margin: 0; }
+.mag-back__list div { display: grid; gap: 1mm; padding-bottom: 5mm; border-bottom: 0.25mm solid color-mix(in oklab, var(--mag-gold) 40%, transparent); }
+.mag-back__list dt { font-size: 8.5pt; color: var(--mag-gold); }
+.mag-back__list dd { margin: 0; font-size: 13pt; text-align: start; }
+.mag-back__list a { color: inherit; text-decoration: none; }
+.mag-back__city { margin: 10mm 0 0; color: #cfc4b2; font-size: 10pt; }
+.mag-back .mag-cover__est { margin-top: 6mm; }
+
+@media print {
+  body:has(.mag) { background: none; }
+  .mag { display: block; padding: 0; gap: 0; }
+  .mag-page { box-shadow: none; margin: 0; }
+  .mag-print { display: none; }
+}
+.mag-back { break-after: auto; page-break-after: auto; }

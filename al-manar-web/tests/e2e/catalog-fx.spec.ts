@@ -1,0 +1,105 @@
+import { expect, test, type Page } from "@playwright/test";
+import data from "../../src/data/collection/catalog.json" with { type: "json" };
+
+/* The catalog's tools and effects: brand walls, the inquiry pail, the size scale, the room guide,
+   the warehouse and the magazine PDF, against the production build. */
+
+const quiet = (page: Page) => page.addInitScript(() => { sessionStorage.setItem("am-splash", "1"); sessionStorage.setItem("am-paint", "1"); localStorage.removeItem("am-pail"); });
+const packs = data.products.flatMap((p) => p.variants.map((v) => ({ p, v })));
+
+test("brand wall: every brand has a page with its packs on the shelf, each linking to its product", async ({ page }) => {
+  await quiet(page);
+  for (const b of ["rt", "luxses"]) {
+    const res = await page.goto(`/ar/products/brands/${b}`);
+    expect(res?.status()).toBe(200);
+    const name = data.products.find((p) => p.brand.toLowerCase() === b)!.brand;
+    await expect(page.locator("h1")).toContainText(name);
+    const mine = packs.filter(({ p }) => p.brand === name);
+    await expect(page.locator(".bw-shelf__track > li")).toHaveCount(mine.length);
+    await expect(page.locator(".bw-shelf__track a").first()).toHaveAttribute("href", /\/ar\/products\/[a-z0-9-]+/);
+  }
+  expect((await page.request.get("/ar/products/brands/nope")).status()).toBe(404);
+});
+
+test("inquiry pail: add from a card, change the count, and the WhatsApp text lists the pack", async ({ page }) => {
+  await quiet(page);
+  await page.goto("/ar/products");
+  const add = page.locator(".cx-results .pk-card__add").first();
+  await expect(async () => {
+    await add.click();
+    await expect(page.locator(".pail__count")).toHaveText("١", { timeout: 1500 });
+  }).toPass();
+  await page.locator(".pail__btn").click();
+  const sheet = page.getByRole("dialog");
+  await expect(sheet.locator(".pail-item")).toHaveCount(1);
+  await sheet.getByRole("button", { name: "زيادة" }).click();
+  const href = decodeURIComponent((await sheet.locator(".pail-sheet__send").getAttribute("href"))!);
+  expect(href).toMatch(/^https:\/\/wa\.me\/962799920995\?text=/);
+  expect(href).toContain("العدد: 2");
+  expect(href).toMatch(/رمز: am-\d+/);
+  await sheet.getByRole("button", { name: "إفراغ السطل" }).click();
+  await expect(sheet.locator(".pail-sheet__empty")).toBeVisible();
+});
+
+test("size scale: the heaviest stop drops exactly the packs of that size", async ({ page }) => {
+  await quiet(page);
+  await page.goto("/en/products");
+  const range = page.locator(".sz__range input");
+  await range.scrollIntoViewIfNeeded();
+  await range.focus();
+  await page.keyboard.press("End");
+  await expect(page.locator(".sz__readout")).toHaveText("25 kg");
+  const n = packs.filter(({ v }) => v.quantity === 25 && v.unit === "kg").length;
+  await expect(page.locator(".sz__pack")).toHaveCount(n);
+  await expect(page.locator(".sz__pack a").first()).toHaveAttribute("href", /\/en\/products\//);
+});
+
+test("room guide: the roof leads to waterproofing and filters the catalog", async ({ page }) => {
+  await quiet(page);
+  await page.goto("/en/products");
+  await page.getByRole("button", { name: "The roof" }).click();
+  await expect(page.locator(".rg__cat")).toHaveText("Waterproofing & Moisture Protection");
+  const n = data.products.filter((p) => p.categoryIds.includes("waterproofing")).length;
+  await expect(page.locator(".rg__products > li")).toHaveCount(Math.min(6, n));
+  await page.locator(".rg__more").click();
+  await expect(page).toHaveURL(/cat=waterproofing/);
+  await expect(page.locator(".cx-results .pk-card")).toHaveCount(n);
+});
+
+test("warehouse: with reduced motion there is no 3D, and the shelf list links every pack", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto("/ar/products/warehouse");
+  await expect(page.locator("h1")).toBeVisible();
+  await expect(page.locator(".wh")).toHaveCount(0);
+  await expect(page.locator(".wh-list .bw-shelf__track > li")).toHaveCount(packs.length);
+  await ctx.close();
+});
+
+test("magazine catalog: print pages, and the PDF downloads from the catalog", async ({ page }) => {
+  await quiet(page);
+  await page.goto("/en/products/print");
+  await expect(page.locator(".mag-page")).toHaveCount(18);
+  await expect(page.locator(".mag-back")).toContainText("+962 79 992 0995");
+  await page.goto("/ar/products");
+  const link = page.locator("a.cx-tool--book");
+  await expect(link).toHaveAttribute("download", "");
+  const href = (await link.getAttribute("href"))!;
+  const pdf = await page.request.get(href);
+  expect(pdf.status()).toBe(200);
+  expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
+});
+
+test("reduced motion: no paint curtain, titles are plain, the sitemap lists the brand walls", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto("/ar/products");
+  await expect(page.locator("h1")).toBeVisible();
+  await page.waitForTimeout(600);
+  await expect(page.locator(".fx-paint")).toHaveCount(0);
+  await expect(page.locator(".brush.is-armed")).toHaveCount(0);
+  const sitemap = await (await page.request.get("/sitemap.xml")).text();
+  expect(sitemap).toContain("/ar/products/brands/rt");
+  expect(sitemap).not.toContain("/products/print");
+  await ctx.close();
+});

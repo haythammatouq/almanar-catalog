@@ -4,7 +4,7 @@ import { asset } from "@/lib/asset";
 
 /**
  * The client's product collection (bundle "Catalog 34 V2", imported by scripts/import-catalog.mjs).
- * 24 products · 34 packs · 7 categories · 6 brands, with the sizes the supplier confirmed on WhatsApp
+ * 23 products · 34 packs · 7 categories · 6 brands, with the sizes the supplier and the client confirmed
  * (2026-12-17) applied on import. catalog.json is the single source of truth; this module only adds typed
  * accessors and display helpers. Internal size estimates were stripped on import.
  */
@@ -50,6 +50,7 @@ const data = raw as unknown as {
   contentNotice: L10n;
   categories: CollectionCategory[];
   brands: string[];
+  brandColors: Record<string, string>;
   products: CollectionProduct[];
 };
 
@@ -59,14 +60,26 @@ export const products = data.products;
 
 /** Brands, largest range first (then by name), each with a URL-safe id. */
 export const brands = data.brands
-  .map((name) => ({ name, id: brandId(name), count: products.filter((p) => p.brand === name).length }))
+  .map((name) => ({ name, id: brandId(name), color: data.brandColors[name] ?? "#E9A23B", count: products.filter((p) => p.brand === name).length }))
   .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
+/** The pack that stands for a brand: its largest pack (the 25 kg pail for every current brand), so the six stand side by side at one size. */
+export function brandHero(name: string) {
+  return products.filter((p) => p.brand === name).flatMap((p) => p.variants.map((v) => ({ p, v })))
+    .sort((a, z) => packScale(z.v) - packScale(a.v) || (z.v.quantity ?? 0) - (a.v.quantity ?? 0))[0];
+}
 
 export function brandId(name: string) {
   return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+export const getBrand = (id: string) => brands.find((b) => b.id === id);
+/** The brand's signal colour, measured from its own pack artwork on import. */
+export const brandColor = (name: string) => data.brandColors[name] ?? "#E9A23B";
+/** Every pack with its product, for tools that work across the whole range. */
+export const allPacks = products.flatMap((p) => p.variants.map((v) => ({ p, v })));
+export const findPack = (id: string) => allPacks.find((x) => x.v.id === id);
 export const getCategory = (id: string) => categories.find((c) => c.id === id);
 export const packCount = products.reduce((n, p) => n + p.variants.length, 0);
 

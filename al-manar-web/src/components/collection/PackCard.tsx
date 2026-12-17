@@ -1,11 +1,12 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { collection as C } from "@/content/collection";
-import { getCategory, isConfirmed, packLabel, packOf, packsBySize, sizeSource, type CollectionProduct } from "@/data/collection";
+import { getCategory, packLabel, packOf, packsBySize, type CollectionProduct } from "@/data/collection";
 import { PackFigure } from "./PackFigure";
+import { FlyLink } from "./fx/FlyLink";
+import { addToPail } from "./Pail";
 
 /**
  * A product in the grid: a lit stage with the pack at its relative scale and, below, every pack of the
@@ -19,21 +20,22 @@ export function PackCard({ product: p, locale: l, index = 0 }: { product: Collec
   const primary = getCategory(p.categoryId);
   const href = `/${l}/products/${p.slug}${pack.id !== p.defaultVariantId ? `?v=${pack.id}` : ""}`;
   const nameId = `pk-${p.id}`;
+  const card = useRef<HTMLElement>(null);
 
   return (
-    <article className="pk-card" aria-labelledby={nameId} style={{ "--i": index } as React.CSSProperties}>
-      <Link href={href} className="pk-card__stage pk-stage" tabIndex={-1} aria-hidden="true">
+    <article className="pk-card" aria-labelledby={nameId} style={{ "--i": index } as React.CSSProperties} data-fly-root ref={card}>
+      <FlyLink pack={pack.id} href={href} className="pk-card__stage pk-stage" tabIndex={-1} aria-hidden="true">
         <span className="pk-stage__light" />
         <span className="pk-stage__floor" />
         {packs.map((v) => (
           <PackFigure key={v.id} product={p} pack={v} locale={l} className={v.id === pack.id ? "is-on" : ""} />
         ))}
         <span className="pk-card__brand">{p.brand}</span>
-      </Link>
+      </FlyLink>
       <div className="pk-card__body">
         {primary && <p className="pk-card__cat">{primary.name[l]}</p>}
         <h3 className="pk-card__name" id={nameId}>
-          <Link href={href}>{p.name[l]}</Link>
+          <FlyLink pack={pack.id} href={href}>{p.name[l]}</FlyLink>
         </h3>
         <p className="pk-card__alt" lang={l === "ar" ? "en" : "ar"}>{p.name[l === "ar" ? "en" : "ar"]}</p>
         <div className="pk-card__sizes" role="radiogroup" aria-label={`${C.chooseSize[l]}: ${p.name[l]}`}>
@@ -43,17 +45,20 @@ export function PackCard({ product: p, locale: l, index = 0 }: { product: Collec
               type="button"
               role="radio"
               aria-checked={v.id === pack.id}
-              className={`pk-chip${isConfirmed(v) ? " pk-chip--printed" : ""}`}
+              className="pk-chip"
               onClick={() => setSel(v.id)}
             >
               {packLabel(v, l)}
             </button>
           ))}
         </div>
-        <p className="pk-card__status">
-          <span className={isConfirmed(pack) ? "pk-dot pk-dot--ok" : "pk-dot"} aria-hidden="true" />
-          {{ label: C.confirmed, company: C.confirmedCompany, none: C.unconfirmed }[sizeSource(pack) ?? "none"][l]}
-        </p>
+        <button
+          type="button" className="pk-card__add"
+          aria-label={`${C.pail.addPack[l]}: ${p.name[l]} — ${packLabel(pack, l)}`}
+          onClick={() => addToPail(pack.id, card.current?.querySelector<HTMLImageElement>(".pk-card__stage .pk-fig.is-on") ?? null)}
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h14l-1.4 10.2a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8Z M5 9c0-6 14-6 14 0" /><path d="M12 12v5M9.5 14.5h5" /></svg>
+        </button>
       </div>
     </article>
   );

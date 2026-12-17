@@ -9,10 +9,10 @@ The source of truth in code is `al-manar-web/src/content/storyboard.ts`. Edit th
 
 | # | ID | Progress | Frames | Visual (rendered) | Narrative |
 |---|---|---|---|---|---|
-| 1 | s01-signature | 0–5% | 1–22 | Studio darkness; key light rises on the pail silhouette | AL MANAR INTERNATIONAL / EST. 1995 |
-| 2 | s02-reveal | 5–10% | 22–38 | Pail lit, slow turn | Official name; made in Jordan since 1995 |
+| 1 | s01-signature | 0–5% | 1–22 | Studio darkness; key light rises on the pail silhouette | AL MANAR INTERNATIONAL / EST. 1990 |
+| 2 | s02-reveal | 5–10% | 22–38 | Pail lit, slow turn | Official name; made in Jordan since 1990 |
 | 3 | s03-identity | 10–15% | 38–62 | Rotation and push-in on the neutral sleeve | Established industrial identity |
-| 4 | s04-origin | 15–22% | 62–82 | Close-up; lid starts to separate. Outlined "1995" type | Where the journey began |
+| 4 | s04-origin | 15–22% | 62–82 | Close-up; lid starts to separate. Outlined "1990" type | Where the journey began |
 | 5 | s05-decades | 22–30% | 82–106 | Lid rises (exploded view) | More than three decades |
 | 6 | s06-details | 30–37% | 106–120 | Camera over the open pail; ivory paint surface | Quality begins in the details |
 | 7 | s07-development | 37–44% | 120–132 | Top-down macro of the paint | Continuous development |

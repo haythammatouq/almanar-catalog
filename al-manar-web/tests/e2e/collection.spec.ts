@@ -3,16 +3,16 @@ import data from "../../src/data/collection/catalog.json" with { type: "json" };
 
 /* The product collection (client bundle Catalog 34 V2), against the production build. */
 
-const skipSplash = (page: Page) => page.addInitScript(() => sessionStorage.setItem("am-splash", "1"));
+const skipSplash = (page: Page) => page.addInitScript(() => { sessionStorage.setItem("am-splash", "1"); sessionStorage.setItem("am-paint", "1"); });
 const cardIds = (page: Page) => page.locator(".cx-results .pk-card").evaluateAll((els) => els.map((e) => e.getAttribute("aria-labelledby")));
 const stageFile = (page: Page) => page.locator(".pd__stage .pk-fig.is-on").evaluate((img: HTMLImageElement) => img.currentSrc.split("/").pop());
 
-test("catalog: 24 unique products, grouped by the 6 brands, the 7 categories in order", async ({ page }) => {
+test("catalog: 23 unique products, grouped by the 6 brands, the 7 categories in order", async ({ page }) => {
   await skipSplash(page);
   await page.goto("/ar/products");
-  await expect(page.locator(".cx-results .pk-card")).toHaveCount(24);
+  await expect(page.locator(".cx-results .pk-card")).toHaveCount(23);
   const ids = await cardIds(page);
-  expect(new Set(ids).size).toBe(24);
+  expect(new Set(ids).size).toBe(23);
   expect(ids.map((id) => id!.slice(3)).sort()).toEqual(data.products.map((p) => p.id).sort());
   await expect(page.locator(".cx-brand h2")).toHaveCount(6);
   const tabs = await page.locator(".cx-tab").allTextContents();
@@ -27,7 +27,7 @@ test("catalog: interior + exterior together shows no duplicate card; filters liv
   await expect(page.locator(".cx-results .pk-card")).toHaveCount(expected.length); // filters apply once hydrated
   const ids = await cardIds(page);
   expect(new Set(ids).size).toBe(ids.length);
-  await page.getByRole("button", { name: /^RT/ }).first().click();
+  await page.locator(".cx-chip--brand", { hasText: /^RT/ }).first().click(); // the filter chip (the brand plate opens its popup)
   await expect(page).toHaveURL(/brand=rt/);
   await expect(page.locator(".cx-brand h2")).toHaveText(["RT"]);
 });
@@ -79,7 +79,7 @@ test("lineup is a keyboard radio group; an unknown ?v falls back to the default 
   await expect(page).toHaveURL(/\?v=am-/);
 });
 
-test("all 48 product pages render; no internal estimates or notes are published", async ({ page }) => {
+test("all 46 product pages render; no internal estimates or notes are published", async ({ page }) => {
   for (const lang of ["ar", "en"]) for (const p of data.products) {
     const res = await page.request.get(`/${lang}/products/${p.slug}`);
     expect(res.status(), `${lang}/${p.slug}`).toBe(200);
@@ -88,10 +88,11 @@ test("all 48 product pages render; no internal estimates or notes are published"
   }
 });
 
-test("sizes confirmed by the company: kg labels, their own status, pack names and colours", async ({ page }) => {
+test("sizes: kg labels, no size-source wording on the site, colours", async ({ page }) => {
   await page.goto("/en/products/luxses-hardware-hot-black");
   await expect(page.locator(".pd__opt-label")).toHaveText(["15 kg", "20 kg"]);
-  await expect(page.locator(".pd__opt-k").first()).toHaveText("Size confirmed by the company");
+  await expect(page.locator(".pd__opt-k")).toHaveCount(0);
+  await expect(page.locator("main")).not.toContainText(/confirmed by the company|Printed on the pack/);
   await expect(async () => { // retried: a click before hydration on a cold server does nothing
     await page.getByRole("radio", { name: /^20 kg/ }).click();
     expect(await stageFile(page)).toBe("23-Luxses-Hardware-Yellow.webp");
@@ -105,10 +106,36 @@ test("sizes confirmed by the company: kg labels, their own status, pack names an
 
   await page.goto("/en/products/luxses-super-paint-gloss?v=am-10");
   await expect(page.locator(".pd__badge-v")).toHaveText("3.6 L");
-  await expect(page.locator(".pd__badge-n")).toHaveText("Luxses Gloss Oil Paint");
+  // every size of a product carries the product's one name, so no separate pack-name badge
+  await expect(page.locator("h1")).toHaveText("Luxses Gloss Oil Paint");
+  await expect(page.locator(".pd__badge-n")).toHaveCount(0);
   await expect(page.locator(".pd__colors")).toContainText("several colours");
 
   expect((await page.request.get("/en/products/luxses-hardware")).status()).toBe(404); // split into two bitumen products
+});
+
+test("one name per product on every size; client sizes, every pack sized; the printed label wins", async ({ page }) => {
+  for (const p of data.products) {
+    const names = new Set(p.variants.map((v) => ("name" in v && v.name ? (v.name as { en: string }).en : p.name.en)));
+    expect(names.size, p.slug).toBe(1);
+  }
+  type V = { id: string; quantity: number | null; unit: string | null; quantityStatus: string };
+  const size = (id: string) => data.products.flatMap((p) => p.variants as V[]).find((v) => v.id === id)!;
+  expect([size("am-13").quantity, size("am-13").unit]).toEqual([5, "kg"]);
+  expect([size("am-14").quantity, size("am-14").unit]).toEqual([0.5, "L"]);
+  expect([size("am-22").quantity, size("am-22").unit]).toEqual([25, "kg"]);
+  expect([size("am-12").quantity, size("am-12").unit]).toEqual([5, "kg"]);
+  // every pack now has a size
+  expect(data.products.flatMap((p) => p.variants as V[]).filter((v) => !v.quantity)).toEqual([]);
+  expect([size("am-15").quantity, size("am-15").unit]).toEqual([7, "kg"]);
+  // Polycoat is one product in 7, 10 and 25 kg
+  const poly = data.products.find((p) => p.slug === "luxses-polycoat")!;
+  expect(poly.variants.map((v) => `${v.quantity} ${v.unit}`)).toEqual(["7 kg", "10 kg", "25 kg"]);
+  expect(data.products.some((p) => p.slug === "luxses-polycoat-cold-petroleum")).toBe(false);
+  // Super Bond 2000: the label's 4.5 L, not the message's 3.6 L
+  expect([size("am-09").quantity, size("am-09").unit, size("am-09").quantityStatus]).toEqual([4.5, "L", "confirmed_original_label"]);
+  await page.goto("/ar/products/luxses-polycoat?v=am-15");
+  await expect(page.locator(".pd__badge-v")).toHaveText("٧ كغم");
 });
 
 test("linseed oil keeps its fire-safety note", async ({ page }) => {

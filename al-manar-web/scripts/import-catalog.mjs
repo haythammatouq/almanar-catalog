@@ -30,6 +30,37 @@ const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefin
 const patchFile = path.resolve(root, "../Reference_Assets/Catalog_34_V2/whatsapp-updates-2026-12-17.json");
 const fixes = JSON.parse(fs.readFileSync(path.join(root, "src/data/collection/copy-fixes.json"), "utf8")).products;
 if (fs.existsSync(patchFile)) applyPatch(JSON.parse(fs.readFileSync(patchFile, "utf8")));
+// Later size confirmations from the client, same format, applied in date order.
+for (const f of fs.readdirSync(path.join(root, "src/data/collection")).filter((n) => /^size-updates-.*\.json$/.test(n)).sort()) {
+  applyPatch(JSON.parse(fs.readFileSync(path.join(root, "src/data/collection", f), "utf8")));
+}
+unifyNames();
+
+/**
+ * One name per product, the same on every one of its sizes:
+ * - a copy fix may set the name (and categories) for a product whose sizes the supplier named differently;
+ * - otherwise, when the named sizes share one name, the unnamed sizes of that product take it too;
+ * - Arabic spelling follows the supplier and the labels: لوكسيس (not لوكسس), إكشل (not إيغشل), فاينل (not فينيل).
+ * Two different names left inside one product stop the import.
+ */
+function unifyNames() {
+  const order = new Map(raw.categories.map((c) => [c.id, c.sortOrder]));
+  const ar = (t) => t.replace(/لوكسس(?=\s|$)/g, "لوكسيس").replace(/إيغشل/g, "إكشل").replace(/فينيل/g, "فاينل");
+  for (const p of raw.products) {
+    const fix = fixes[p.id];
+    if (fix?.name) for (const v of p.variants) v.name = fix.name;
+    if (fix?.categoryIds) {
+      p.categoryIds = [...fix.categoryIds].sort((a, b) => order.get(a) - order.get(b));
+      p.categoryId = p.categoryIds[0];
+    }
+    const names = [...new Set(p.variants.filter((v) => v.name).map((v) => JSON.stringify(v.name)))];
+    if (names.length > 1) throw new Error(`Different pack names inside ${p.id}: ${names.join(" / ")}`);
+    const name = names.length ? JSON.parse(names[0]) : p.name;
+    p.name = { ar: ar(name.ar), en: name.en };
+    for (const v of p.variants) if (names.length) v.name = p.name;
+    if (p.description) p.description = { ...p.description, ar: ar(p.description.ar) };
+  }
+}
 
 function applyPatch(patch) {
   const where = new Map();
@@ -41,7 +72,8 @@ function applyPatch(patch) {
     const { p, v } = find(u.variantId);
     if (p.id !== u.existingProductId || v.filename !== u.filename) throw new Error(`Patch: ${u.variantId} does not match ${u.existingProductId}/${u.filename}`);
     if (!["kg", "L"].includes(u.unit) || !(u.quantity > 0)) throw new Error(`Patch: bad quantity for ${u.variantId}`);
-    Object.assign(v, { quantity: u.quantity, unit: u.unit, quantityStatus: u.quantityStatus, displayLabel: u.displayLabel, name: u.name });
+    Object.assign(v, { quantity: u.quantity, unit: u.unit, quantityStatus: u.quantityStatus, displayLabel: u.displayLabel });
+    if (u.name) v.name = u.name;
     delete v.internalMarketEstimate;
     if (u.colorOptions) v.colors = u.colorOptions;
     if (u.colorAvailability === "multiple_colors_supplier_unspecified") v.colorsNote = "multiple";
@@ -60,6 +92,18 @@ function applyPatch(patch) {
     });
     for (const v of variants) where.set(v.id, raw.products[raw.products.indexOf(from) + 1]);
     from.familyId = "luxses-bitumen";
+  }
+  // A pack the client places in another product (same size line); emptied products disappear.
+  for (const m of patch.moveVariants ?? []) {
+    const { p, v } = find(m.variantId);
+    const to = raw.products.find((x) => x.id === m.toProductId);
+    if (p.id !== m.fromProductId || !to) throw new Error(`Patch: cannot move ${m.variantId} to ${m.toProductId}`);
+    p.variants = p.variants.filter((x) => x !== v);
+    delete v.name; // it takes the name of its new product
+    to.variants.push(v);
+    where.set(v.id, to);
+    const known = to.variants.every((x) => x.quantity && x.unit === to.variants[0].unit);
+    if (known) to.variants.sort((x, y) => x.quantity - y.quantity);
   }
   raw.products = raw.products.filter((p) => p.variants.length);
 
@@ -125,8 +169,37 @@ const pngs = fs.readdirSync(media).filter((f) => f.endsWith(".png"));
 const unused = pngs.filter((f) => !seen.has(f));
 if (unused.length) throw new Error(`Images without a variant: ${unused.join(", ")}`);
 
+/**
+ * Each brand's signal colour, read from its own pack artwork (never chosen by hand): the dominant hue among
+ * the strongly saturated pixels of all its packs, averaged within that hue. Used only to tint light and accents.
+ */
+async function brandColor(files) {
+  const bins = Array.from({ length: 24 }, () => ({ n: 0, r: 0, g: 0, b: 0 }));
+  for (const f of files) {
+    const { data } = await sharp(f).resize(72, 72, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 220) continue;
+      const r = data[i] / 255, g = data[i + 1] / 255, b = data[i + 2] / 255;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), s = mx ? (mx - mn) / mx : 0;
+      if (s < 0.5 || mx < 0.3) continue;
+      let h = mx === r ? ((g - b) / (mx - mn)) % 6 : mx === g ? (b - r) / (mx - mn) + 2 : (r - g) / (mx - mn) + 4;
+      h = ((h * 60) + 360) % 360;
+      const bin = bins[Math.floor(h / 15)];
+      bin.n++; bin.r += data[i]; bin.g += data[i + 1]; bin.b += data[i + 2];
+    }
+  }
+  const top = bins.reduce((a, z) => (z.n > a.n ? z : a));
+  const hex = (n) => Math.round(n / top.n).toString(16).padStart(2, "0");
+  return `#${hex(top.r)}${hex(top.g)}${hex(top.b)}`;
+}
+const brandColors = {};
+for (const b of raw.brands) {
+  brandColors[b] = await brandColor(raw.products.filter((p) => p.brand === b).flatMap((p) => p.variants.map((v) => path.join(media, v.filename))));
+}
+
 const data = {
   schemaVersion: raw.schemaVersion,
+  brandColors,
   contentNotice: raw.contentNotice,
   categories: [...raw.categories].sort((a, b) => a.sortOrder - b.sortOrder),
   brands: raw.brands,

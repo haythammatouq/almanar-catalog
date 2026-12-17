@@ -16,6 +16,11 @@ import { headlines } from "@/content/company";
 import { themeBootScript } from "@/lib/theme-boot";
 import { StudioLoader, studioBootScript } from "@/components/studio/StudioLoader";
 import { cssMediaVars } from "@/lib/asset";
+import { Pail } from "@/components/collection/Pail";
+import { CursorBrush } from "@/components/collection/fx/CursorBrush";
+import { ProductModal } from "@/components/collection/ProductModal";
+import "@/components/collection/collection.css";
+import "@/components/collection/fx/fx.css";
 
 /* V10 type system (all SIL Open Font License). Each stack puts the Latin face first and the Arabic face second.
    Latin faces use adjustFontFallback: false: their generated local fallback (Times/Arial) covers Arabic and would
@@ -55,8 +60,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     metadataBase: new URL(brand.siteUrl),
     title: { default: `${brand.name[l]} | ${headlines.primary[l]}`, template: `%s | ${brand.shortName[l]}` },
     description: l === "ar"
-      ? "مؤسسة المنار الدولية لصناعة الدهانات والمعاجين: مؤسسة صناعية أردنية منذ عام 1995. اكتشف مجموعة منتجاتنا وتواصل معنا."
-      : "Al Manar International Paints & Putties Establishment: a Jordanian manufacturer since 1995. Explore the product collection and get in touch.",
+      ? "مؤسسة المنار الدولية لصناعة الدهانات والمعاجين: مؤسسة صناعية أردنية منذ عام 1990. اكتشف مجموعة منتجاتنا وتواصل معنا."
+      : "Al Manar International Paints & Putties Establishment: a Jordanian manufacturer since 1990. Explore the product collection and get in touch.",
     alternates: { canonical: `/${l}`, languages: { ar: "/ar", en: "/en", "x-default": "/ar" } },
     openGraph: { type: "website", siteName: brand.shortName[l], locale: l === "ar" ? "ar_JO" : "en_US" },
     // Development and unapproved builds are never indexed.
@@ -82,6 +87,9 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <main id="main" tabIndex={-1}>{children}</main>
         <SiteFooter locale={lang} />
         <WhatsAppFloat locale={lang} />
+        <ProductModal />
+        <Pail />
+        <CursorBrush />
         {studio && <StudioLoader />}
       </body>
     </html>
