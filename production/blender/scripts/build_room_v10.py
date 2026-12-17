@@ -16,7 +16,7 @@ import bpy
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
-from v10_common import (RENDERS, ROOT, box, branch, camera, cyl, cycles, emit, fresh_scene, image_mat, lathe,
+from v10_common import (RENDERS, ROOT, box, bsdf, branch, setp, camera, cyl, cycles, emit, fresh_scene, image_mat, lathe,
                         light, mask_pass, mat, render, sphere, tube, wood, world)
 
 PREVIEW = "--preview" in sys.argv
@@ -134,6 +134,88 @@ for poly in art.data.polygons:
     for li in poly.loop_indices:
         v = art.data.vertices[art.data.loops[li].vertex_index].co
         art.data.uv_layers["UV"].data[li].uv = (v.x + 0.5, v.z + 0.5)
+
+# ------------------------------------------------------------ the Luxses stand (client request 2026-12-17)
+# A display unit in the empty right corner, made for Luxses: royal-blue lacquer back in a brass frame, a light
+# box carrying the real Luxses wordmark (cut from the pack photo), glass shelves with brass lips and warm light
+# strips, a dark plinth with a gold edge. The pails are the hero pack model wearing each Luxses pack's own
+# label (wrapped from the photos by make_luxses_labels.py). It stands in front of the wall, so the mask leaves
+# it unpainted.
+WEB = os.path.join(os.path.dirname(os.path.dirname(ROOT)), "al-manar-web", "public", "media")
+stand = bpy.data.objects.new("Luxses_Stand", None)
+bpy.context.scene.collection.objects.link(stand)
+stand.location = (2.4, 2.3, 0.0)
+stand.rotation_euler = (0, 0, math.radians(-26))      # turned towards the camera
+
+m_lacq_blue = mat("Luxses_Lacquer", "#13245c", rough=0.22, coat=0.8)
+m_lacq_dark = mat("Plinth_Lacquer", "#15110d", rough=0.3, coat=0.6)
+m_gold = mat("Stand_Brass", "#c99a4e", rough=0.22, metal=1.0)
+m_glass_sh = mat("Shelf_Glass", "#dfe8ea", rough=0.05, spec=0.6)
+m_led = emit("Shelf_LED", "#ffd59a", 9.0)
+sign_img = bpy.data.images.load(os.path.join(RENDERS, "luxses_sign.png"))
+m_sign = image_mat("Luxses_Sign", sign_img, rough=0.4)
+st = bsdf(m_sign)
+setp(st, "Emission Color", (1, 1, 1, 1))
+m_sign.node_tree.links.new(next(n for n in m_sign.node_tree.nodes if n.type == "TEX_IMAGE").outputs["Color"], st.inputs["Emission Color"])
+setp(st, "Emission Strength", 1.6)
+
+SW, SD, SH = 0.9, 0.4, 1.86            # width, depth, height (local: x across, -y towards the room)
+def part(name, size, loc, m, bevel=0.004):
+    ob = box(name, size, loc, m, bevel=bevel)
+    ob.parent = stand
+    return ob
+part("Stand_Plinth", (SW + 0.06, SD + 0.04, 0.1), (0, 0, 0.05), m_lacq_dark, bevel=0.01)
+part("Stand_Plinth_Gold", (SW + 0.062, 0.006, 0.008), (0, -(SD + 0.04) / 2 - 0.002, 0.098), m_gold, bevel=0)
+part("Stand_Back", (SW, 0.04, SH - 0.1), (0, SD / 2 - 0.02, 0.1 + (SH - 0.1) / 2), m_lacq_blue)
+for sx in (-1, 1):
+    part(f"Stand_Side_{sx}", (0.035, SD, SH - 0.1), (sx * (SW / 2 + 0.0175), 0, 0.1 + (SH - 0.1) / 2), m_lacq_blue)
+    part(f"Stand_Edge_{sx}", (0.008, 0.008, SH - 0.1), (sx * (SW / 2 + 0.035), -SD / 2, 0.1 + (SH - 0.1) / 2), m_gold, bevel=0)
+part("Stand_Top", (SW + 0.08, SD + 0.02, 0.04), (0, 0, SH + 0.02), m_gold, bevel=0.006)
+# the light box under the top: the Luxses wordmark, lit from inside
+part("Sign_Box", (SW, SD - 0.06, 0.22), (0, 0.03, SH - 0.11), m_lacq_blue)
+sign = part("Sign_Face", (SW - 0.06, 0.006, (SW - 0.06) * 186 / 780), (0, -SD / 2 + 0.06 - 0.004, SH - 0.11), m_sign, bevel=0)
+sign.data.uv_layers.new(name="UV")
+for poly in sign.data.polygons:
+    for li in poly.loop_indices:
+        v = sign.data.vertices[sign.data.loops[li].vertex_index].co
+        sign.data.uv_layers["UV"].data[li].uv = (v.x / (SW - 0.06) + 0.5, v.z / ((SW - 0.06) * 186 / 780) + 0.5)
+SHELVES = (0.62, 1.12)
+for k, z in enumerate(SHELVES):
+    part(f"Shelf_{k}", (SW, SD - 0.06, 0.02), (0, 0.01, z), m_glass_sh, bevel=0.002)
+    part(f"Shelf_Lip_{k}", (SW, 0.012, 0.03), (0, -SD / 2 + 0.04, z), m_gold, bevel=0.002)
+    part(f"Shelf_LED_{k}", (SW - 0.04, 0.01, 0.006), (0, -SD / 2 + 0.06, z - 0.016), m_led, bevel=0)
+light("Stand_Spot", "SPOT", (0, 0, 0), 60, "#ffe2b8", size=0.05, spot=math.radians(50))
+bpy.data.objects["Stand_Spot"].parent = stand
+bpy.data.objects["Stand_Spot"].location = (0, -0.9, SH + 0.5)
+bpy.data.objects["Stand_Spot"].rotation_euler = (math.radians(35), 0, 0)
+
+# the pails: the hero pack model, one clone per place, each wearing its own Luxses label
+PAILS = [  # label, x, height it stands at, scale
+    ("am-21", -0.22, 0.1, 0.78), ("am-22", 0.22, 0.1, 0.78),
+    ("am-26", -0.29, SHELVES[0] + 0.01, 0.6), ("am-12", 0.0, SHELVES[0] + 0.01, 0.6), ("am-20", 0.29, SHELVES[0] + 0.01, 0.6),
+    ("am-22", 0.0, SHELVES[1] + 0.01, 0.66),
+]
+labels = {}
+for i, (lab, x, z, s) in enumerate(PAILS):
+    if lab not in labels:
+        labels[lab] = bpy.data.images.load(os.path.join(WEB, "v10", "lux", f"{lab}.webp"))
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=os.path.join(WEB, "v10", "pack.glb"))
+    new = [o for o in bpy.data.objects if o not in before]
+    root = next(o for o in new if o.parent is None)
+    for ob in new:
+        if ob.type == "MESH" and ob.name.split(".")[0] == "Label":
+            mm = ob.active_material.copy()
+            ob.active_material = mm
+            next(n for n in mm.node_tree.nodes if n.type == "TEX_IMAGE").image = labels[lab]
+    holder = bpy.data.objects.new(f"Pail_{i}", None)
+    bpy.context.scene.collection.objects.link(holder)
+    holder.parent = stand
+    holder.location = (x, -0.02, z)
+    holder.scale = (s, s, s)
+    holder.rotation_euler = (0, 0, math.radians(-6 if x > 0 else 6 if x < 0 else 0))
+    root.parent = holder
+    root.location = (0, 0, 0)
 
 # ------------------------------------------------------------ light
 # late-afternoon sun through the left window, a soft sky fill, and a wall-wash from above

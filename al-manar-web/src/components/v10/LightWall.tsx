@@ -55,6 +55,8 @@ export function LightWall({ locale }: { locale: Locale }) {
       <div className="v-light__frame" data-wipe>
         <div ref={room} className="v-room" data-held={held} data-full={full} role="img" aria-label={`${L.alt[locale]} ${paint.name[locale]}.`}>
           <span className="v-room__base" aria-hidden="true" />
+          {/* the Luxses stand in the right corner keeps its own light while the room sleeps */}
+          <span className="v-room__stand" aria-hidden="true" />
           <span className="v-room__lit" aria-hidden="true">
             <span className="v-room__img" />
             <span className="v-room__paint" />

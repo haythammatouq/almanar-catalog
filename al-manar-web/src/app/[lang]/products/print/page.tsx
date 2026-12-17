@@ -74,13 +74,21 @@ export default async function CatalogPrint({ params }: { params: Promise<{ lang:
             <p className="mag-kicker">{C.mag.brand[l]}</p>
             <h2 className="mag-opener__name" lang="en">{b.name}</h2>
             <p className="mag-opener__count">{fmt(list.length)} {C.stats.products[l]} · {fmt(list.reduce((n, p) => n + p.variants.length, 0))} {C.stats.packs[l]}</p>
-            <ul className="mag-opener__shelf">
-              {list.flatMap((p) => p.variants.map((v) => ({ p, v }))).sort((a, z) => packScale(a.v) - packScale(z.v)).slice(0, 9).map(({ p, v }) => (
+            {(() => {
+              const shelf = list.flatMap((p) => p.variants.map((v) => ({ p, v }))).sort((a, z) => packScale(a.v) - packScale(z.v)).slice(0, 9);
+              // one row that always fits the page: 178 mm inside the margins, less the gaps; packs at most 52 mm tall
+              const span = shelf.reduce((n, { v }) => n + (packScale(v) * v.box.w) / v.box.h, 0);
+              const H = Math.min(52, (172 - 4 * (shelf.length - 1)) / span);
+              return (
+            <ul className="mag-opener__shelf" style={{ "--H": `${H.toFixed(2)}mm` } as React.CSSProperties}>
+              {shelf.map(({ p, v }) => (
                 <li key={v.id} style={{ "--s": packScale(v), "--bw": v.box.w, "--bh": v.box.h } as React.CSSProperties}>
                   <span className="cx-ladder__fig"><PackFigure product={p} pack={v} locale={l} className="is-on" /></span>
                 </li>
               ))}
             </ul>
+              );
+            })()}
             <Folio n={starts[i]} l={l} />
           </section>
           {pages.map((chunk, k) => (

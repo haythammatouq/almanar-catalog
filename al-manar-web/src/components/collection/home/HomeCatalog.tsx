@@ -76,7 +76,7 @@ export function HomeCatalog({ locale: l }: { locale: Locale }) {
       </section>
 
       {/* its own box, so the sticky search bar stops at the end of the catalog */}
-      <div className="cx-home-browse"><CollectionBrowser locale={l} /></div>
+      <div className="cx-home-browse"><CollectionBrowser locale={l} plates={false} /></div>
 
       <RoomGuide locale={l} base={base} />
       <p className="wrap cx-notice">{C.notice[l]}</p>

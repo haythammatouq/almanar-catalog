@@ -13,6 +13,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { AgentInvite } from "@/components/AgentInvite";
 import { Splash, splashScript } from "@/components/Splash";
+import { hero3dScript } from "@/components/v10/hero3d-script";
 import { headlines } from "@/content/company";
 import { themeBootScript } from "@/lib/theme-boot";
 import { StudioLoader, studioBootScript } from "@/components/studio/StudioLoader";
@@ -79,6 +80,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <style dangerouslySetInnerHTML={{ __html: cssMediaVars }} />
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <script dangerouslySetInnerHTML={{ __html: splashScript }} />
+        <script dangerouslySetInnerHTML={{ __html: hero3dScript }} />
         {studio && <script dangerouslySetInnerHTML={{ __html: studioBootScript }} />}
       </head>
       <body>

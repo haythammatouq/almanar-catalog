@@ -5,13 +5,15 @@ import type { Locale } from "@/i18n/config";
 import { agent as A } from "@/content/agent";
 import { brands, products } from "@/data/collection";
 import { whatsappUrl } from "@/lib/whatsapp";
-import { AGENT_COUNTRIES, countryName, detectCountry, flagOf, flagsDrawn } from "@/lib/visitor-country";
+import { AGENT_COUNTRIES, countryName, detectCountry, hasFlag } from "@/lib/visitor-country";
+import { asset } from "@/lib/asset";
 import { WaIcon } from "./WhatsAppFloat";
 import "./agent.css";
 
 const KEY = "am-agent";
 const QUIET_DAYS = 7;
 const DELAY = 9000;
+const STRIPS = 40;
 
 /**
  * "Become our agent in <your country>": a lighthouse beam (al-manar is the lighthouse) sweeps a dotted globe and
@@ -89,7 +91,15 @@ export function AgentInvite({ locale: l }: { locale: Locale }) {
           <circle className="ag__rim" r="78" />
         </svg>
         <span className="ag__beam" />
-        <span className="ag__code" key={code}>{code}</span>
+        {hasFlag(code) ? (
+          <span className="ag__mast" key={code}>
+            <span className="ag__pole"><i /></span>
+            {/* the flag cut in vertical strips that ripple one after another: a flag in the wind, no WebGL */}
+            <span className="ag__cloth" style={{ "--flag": `url(${asset(`/media/flags/${code.toLowerCase()}.svg`)})`, "--n": STRIPS } as React.CSSProperties}>
+              {Array.from({ length: STRIPS }, (_, i) => <span key={i} style={{ "--i": i } as React.CSSProperties} />)}
+            </span>
+          </span>
+        ) : <span className="ag__code" key={code}>{code}</span>}
         <span className="ag__pin"><i /><i /><b /></span>
         <span className="ag__tower"><span /></span>
       </div>
@@ -100,7 +110,8 @@ export function AgentInvite({ locale: l }: { locale: Locale }) {
           <span className="ag__lead">{(home ? A.titleHome : A.title)[l]}</span>
           <span className="ag__in">{A.in[l]}</span>
           <span className="ag__country" key={code}>
-            {flagsDrawn() && <span className="ag__flag">{flagOf(code)}</span>}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {hasFlag(code) && <img className="ag__chip" src={asset(`/media/flags/${code.toLowerCase()}.svg`)} alt="" width={36} height={36} />}
             <span className="ag__name">{name}</span>
           </span>
         </h2>

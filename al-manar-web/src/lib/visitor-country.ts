@@ -72,3 +72,7 @@ export function flagOf(code: string) {
 export function flagsDrawn() {
   return typeof navigator !== "undefined" && !/Windows/i.test(navigator.userAgent);
 }
+
+/** Flags the site serves (public/media/flags, copied by scripts/copy-flags.mjs): every country named in this file. */
+const FLAGS = new Set([...Object.values(ZONES), ...AGENT_COUNTRIES]);
+export const hasFlag = (code: string) => FLAGS.has(code);

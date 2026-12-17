@@ -1,5 +1,14 @@
 # Project Status: Al Manar International
 
+## Hero depth pyramid, Luxses stand, flags, PDF fit, phone pass (2026-12-17)
+- Hero: the five Luxses pails are bigger and closer, in a depth pyramid (Vinyl Matt front and centre on a round dais, two behind at about two-thirds, two more behind those on higher risers). The fallback image `lux-pyramid.webp` was redrawn in the same formation. The flicker is fixed: an inline head script (`hero3d-script.ts`) marks pages that will run the 3D, so the still image never shows and then fades.
+- Warehouse title "امشِ بين الرفوف": the two dashed strokes are replaced by one tapered gold brush swash ending in a gold diamond, drawn in on reveal (`BrushTitle`).
+- Light & colour room: a royal-blue and brass Luxses display stand in the empty right corner (`build_room_v10.py`): a lit sign with the real Luxses wordmark cut from the pack photo, glass shelves with warm light strips, and six pails wearing their own labels. The stand keeps its own light while the room is dark. On phones the frame moves right so the sofa, the art and the stand are all in view.
+- Agent card: the button reads "استفسر عن شراكتنا عبر واتساب" / "Ask about partnering with us on WhatsApp". The country letters are replaced by the country's flag waving on a gold mast (SVG flags from flag-icons, MIT, served from `public/media/flags` via `scripts/copy-flags.mjs`), plus a round flag chip by the country name. Works on Windows, which draws no emoji flags.
+- Products: the homepage showed the brands twice (the brand row at the top and the plates above the catalog). The plates are gone from the homepage. The products page still has them.
+- PDF: the brand opener pages (Luxses, RT) ran their pack row past both page edges. The row is now sized to fit the page. Both PDFs rebuilt; a check finds nothing outside any page.
+- Phone (412 px): no page scrolls sideways; long pack names in the size scale and on the shelves wrap instead of being cut.
+
 ## Founding year is 1990 (2026-12-17)
 - The client set the founding year to 1990. `brand.established` and every text, doc and label now say 1990 (EST. 1990, منذ 1990). PDFs rebuilt.
 

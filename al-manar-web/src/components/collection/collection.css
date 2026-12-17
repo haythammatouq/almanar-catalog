@@ -111,7 +111,7 @@ html[lang="en"] .cx-stats dt { text-transform: uppercase; letter-spacing: 0.16em
 html[lang="ar"] .cx-ladder__label { font-family: var(--font-body); font-size: var(--step--1); }
 .cx-ladder__name {
   width: max(100%, 7.5rem); max-width: 10rem; margin-top: 0.15rem; text-align: center; font-size: 0.72rem; line-height: 1.35; color: var(--c-muted);
-  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; height: calc(2 * 1.35 * 0.72rem);
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(2 * 1.35 * 0.72rem); overflow-wrap: anywhere; white-space: normal;
 }
 .cx-ladder__link:hover .pk-fig { transform: translateY(-4%); }
 .cx-ladder__link:hover .cx-ladder__label { color: var(--c-gold); }

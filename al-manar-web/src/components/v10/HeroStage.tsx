@@ -32,7 +32,8 @@ export function HeroStage({ locale }: { locale: Locale }) {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !canRun3D()) return;
+    const giveUp = () => document.documentElement.removeAttribute("data-hero3d");
+    if (!canvas || !canRun3D()) { giveUp(); return; }
     let scene: PackScene | null = null;
     let cancelled = false;
     const hero = canvas.closest("section");
@@ -55,12 +56,12 @@ export function HeroStage({ locale }: { locale: Locale }) {
         side: dirOf(locale) === "rtl" ? 1 : -1,
         mode: mode(),
         onReady: () => setLive(true),
-        onError: () => { setLive(false); scene?.dispose(); scene = null; },
+        onError: () => { setLive(false); giveUp(); scene?.dispose(); scene = null; },
       });
       window.addEventListener("pointermove", onMove, { passive: true });
       window.addEventListener("am:hero", onProgress);
       window.addEventListener("am-theme", onTheme);
-    }).catch(() => setLive(false));
+    }).catch(() => { setLive(false); giveUp(); });
 
     return () => {
       cancelled = true;
@@ -76,7 +77,7 @@ export function HeroStage({ locale }: { locale: Locale }) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         className="hero__fallback" src={asset("/media/v10/lux-pyramid.webp")} alt={ui.v8.packAlt[locale]}
-        width={2300} height={780} fetchPriority="high" decoding="async"
+        width={2000} height={920} fetchPriority="high" decoding="async"
       />
       <canvas ref={canvasRef} className="v-stage__canvas" aria-hidden="true" />
     </div>

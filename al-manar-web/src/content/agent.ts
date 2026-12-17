@@ -8,7 +8,7 @@ export const agent = {
     ar: "{brands} علامات تجارية و{products} منتجاً من الدهانات والمعاجين ومواد العزل، من الأردن منذ 1990. نبحث عن شركاء يحملونها إلى {country}.",
     en: "{brands} brands and {products} products in paints, putties and waterproofing, from Jordan since 1990. We are looking for partners to bring them to {country}.",
   },
-  cta: { ar: "أصبح شريكنا عبر واتساب", en: "Become our partner on WhatsApp" },
+  cta: { ar: "استفسر عن شراكتنا عبر واتساب", en: "Ask about partnering with us on WhatsApp" },
   later: { ar: "ليس الآن", en: "Not now" },
   close: { ar: "إغلاق", en: "Close" },
   guessed: { ar: "حدّدنا بلدك من إعدادات جهازك", en: "We picked your country from your device settings" },

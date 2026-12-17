@@ -79,7 +79,7 @@ html[data-intro="after-splash"] .v-hero { --intro-delay: 1.25s; }
   filter: var(--img-shadow) drop-shadow(0 0 60px rgb(233 162 59 / 0.12));
   transition: opacity 1s ease 0.2s;
 }
-.v-stage[data-live="true"] .hero__fallback { opacity: 0; }
+.v-stage[data-live="true"] .hero__fallback, html[data-hero3d] .hero__fallback { opacity: 0; visibility: hidden; transition: none; }
 
 .v-hero__content { position: relative; z-index: 2; padding-block: calc(var(--hdr-h) + 4vh) 4vh; pointer-events: none; }
 .v-hero__content a { pointer-events: auto; }
@@ -270,6 +270,12 @@ html[lang="en"] .v-light__title { font-style: italic; font-weight: 400; line-hei
 .v-room > span, .v-room__lit > span { position: absolute; inset: 0; pointer-events: none; }
 .v-room__base, .v-room__img { background: var(--room) var(--room-pos) / cover no-repeat; }
 .v-room__base { filter: brightness(0.3) saturate(0.5) contrast(1.08); }
+/* the stand sits at 78–97 % across the render, 29–91 % down */
+.v-room__stand {
+  --sx: 87.5%; background: var(--room) var(--room-pos) / cover no-repeat; filter: brightness(0.92) saturate(1.05);
+  -webkit-mask-image: radial-gradient(ellipse 12% 42% at var(--sx) 60%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(ellipse 12% 42% at var(--sx) 60%, #000 62%, transparent 100%);
+}
 .v-room__lit {
   -webkit-mask-image: radial-gradient(circle var(--r) at var(--lx) var(--ly), #000 38%, transparent 100%);
   mask-image: radial-gradient(circle var(--r) at var(--lx) var(--ly), #000 38%, transparent 100%);
@@ -290,7 +296,9 @@ html[lang="en"] .v-light__title { font-style: italic; font-weight: 400; line-hei
   0% { --lx: 30%; --ly: 42%; } 35% { --lx: 58%; --ly: 34%; } 70% { --lx: 72%; --ly: 55%; } 100% { --lx: 44%; --ly: 52%; }
 }
 @media (max-width: 899px) {
-  .v-room { --room: var(--img-room-sm); aspect-ratio: 4 / 5; --room-pos: 50% 60%; }
+  /* phones: a wider frame pushed right, so the sofa, the art and the Luxses stand all stay in view */
+  .v-room { --room: var(--img-room-sm); aspect-ratio: 4 / 3.4; --room-pos: 100% 60%; }
+  .v-room__stand { --sx: 83.5%; -webkit-mask-image: radial-gradient(ellipse 17% 42% at var(--sx) 60%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 17% 42% at var(--sx) 60%, #000 62%, transparent 100%); }
   .v-light { --r: 25vmax; }
 }
 

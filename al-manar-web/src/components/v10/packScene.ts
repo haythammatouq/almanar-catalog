@@ -25,15 +25,20 @@ export type Mode = "dark" | "light";
 export type PyramidPack = { id: string; label: string; widen: number; lid: string };
 type Opts = { url: string; packs: PyramidPack[]; side: 1 | -1; mode: Mode; onReady(): void; onError(e: unknown): void };
 
-/** Places, left to right: x, the step it stands on (0 floor, 1, 2 top), its size, and the order its lid opens in. */
+/**
+ * A close formation in depth, like an arrowhead: the flagship in front on a round dais, two just behind it
+ * (a third of each hidden by the one in front) on the first riser, two more behind those on the second.
+ * Left to right: x, y (what it stands on), z, its size, and the order its lid opens in.
+ */
+const STEP = 0.1;
+const DAIS = 0.035;
 const PLACES = [
-  { x: -0.86, step: 0, size: 0.86, order: 2 },
-  { x: -0.43, step: 1, size: 1, order: 1 },
-  { x: 0, step: 2, size: 1.06, order: 0 },
-  { x: 0.43, step: 1, size: 1, order: 1 },
-  { x: 0.86, step: 0, size: 0.92, order: 2 },
+  { x: -0.56, y: STEP * 2, z: -0.34, size: 0.94, order: 2 },
+  { x: -0.3, y: STEP, z: -0.02, size: 1, order: 1 },
+  { x: 0, y: DAIS, z: 0.3, size: 1.1, order: 0 },
+  { x: 0.3, y: STEP, z: -0.02, size: 1, order: 1 },
+  { x: 0.56, y: STEP * 2, z: -0.34, size: 0.94, order: 2 },
 ];
-const STEP = 0.11;
 
 /** Per-theme stage: dark is a lamp in a black room, light is the same lamp in a sunlit one. */
 const LOOK = {
@@ -110,17 +115,26 @@ export function createPackScene(canvas: HTMLCanvasElement, opts: Opts): PackScen
   const rig = new THREE.Group();
   scene.add(rig);
 
-  // ---- the stepped plinth: dark lacquer, a gold line along each step's front edge
+  // ---- the stand: two dark lacquer risers behind, a round dais in front, a gold line along every front edge
   const lacquer = new THREE.MeshStandardMaterial({ color: "#15110d", roughness: 0.34, metalness: 0.2 });
   const gold = new THREE.MeshBasicMaterial({ color: "#E9A23B" });
-  for (const [w, top] of [[1.42, STEP], [0.52, STEP * 2]] as const) {
-    const block = new THREE.Mesh(new THREE.BoxGeometry(w, STEP, 0.62), lacquer);
-    block.position.set(0, top - STEP / 2, -0.04);
+  const BACK = -0.62;
+  for (const [w, top, front] of [[1.62, STEP, 0.16], [1.62, STEP * 2, -0.17]] as const) {
+    const depth = front - BACK;
+    const block = new THREE.Mesh(new THREE.BoxGeometry(w, STEP, depth), lacquer);
+    block.position.set(0, top - STEP / 2, BACK + depth / 2);
     block.castShadow = true; block.receiveShadow = true;
     const line = new THREE.Mesh(new THREE.BoxGeometry(w, 0.004, 0.004), gold);
-    line.position.set(0, top - 0.002, 0.27);
+    line.position.set(0, top - 0.002, front);
     rig.add(block, line);
   }
+  const dais = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.27, DAIS, 72), lacquer);
+  dais.position.set(0, DAIS / 2, 0.3);
+  dais.castShadow = true; dais.receiveShadow = true;
+  const daisRim = new THREE.Mesh(new THREE.TorusGeometry(0.265, 0.0025, 8, 96), gold);
+  daisRim.rotation.x = Math.PI / 2;
+  daisRim.position.set(0, DAIS - 0.002, 0.3);
+  rig.add(dais, daisRim);
 
   type Pail = { root: THREE.Object3D; lid: THREE.Object3D | null; order: number; base: THREE.Vector3 };
   const pails: Pail[] = [];
@@ -163,7 +177,7 @@ export function createPackScene(canvas: HTMLCanvasElement, opts: Opts): PackScen
       const holder = new THREE.Group();
       holder.add(pack);
       holder.scale.set(place.size * p.widen, place.size, place.size * p.widen);
-      holder.position.set(place.x, place.step * STEP, 0);
+      holder.position.set(place.x, place.y, place.z);
       rig.add(holder);
       pails.push({ root: holder, lid: pack.getObjectByName("Lid") ?? null, order: place.order, base: holder.position.clone() });
     });
@@ -182,10 +196,10 @@ export function createPackScene(canvas: HTMLCanvasElement, opts: Opts): PackScen
     camera.aspect = w / h;
     // Push the pack towards the visual "end" side on wide screens so the headline has room.
     const wide = w / h > 1.15;
-    // the group spans ~2.1 m: step back until it fits the width it is given (half the screen when wide)
+    // the group spans ~1.6 m: step back until it fits the width it is given (half the screen when wide)
     const vf = THREE.MathUtils.degToRad(camera.fov) / 2;
     const hf = Math.atan(Math.tan(vf) * camera.aspect);
-    fit = Math.max(1.05 / Math.tan(vf), (wide ? 1.2 : 1.12) / Math.tan(hf) / (wide ? 0.52 : 0.94));
+    fit = Math.max(0.62 / Math.tan(vf), (wide ? 0.86 : 0.84) / Math.tan(hf) / (wide ? 0.52 : 0.94)) + 0.3;
     const shift = wide ? opts.side * w * 0.2 : 0;
     fog.near = fit + 0.6; fog.far = fit + 6;
     camera.setViewOffset(w, h, shift, wide ? 0 : -h * 0.06, w, h);

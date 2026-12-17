@@ -31,7 +31,8 @@ const fmt = (n: number, l: Locale) => new Intl.NumberFormat(l === "ar" ? "ar-JO"
  * committed after a pause (or Enter), and leaving cards drip away while new ones fill in. Switching category
  * drops a tin lid over the shelf. The page light takes the colour of the brand in view.
  */
-export function CollectionBrowser({ locale: l }: { locale: Locale }) {
+/** plates: the row of brand plates above the catalog. The homepage leaves it out: its brand row already sits at the top. */
+export function CollectionBrowser({ locale: l, plates = true }: { locale: Locale; plates?: boolean }) {
   const [query, setQuery] = useQuery();
   const q = query.get("q") ?? "";
   const dq = q;
@@ -158,7 +159,7 @@ export function CollectionBrowser({ locale: l }: { locale: Locale }) {
   return (
     <>
       {/* brand plates */}
-      <section className="cx-brands wrap" aria-labelledby="cx-brands-title">
+      {plates && <section className="cx-brands wrap" aria-labelledby="cx-brands-title">
         <h2 id="cx-brands-title" className="cx-kicker">{C.brandsTitle[l]}</h2>
         <ul className="cx-brands__list" role="list" style={{ "--n": brands.length } as React.CSSProperties}>
           {brands.map((b) => {
@@ -186,7 +187,7 @@ export function CollectionBrowser({ locale: l }: { locale: Locale }) {
             );
           })}
         </ul>
-      </section>
+      </section>}
 
       {/* sticky toolbar */}
       <div className="cx-bar" role="search">
