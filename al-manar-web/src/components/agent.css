@@ -1,0 +1,119 @@
+/* "Become our agent in <country>": a dark lacquered card; a lighthouse beam sweeps a dotted globe and finds the
+   visitor's country. Always dark, in either theme: it is a spotlight moment. */
+.ag {
+  --gold: #E9A23B; --gold-hi: #F6CF86; --ink: #0d0b09; --paper: #f3ece1; --muted: #a89c8a;
+  position: fixed; z-index: 80; inset-block-end: clamp(1rem, 3vw, 2rem); inset-inline-end: clamp(1rem, 3vw, 2rem);
+  width: min(26rem, calc(100vw - 2rem)); overflow: hidden; border-radius: 1.4rem;
+  background: linear-gradient(180deg, #17120d, var(--ink) 60%);
+  border: 1px solid color-mix(in oklab, var(--gold) 38%, transparent);
+  box-shadow: 0 40px 90px -20px rgb(0 0 0 / 0.75), 0 0 0 1px rgb(255 255 255 / 0.03) inset, 0 0 80px -30px rgb(233 162 59 / 0.45);
+  color: var(--paper); font-family: var(--font-body);
+  animation: ag-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.ag.is-leaving { animation: ag-out 0.5s cubic-bezier(0.7, 0, 0.84, 0) both; }
+@keyframes ag-in { from { opacity: 0; transform: translateY(2.5rem) scale(0.94); filter: blur(8px); } }
+@keyframes ag-out { to { opacity: 0; transform: translateY(1.5rem) scale(0.96); filter: blur(6px); } }
+
+.ag__x {
+  position: absolute; z-index: 3; inset-block-start: 0.9rem; inset-inline-end: 0.9rem; width: 2.25rem; height: 2.25rem;
+  display: grid; place-items: center; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.14);
+  background: rgb(0 0 0 / 0.35); color: var(--paper); cursor: pointer; backdrop-filter: blur(6px); transition: border-color 0.3s, transform 0.3s;
+}
+.ag__x:hover { border-color: var(--gold); transform: rotate(90deg); }
+.ag__x svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+
+/* ---- the stage: globe, beam, pin, the country's code in outline */
+.ag__stage { position: relative; height: 11.5rem; overflow: hidden; isolation: isolate;
+  background: radial-gradient(120% 90% at 50% 100%, #2a1d0e, transparent 70%); }
+.ag__stage::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: linear-gradient(transparent, #120e0a); z-index: 2; }
+.ag__globe { position: absolute; left: 50%; top: 58%; width: 15rem; height: 15rem; translate: -50% -50%; }
+.ag__globe ellipse, .ag__rim { fill: none; stroke: var(--gold); stroke-width: 0.6; stroke-dasharray: 0.4 3.2; stroke-linecap: round; opacity: 0.7; }
+.ag__rim { stroke-dasharray: none; stroke-width: 0.5; opacity: 0.45; }
+.ag__meridians { animation: ag-spin 24s linear infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes ag-spin { to { transform: rotateY(180deg); } }
+
+.ag__code {
+  position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; padding-bottom: 0.5rem;
+  font-family: var(--font-latin, serif); font-size: 7.5rem; font-weight: 600; letter-spacing: 0.06em; line-height: 1;
+  color: transparent; -webkit-text-stroke: 1px color-mix(in oklab, var(--gold) 55%, transparent);
+  opacity: 0; animation: ag-code 1.4s 0.9s ease-out forwards;
+}
+@keyframes ag-code { from { opacity: 0; letter-spacing: 0.5em; } to { opacity: 0.9; } }
+
+/* the lighthouse at the bottom centre, its beam sweeping, then settling on the pin */
+.ag__tower { position: absolute; z-index: 3; left: 50%; bottom: 0.6rem; translate: -50% 0; width: 0.5rem; height: 1.6rem;
+  background: linear-gradient(var(--gold-hi), #6b4b1d); clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%); }
+.ag__tower span { position: absolute; left: 50%; top: -0.35rem; width: 0.55rem; height: 0.55rem; translate: -50% 0; border-radius: 50%;
+  background: #fff6e3; box-shadow: 0 0 12px 4px var(--gold), 0 0 30px 10px rgb(233 162 59 / 0.5); }
+.ag__beam {
+  position: absolute; z-index: 1; left: 50%; bottom: 1.7rem; width: 30rem; height: 30rem; translate: -50% 50%;
+  background: conic-gradient(from -14deg at 50% 50%, rgb(246 207 134 / 0.55), rgb(233 162 59 / 0.12) 14deg, transparent 28deg, transparent 360deg);
+  mask-image: radial-gradient(closest-side, #000 20%, transparent 100%);
+  transform-origin: 50% 50%; mix-blend-mode: screen;
+  animation: ag-sweep 2.2s cubic-bezier(0.45, 0, 0.2, 1) 0.2s both, ag-breathe 4s 2.4s ease-in-out infinite;
+}
+@keyframes ag-sweep { from { rotate: -100deg; opacity: 0; } 20% { opacity: 1; } 70% { rotate: 25deg; } to { rotate: 0deg; } }
+@keyframes ag-breathe { 50% { rotate: 4deg; opacity: 0.8; } }
+.ag__beam { rotate: 0deg; }
+
+.ag__pin { position: absolute; z-index: 2; left: 50%; top: 38%; translate: -50% -50%; width: 0.7rem; height: 0.7rem; }
+.ag__pin b { position: absolute; inset: 0; border-radius: 50%; background: var(--gold-hi); box-shadow: 0 0 14px 3px var(--gold);
+  scale: 0; animation: ag-pop 0.5s 1.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.ag__pin i { position: absolute; inset: 0; border-radius: 50%; border: 1px solid var(--gold); opacity: 0;
+  animation: ag-ring 2.4s 2s ease-out infinite; }
+.ag__pin i + i { animation-delay: 3.2s; }
+@keyframes ag-pop { to { scale: 1; } }
+@keyframes ag-ring { from { opacity: 0.9; scale: 1; } to { opacity: 0; scale: 6; } }
+
+/* ---- the words */
+.ag__body { position: relative; z-index: 3; padding: 0.25rem clamp(1.25rem, 4vw, 1.75rem) 1.5rem; margin-top: -1.25rem; }
+.ag__kicker { margin: 0; font-size: 0.78rem; color: var(--gold); letter-spacing: 0.04em; }
+html[lang="en"] .ag__kicker { text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.66rem; }
+.ag__title { margin: 0.4rem 0 0; font-weight: 400; display: grid; gap: 0.15rem; }
+.ag__lead { font-family: var(--font-display); font-size: 1.32rem; line-height: 1.35; color: var(--paper); }
+.ag__in { font-size: 0.85rem; color: var(--muted); }
+.ag__country { display: flex; align-items: center; gap: 0.6rem; }
+.ag__flag { font-size: 2rem; line-height: 1; filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.5)); }
+.ag__name {
+  font-family: var(--font-display); font-size: clamp(2.1rem, 7vw, 2.75rem); line-height: 1.15; font-weight: 600;
+  background: linear-gradient(100deg, #b27424 0%, var(--gold) 25%, #fff1cf 45%, var(--gold) 60%, #b27424 100%);
+  background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  clip-path: inset(0 0 0 100%); animation: ag-wipe 1s 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards, ag-shine 5s 2.6s ease-in-out infinite;
+}
+.ag[dir="rtl"] .ag__name { clip-path: inset(0 100% 0 0); }
+@keyframes ag-wipe { to { clip-path: inset(0 0 0 0); } }
+@keyframes ag-shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
+
+.ag__text { margin: 0.9rem 0 1.25rem; font-size: 0.92rem; line-height: 1.85; color: color-mix(in oklab, var(--paper) 78%, transparent); }
+
+.ag__cta {
+  position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+  min-height: 3.25rem; border-radius: 0.9rem; text-decoration: none; font-weight: 600; font-size: 1rem; color: #1a1208;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold)); box-shadow: 0 12px 30px -10px rgb(233 162 59 / 0.7), 0 1px 0 rgb(255 255 255 / 0.6) inset;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.ag__cta::after { content: ""; position: absolute; inset: 0; translate: -120% 0; background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.55), transparent 70%);
+  animation: ag-glint 3.8s 3s ease-in-out infinite; }
+@keyframes ag-glint { 0%, 60% { translate: -120% 0; } 100% { translate: 120% 0; } }
+.ag__cta:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -12px rgb(233 162 59 / 0.85), 0 1px 0 rgb(255 255 255 / 0.6) inset; }
+.ag__cta:focus-visible, .ag__later:focus-visible, .ag__change:focus-visible, .ag__x:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+
+.ag__foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.85rem; }
+.ag__later, .ag__change { background: none; border: 0; padding: 0.4rem 0; cursor: pointer; font: inherit; font-size: 0.85rem; color: var(--muted); }
+.ag__later:hover, .ag__change:hover { color: var(--paper); }
+.ag__change { text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--gold) 60%, transparent); text-underline-offset: 0.3em; }
+.ag__pick { max-width: 60%; font: inherit; font-size: 0.85rem; color: var(--paper); background: #1d1711; border: 1px solid var(--gold); border-radius: 0.5rem; padding: 0.35rem 0.5rem; }
+
+/* phones: a bottom sheet */
+@media (max-width: 599px) {
+  .ag { inset-inline: 0.6rem; inset-block-end: 0.6rem; width: auto; }
+  .ag__stage { height: 9.5rem; }
+  .ag__code { font-size: 6rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ag, .ag.is-leaving, .ag__meridians, .ag__beam, .ag__pin i, .ag__cta::after, .ag__name { animation: none; }
+  .ag__code { animation: none; opacity: 0.9; }
+  .ag__pin b { animation: none; scale: 1; }
+  .ag__name, .ag[dir="rtl"] .ag__name { clip-path: none; }
+}

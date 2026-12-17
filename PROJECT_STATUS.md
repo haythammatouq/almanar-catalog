@@ -217,3 +217,11 @@ Checkpoint **2026-12-15**, V8 "Luxury design first" homepage, branch `redesign/h
 - Paint macro shot (frames 100–121) is soft and nearly featureless.
 - No portrait film pass; phones crop the 16:9 frames.
 - The pour leaves a small column of liquid when the inflow stops (around frame 200).
+
+## 2026-12-17 — KM brand, Luxses pyramid hero
+- KM added from the client's WhatsApp: KM Vinyl Matt (am-35) and KM Vinyl Silk (am-36), merged by `import-catalog.mjs` from `src/data/collection/additions-*.json`. 7 brands, 25 products, 36 packs. KM sizes not given yet (shown as "كبير / درم").
+- Front row and brand plates take one column per brand (`--n`).
+- Hero: five Luxses pails (Wall Putty, Eggshell, Vinyl Matt on top, Vinyl Silk, Polycoat) on a stepped plinth in 3D. Lids open from the top step down on scroll; labels are wrapped from the original photos by `production/blender/scripts/make_luxses_labels.py`. Reduced-motion and no-WebGL fallback: `media/v10/lux-pyramid.webp`.
+- PDFs rebuilt; site and collection tests pass.
+- Every product now has a short description (cards and lede), a full story, key features, where to use it, fuller how-to steps and an expert tip: `src/data/collection/profiles-2026-12-17.json`, merged by the importer. Facts come from each label; general behaviour of each product type from published guidance. No figures the label doesn't print.
+- "Become our agent in <country>": `AgentInvite.tsx`. The country is guessed on the device (time zone, then language region; `src/lib/visitor-country.ts`), with no permission prompt and no network. Shown once, after 9 s, quiet for 7 days after dismissal, hidden for automation; `?agent=XX` forces it. The CTA opens WhatsApp with the country in the message. The visitor can change the country.

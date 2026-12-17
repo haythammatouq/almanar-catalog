@@ -1,0 +1,805 @@
+{
+ "source": "2026-12-17, the client asked for a short and a full description of every product. Built from what each pack's label states (read from the catalog photos) and the general, published behaviour of each product type (vinyl emulsions, eggshell and silk finishes, alkyd gloss, wall putty, SBR-type bonding additives, boiled linseed oil, anti-rust primers, bitumen emulsions and fibred roof cements). No coverage, drying time or other figure that the label does not print; those stay with the manufacturer's data sheet.",
+ "profiles": {
+  "luxses-vinyl-matt-700": {
+   "summary": {
+    "ar": "دهان فاينل مات أبيض 700 بلمسة مخملية هادئة، مقاوم للرطوبة والعفن، للداخل والخارج.",
+    "en": "A velvety, calm White 700 vinyl matt, moisture and mould resistant, for interiors and exteriors."
+   },
+   "about": {
+    "ar": [
+     "لوكسس فاينل مات هو الدهان الذي تُبنى عليه الجدران الجميلة: طبقة مائية غنية تجف إلى سطح مطفي لا يعكس الضوء، فتختفي معه عيوب الجدار الصغيرة ويبدو اللون عميقاً ومتجانساً من أي زاوية.",
+     "يحمل الملصق ثلاث وعود واضحة: داخلي وخارجي، مقاوم للرطوبة والعفن، وأبيض 700. لذلك يناسب غرف المعيشة والنوم والممرات والأسقف، كما يناسب الواجهات المحمية، ويُعدّ قاعدة بيضاء نظيفة للتلوين."
+    ],
+    "en": [
+     "Luxses Vinyl Matt is the paint good walls are built on: a rich water-based coat that dries to a flat, non-reflective surface, so small wall flaws fade away and the colour reads deep and even from every angle.",
+     "The label makes three clear promises: interior and exterior, resistant to moisture and mould, and White 700. It suits living rooms, bedrooms, corridors and ceilings as well as sheltered façades, and gives a clean white base for tinting."
+    ]
+   },
+   "features": {
+    "ar": ["لمسة مطفية مخملية تخفي عيوب السطح", "مقاوم للرطوبة والعفن وفق الملصق", "للداخل والخارج", "أساسه مائي: رائحة خفيفة وتنظيف الأدوات بالماء", "أبيض 700 نقي وقاعدة مثالية للتلوين"],
+    "en": ["Velvety matt finish that hides surface flaws", "Moisture and mould resistant, as labelled", "Interior and exterior", "Water based: low odour, tools clean with water", "Pure White 700, an ideal base for tinting"]
+   },
+   "uses": {
+    "ar": ["الجدران والأسقف الداخلية", "غرف المعيشة والنوم والممرات", "الواجهات والأسطح الخارجية المحمية", "مشاريع الإسكان والتشطيب الواسعة"],
+    "en": ["Interior walls and ceilings", "Living rooms, bedrooms and corridors", "Sheltered façades and exterior surfaces", "Large housing and finishing projects"]
+   },
+   "howToUse": {
+    "ar": ["نظّف السطح من الغبار والدهون والأجزاء المتقشرة، واتركه يجف تماماً.", "عالج الشقوق والثقوب بمعجون الجدران، ثم صنفرها بخفة بعد الجفاف.", "ضع طبقة أساس مناسبة على الأسطح الجديدة أو شديدة الامتصاص.", "حرّك الدهان جيداً قبل الاستخدام، وخفّفه بالماء فقط بالنسبة المذكورة على العبوة.", "طبّق الطبقة الأولى بالرول أو الفرشاة باتجاه واحد منتظم.", "انتظر جفافها تماماً ثم طبّق الطبقة الثانية للحصول على لون متجانس."],
+    "en": ["Clean off dust, grease and flaking material, and let the surface dry fully.", "Fill cracks and holes with wall putty and sand lightly once dry.", "Prime new or very absorbent surfaces with a suitable primer.", "Stir well; thin with water only as the pack directs.", "Apply the first coat by roller or brush in even, consistent strokes.", "Let it dry fully, then apply a second coat for an even colour."]
+   },
+   "tip": {
+    "ar": "لا تضع الفاينل المات فوق طبقة سلك أو إكشل لامعة دون صنفرتها أولاً؛ السطح اللامع يضعف التصاق الطبقة المطفية.",
+    "en": "Don't lay vinyl matt straight over a silk or eggshell coat: sand the sheen first, since a glossy surface weakens the matt coat's grip."
+   }
+  },
+  "luxses-vinyl-matt-washable": {
+   "summary": {
+    "ar": "دهان أطاريف مائي مطفي بالأسود والأصفر: تغطية عالية، جفاف سريع، وقابل للغسيل.",
+    "en": "Water-based matt kerb paint in black and yellow: high coverage, quick drying and washable."
+   },
+   "about": {
+    "ar": [
+     "صُمّم دهان الأطاريف من لوكسس ليرسم حدود الطريق والرصيف بوضوح: أسود وأصفر بتباين قوي يُرى من بعيد، في طبقة مائية مطفية تتماسك مع الخرسانة والطوب الإسمنتي.",
+     "على العبوة: مقاوم للرطوبة والعفن، تغطية عالية، سريع الجفاف، صديق للبيئة، وقابل للغسيل، مع شعار «جودة تدوم طويلاً». لذلك يصلح للأرصفة ومداخل المواقف والممرات والمدارس والمجمعات."
+    ],
+    "en": [
+     "Luxses kerb paint draws the edge between road and pavement clearly: black and yellow in strong contrast, visible from a distance, in a water-based matt coat that holds on concrete and cement block.",
+     "The pack lists moisture and mould resistance, high coverage, quick drying, eco-friendly and washable, under the line \"quality that lasts\". It suits pavements, car-park entrances, walkways, schools and compounds."
+    ]
+   },
+   "features": {
+    "ar": ["أسود وأصفر بتباين عالي الوضوح", "تغطية عالية وجفاف سريع وفق العبوة", "قابل للغسيل", "مقاوم للرطوبة والعفن", "أساس مائي صديق للبيئة"],
+    "en": ["Black and yellow for high-visibility contrast", "High coverage and quick drying, as labelled", "Washable", "Moisture and mould resistant", "Eco-friendly water base"]
+   },
+   "uses": {
+    "ar": ["أطاريف الأرصفة والجزر الوسطية", "مداخل المواقف ومسارات المشاة", "المدارس والمجمعات والمنشآت", "تحديد الحواف والعوائق الخرسانية"],
+    "en": ["Kerbs and traffic islands", "Car-park entrances and walkways", "Schools, compounds and facilities", "Marking concrete edges and barriers"]
+   },
+   "howToUse": {
+    "ar": ["اغسل الأطاريف وأزل الأتربة والطحالب والدهان القديم المتقشر.", "اترك الخرسانة الجديدة حتى تتصلّب تماماً قبل الدهان.", "اترك السطح يجف تماماً، وتجنّب الدهان قبل المطر أو تحت شمس حارقة.", "حرّك الدهان جيداً، وخفّف الطبقة الأولى قليلاً بالماء على الأسطح المسامية إن سمحت العبوة.", "ادهن بالفرشاة أو الرول وحدّد الألوان بشريط لاصق للحصول على حواف حادة.", "طبّق طبقة ثانية بعد الجفاف لعمق لون أكبر."],
+    "en": ["Wash the kerbs; remove dirt, algae and flaking old paint.", "Let new concrete cure fully before painting.", "Paint on a dry surface; avoid painting before rain or in scorching sun.", "Stir well; on porous surfaces thin the first coat slightly with water if the pack allows.", "Brush or roll, masking the colour breaks with tape for crisp edges.", "Apply a second coat once dry for deeper colour."]
+   },
+   "tip": {
+    "ar": "ادهن الأصفر أولاً ثم الأسود بعد جفافه؛ الأصفر لون شفاف نسبياً ويحتاج طبقة إضافية ليغطي.",
+    "en": "Paint the yellow first and the black once it is dry: yellow is the more transparent colour and often needs an extra coat."
+   }
+  },
+  "luxses-vinyl-eggshell": {
+   "summary": {
+    "ar": "إكشل فاينل 700 بلمعة ناعمة كقشرة البيض: أنعم من المات وأسهل تنظيفاً.",
+    "en": "Vinyl Eggshell 700 with a soft, eggshell sheen: smoother than matt and easier to clean."
+   },
+   "about": {
+    "ar": [
+     "الإكشل هو التوازن المثالي بين المطفي واللامع: لمعة خفيفة هادئة تعطي الجدار عمقاً وأناقة، دون بريق يكشف عيوب السطح.",
+     "سطحه المشدود يقاوم البقع ويُمسح بسهولة أكثر من الدهان المطفي، لذلك يُفضّل في الأماكن كثيرة الحركة: الممرات، غرف الأطفال، المطابخ، والمكاتب."
+    ],
+    "en": [
+     "Eggshell is the balance between matt and gloss: a soft, quiet sheen that gives a wall depth and elegance without a shine that shows every flaw.",
+     "Its tighter surface resists marks and wipes clean more easily than matt, which makes it the choice for busy spaces: corridors, children's rooms, kitchens and offices."
+    ]
+   },
+   "features": {
+    "ar": ["لمعة إكشل ناعمة وراقية", "يُمسح وينظّف بسهولة أكبر من المطفي", "مناسب للأماكن كثيرة الاستعمال", "عبوة معدنية محكمة"],
+    "en": ["Soft, refined eggshell sheen", "Wipes clean more easily than matt", "Made for high-traffic spaces", "Sealed metal tin"]
+   },
+   "uses": {
+    "ar": ["الممرات والسلالم", "غرف الأطفال والمطابخ", "المكاتب والمحلات", "الجدران التي تحتاج تنظيفاً دورياً"],
+    "en": ["Corridors and stairwells", "Children's rooms and kitchens", "Offices and shops", "Walls that need regular cleaning"]
+   },
+   "howToUse": {
+    "ar": ["جهّز سطحاً نظيفاً جافاً خالياً من الدهون والغبار.", "املأ العيوب بالمعجون وصنفرها جيداً؛ اللمعة تُظهر عدم الاستواء.", "استخدم أساساً مناسباً على الأسطح الجديدة.", "حرّك الدهان جيداً وخفّفه فقط وفق العبوة.", "طبّق بالرول بحركة متصلة ولا تعد إلى الأجزاء التي بدأت تجف.", "طبّق الطبقة الثانية بعد الجفاف التام."],
+    "en": ["Start from a clean, dry surface free of grease and dust.", "Fill and sand flaws well: a sheen shows any unevenness.", "Prime new surfaces with a suitable primer.", "Stir well and thin only as the pack directs.", "Roll in continuous strokes and don't go back over areas that have started to dry.", "Apply the second coat once fully dry."]
+   },
+   "tip": {
+    "ar": "أنهِ كل جدار من زاوية إلى زاوية دون توقف؛ هذا يمنع ظهور خطوط اللمعة بين المقاطع.",
+    "en": "Finish each wall corner to corner without stopping, so no sheen lines show between sections."
+   }
+  },
+  "luxses-vinyl-silk": {
+   "summary": {
+    "ar": "أملشن فاينل سلك لامع بلمسة حريرية فاخرة، للداخل والخارج.",
+    "en": "Vinyl silk emulsion with a luxurious silky sheen, for interiors and exteriors."
+   },
+   "about": {
+    "ar": [
+     "لوكسس فاينل سلك يمنح الجدار لمعة حريرية تلتقط الضوء وتنشره بنعومة، فيبدو المكان أوسع وأكثر إشراقاً، وتبدو الألوان أغنى.",
+     "سطحه الحريري متين وسهل المسح، ويحمل الملصق عبارة داخلي وخارجي. يتألق في الصالونات والمداخل وقاعات الاستقبال، وحيث يُطلب جدار يُنظّف دون أن يفقد جماله."
+    ],
+    "en": [
+     "Luxses Vinyl Silk gives a wall a silky sheen that catches light and spreads it softly, so a room feels larger and brighter and colours look richer.",
+     "Its silk surface is durable and easy to wipe, and the label reads interior and exterior. It shines in salons, entrances and reception halls, wherever a wall must be cleaned without losing its looks."
+    ]
+   },
+   "features": {
+    "ar": ["لمعة حريرية تعكس الضوء بنعومة", "سطح متين سهل التنظيف", "للداخل والخارج وفق الملصق", "يُبرز غنى الألوان", "عبوة كبيرة للمشاريع"],
+    "en": ["Silky sheen that softly reflects light", "Durable, easy-clean surface", "Interior and exterior, as labelled", "Brings out rich colour", "Large pail for projects"]
+   },
+   "uses": {
+    "ar": ["الصالونات وغرف الاستقبال", "المداخل والممرات", "الفنادق والمكاتب", "الواجهات الخارجية المحمية"],
+    "en": ["Salons and reception rooms", "Entrances and corridors", "Hotels and offices", "Sheltered exterior façades"]
+   },
+   "howToUse": {
+    "ar": ["جهّز سطحاً أملس ونظيفاً وجافاً؛ اللمعة الحريرية تُظهر كل عيب.", "عالج العيوب بالمعجون واصنفر حتى يستوي السطح.", "ضع أساساً مناسباً على الأسطح الجديدة أو المرمّمة.", "حرّك الدهان جيداً وخفّفه بالماء وفق العبوة فقط.", "طبّق بالرول بطبقات رقيقة منتظمة.", "طبّق الطبقة الثانية بعد الجفاف التام."],
+    "en": ["Prepare a smooth, clean, dry surface: a silk sheen shows every flaw.", "Fill and sand until the surface is level.", "Prime new or repaired surfaces with a suitable primer.", "Stir well and thin with water only as the pack directs.", "Roll on in thin, even coats.", "Apply the second coat once fully dry."]
+   },
+   "tip": {
+    "ar": "انظر إلى الجدار من زاوية جانبية تحت ضوء قوي قبل الدهان؛ ما تراه من عيوب الآن ستُظهره اللمعة لاحقاً.",
+    "en": "Check the wall at a low angle under strong light before painting: any flaw you see now, the sheen will show later."
+   }
+  },
+  "rt-emulsion-700": {
+   "summary": {
+    "ar": "أملشن مائي أبيض 700 من آر تي، مخصّص للجدران والأسقف الداخلية.",
+    "en": "RT water-based White 700 emulsion, made for interior walls and ceilings."
+   },
+   "about": {
+    "ar": [
+     "آر تي إملشن هو الأبيض العملي الذي يحتاجه كل بيت: دهان مائي يجف إلى سطح مطفي نظيف، ويعطي الجدران والأسقف إشراقاً هادئاً متجانساً.",
+     "يحدد الملصق استخدامه للجدران والأسقف الداخلية، بأساس مائي ولون أبيض 700، تحت شعار «Makes Walls». مثالي للتشطيبات السكنية الجديدة وإعادة الدهان الدورية."
+    ],
+    "en": [
+     "RT Emulsion is the practical white every home needs: a water-based paint that dries to a clean matt surface and gives walls and ceilings a calm, even brightness.",
+     "The label sets it for interior walls and ceilings, water based, White 700, under the line \"Makes Walls\". Ideal for new residential finishing and regular repaints."
+    ]
+   },
+   "features": {
+    "ar": ["أساس مائي برائحة خفيفة", "أبيض 700 نظيف ومشرق", "مخصّص للجدران والأسقف الداخلية", "سهل التطبيق بالرول أو الفرشاة"],
+    "en": ["Water based, low odour", "Clean, bright White 700", "Made for interior walls and ceilings", "Easy to apply by roller or brush"]
+   },
+   "uses": {
+    "ar": ["الأسقف الداخلية", "جدران الغرف والممرات", "الشقق الجديدة قبل التسليم", "إعادة الدهان الدورية"],
+    "en": ["Interior ceilings", "Room and corridor walls", "New apartments before handover", "Regular repaints"]
+   },
+   "howToUse": {
+    "ar": ["نظّف السطح من الغبار والدهون واتركه يجف.", "املأ الشقوق والثقوب بالمعجون، ثم اصنفر.", "ضع أساساً مناسباً على الجبس والقصارة الجديدة.", "حرّك الدهان وخفّفه بالماء وفق العبوة.", "ابدأ بالسقف ثم الجدران، بطبقة أولى منتظمة.", "طبّق الطبقة الثانية بعد الجفاف."],
+    "en": ["Clean off dust and grease and let the surface dry.", "Fill cracks and holes with putty, then sand.", "Prime new plaster and render with a suitable primer.", "Stir and thin with water as the pack directs.", "Start with the ceiling, then the walls, in an even first coat.", "Apply the second coat once dry."]
+   },
+   "tip": {
+    "ar": "ادهن السقف دائماً قبل الجدران؛ أي رذاذ يسقط على الجدار يختفي مع دهانه بعد ذلك.",
+    "en": "Always paint the ceiling before the walls: any spatter on the walls disappears when they are painted."
+   }
+  },
+  "rt-vinyl-silk-700": {
+   "summary": {
+    "ar": "فاينل سلك مائي أبيض 700 من آر تي، بلمعة حريرية للداخل والخارج.",
+    "en": "RT water-based White 700 vinyl silk, with a silky sheen for inside and out."
+   },
+   "about": {
+    "ar": [
+     "آر تي فاينل سلك يجمع إشراق اللمعة الحريرية مع سهولة الدهان المائي، فيعطي الجدار سطحاً ناعماً يلمع بهدوء ويُمسح بسهولة.",
+     "على الملصق: أساس مائي، أبيض 700، داخلي وخارجي، للجدران والأسقف الداخلية. خيار راقٍ للمساحات التي تستقبل الضيوف وللأماكن التي تحتاج تنظيفاً مستمراً."
+    ],
+    "en": [
+     "RT Vinyl Silk pairs a bright silky sheen with the ease of a water-based paint, giving walls a smooth surface that glows softly and wipes clean.",
+     "The label reads water based, White 700, interior and exterior, for interior walls and ceilings. A refined choice for rooms that welcome guests and spaces that need frequent cleaning."
+    ]
+   },
+   "features": {
+    "ar": ["لمعة حريرية مشرقة", "أساس مائي", "داخلي وخارجي وفق الملصق", "سطح يُمسح بسهولة", "أبيض 700"],
+    "en": ["Bright silky sheen", "Water based", "Interior and exterior, as labelled", "Wipe-clean surface", "White 700"]
+   },
+   "uses": {
+    "ar": ["الصالونات والمداخل", "المطابخ والممرات", "المكاتب والعيادات", "الأسطح الخارجية المحمية"],
+    "en": ["Salons and entrances", "Kitchens and corridors", "Offices and clinics", "Sheltered exterior surfaces"]
+   },
+   "howToUse": {
+    "ar": ["جهّز سطحاً أملس نظيفاً وجافاً.", "عالج العيوب بالمعجون واصنفر جيداً.", "ضع أساساً مناسباً على الأسطح الجديدة.", "حرّك الدهان وخفّفه بالماء وفق العبوة.", "طبّق بطبقات رقيقة منتظمة بالرول.", "اترك كل طبقة تجف قبل التالية."],
+    "en": ["Prepare a smooth, clean, dry surface.", "Fill flaws with putty and sand well.", "Prime new surfaces with a suitable primer.", "Stir and thin with water as the pack directs.", "Roll on in thin, even coats.", "Let each coat dry before the next."]
+   },
+   "tip": {
+    "ar": "استخدم رولاً قصير الوبر للدهانات اللامعة؛ يعطي سطحاً أنعم وأقل آثاراً.",
+    "en": "Use a short-pile roller for sheen finishes: it leaves a smoother surface with fewer marks."
+   }
+  },
+  "luxses-eggshell": {
+   "summary": {
+    "ar": "إكشل لوكسس 700 بلمعة خفيفة أنيقة، للداخل والخارج، في عبوة كبيرة للمشاريع.",
+    "en": "Luxses Eggshell 700 with a light, elegant sheen, for inside and out, in a large project pail."
+   },
+   "about": {
+    "ar": [
+     "إكشل لوكسس يمنح المساحات الكبيرة لمعة قشرة البيض الراقية: أنعم من المطفي، وأهدأ من اللامع، ومتين بما يكفي للاستعمال اليومي.",
+     "يحمل الملصق عبارة داخلي وخارجي ورقم 700، وتجعل العبوة البلاستيكية الكبيرة منه خياراً عملياً للمقاولين في الشقق والمكاتب والمباني الكاملة."
+    ],
+    "en": [
+     "Luxses Eggshell brings a refined eggshell sheen to large spaces: smoother than matt, calmer than gloss, and tough enough for daily use.",
+     "The label reads interior and exterior, 700, and the large plastic pail makes it a practical choice for contractors on apartments, offices and whole buildings."
+    ]
+   },
+   "features": {
+    "ar": ["لمعة إكشل خفيفة", "للداخل والخارج وفق الملصق", "سطح متين سهل التنظيف", "عبوة بلاستيكية كبيرة للمشاريع"],
+    "en": ["Light eggshell sheen", "Interior and exterior, as labelled", "Durable, easy-clean surface", "Large plastic pail for projects"]
+   },
+   "uses": {
+    "ar": ["الشقق والمباني الكاملة", "المكاتب والممرات", "الواجهات الخارجية المحمية", "الأماكن كثيرة الاستعمال"],
+    "en": ["Apartments and whole buildings", "Offices and corridors", "Sheltered exterior façades", "High-traffic areas"]
+   },
+   "howToUse": {
+    "ar": ["جهّز سطحاً نظيفاً وجافاً ومستوياً.", "املأ العيوب واصنفر؛ اللمعة تُظهر عدم الاستواء.", "ضع أساساً مناسباً على الأسطح الجديدة.", "حرّك جيداً وخفّف وفق العبوة فقط.", "طبّق بالرول بحركات متصلة.", "طبّق الطبقة الثانية بعد الجفاف التام."],
+    "en": ["Prepare a clean, dry, level surface.", "Fill and sand: a sheen shows unevenness.", "Prime new surfaces with a suitable primer.", "Stir well and thin only as the pack directs.", "Roll on in continuous strokes.", "Apply the second coat once fully dry."]
+   },
+   "tip": {
+    "ar": "اخلط محتوى أكثر من عبوة في وعاء واحد قبل البدء بجدار كبير؛ هذا يضمن لوناً ولمعة متطابقين تماماً.",
+    "en": "Before a large wall, box several pails together in one container so the colour and sheen match exactly."
+   }
+  },
+  "rt-eggshell-700": {
+   "summary": {
+    "ar": "إكشل مائي أبيض 700 من آر تي، بمظهر مطفي ناعم، للداخل والخارج.",
+    "en": "RT water-based White 700 eggshell with a soft matt look, for inside and out."
+   },
+   "about": {
+    "ar": [
+     "آر تي إكشل يعطي الجدار ملمساً ناعماً ولمعة خافتة بالكاد تُرى، فيجمع أناقة المطفي مع متانة الإكشل وسهولة تنظيفه.",
+     "على الملصق: أساس مائي، أبيض 700، داخلي وخارجي، للجدران والأسقف الداخلية. مناسب للبيوت والمكاتب التي تريد جداراً جميلاً يصمد أمام الاستعمال."
+    ],
+    "en": [
+     "RT Eggshell gives a wall a smooth feel and a barely visible sheen, combining the elegance of matt with the durability and easy cleaning of eggshell.",
+     "The label reads water based, White 700, interior and exterior, for interior walls and ceilings. Right for homes and offices that want a beautiful wall that stands up to use."
+    ]
+   },
+   "features": {
+    "ar": ["مظهر مطفي ناعم بلمعة خافتة", "أساس مائي", "داخلي وخارجي وفق الملصق", "سهل التنظيف", "أبيض 700"],
+    "en": ["Soft matt look with a faint sheen", "Water based", "Interior and exterior, as labelled", "Easy to clean", "White 700"]
+   },
+   "uses": {
+    "ar": ["غرف المعيشة والنوم", "الممرات والسلالم", "المكاتب", "الأسطح الخارجية المحمية"],
+    "en": ["Living rooms and bedrooms", "Corridors and stairwells", "Offices", "Sheltered exterior surfaces"]
+   },
+   "howToUse": {
+    "ar": ["نظّف السطح واتركه يجف تماماً.", "عالج العيوب بالمعجون واصنفر.", "ضع أساساً مناسباً على الأسطح الجديدة.", "حرّك الدهان وخفّفه بالماء وفق العبوة.", "طبّق طبقة أولى منتظمة بالرول أو الفرشاة.", "طبّق الطبقة الثانية بعد الجفاف."],
+    "en": ["Clean the surface and let it dry fully.", "Fill flaws with putty and sand.", "Prime new surfaces with a suitable primer.", "Stir and thin with water as the pack directs.", "Apply an even first coat by roller or brush.", "Apply the second coat once dry."]
+   },
+   "tip": {
+    "ar": "نظّف الجدران المطلية بالإكشل بقطعة قماش مبللة بماء وصابون خفيف، ودون فرك قاسٍ.",
+    "en": "Clean eggshell walls with a cloth and mild soapy water, without harsh scrubbing."
+   }
+  },
+  "sisar-vinyl-matt": {
+   "summary": {
+    "ar": "أملشن سيسار فاينل مات للداخل والخارج، بسطح مطفي متجانس.",
+    "en": "SISAR vinyl matt emulsion for interiors and exteriors, with an even matt surface."
+   },
+   "about": {
+    "ar": [
+     "سيسار إملشن دهان فاينل مطفي يمنح الجدران سطحاً هادئاً متجانساً، ويُخفي عيوب الجدار الصغيرة بفضل لمسته غير العاكسة.",
+     "يحمل الملصق عبارة داخلي وخارجي والرمز 400–500، ويتوفر في عبوتين لتناسب الإصلاحات الصغيرة والمشاريع الكبيرة على حد سواء."
+    ],
+    "en": [
+     "SISAR Emulsion is a vinyl matt that gives walls a calm, even surface and hides small flaws thanks to its non-reflective finish.",
+     "The label reads interior and exterior with the code 400–500, and it comes in two packs to suit both small touch-ups and large projects."
+    ]
+   },
+   "features": {
+    "ar": ["لمسة مطفية متجانسة", "داخلي وخارجي وفق الملصق", "عبوتان للصيانة والمشاريع", "سهل التطبيق"],
+    "en": ["Even matt finish", "Interior and exterior, as labelled", "Two packs, for touch-ups and projects", "Easy to apply"]
+   },
+   "uses": {
+    "ar": ["الجدران والأسقف الداخلية", "الواجهات المحمية", "الشقق والمكاتب", "أعمال الصيانة الدورية"],
+    "en": ["Interior walls and ceilings", "Sheltered façades", "Apartments and offices", "Regular maintenance work"]
+   },
+   "howToUse": {
+    "ar": ["نظّف السطح وأزل الأجزاء المتقشرة.", "عالج الشقوق بالمعجون واصنفر بعد الجفاف.", "ضع أساساً مناسباً على الأسطح الجديدة.", "حرّك الدهان وخفّفه بالماء وفق العبوة.", "طبّق طبقتين بالرول، مع ترك كل طبقة تجف."],
+    "en": ["Clean the surface and remove flaking material.", "Fill cracks with putty and sand once dry.", "Prime new surfaces with a suitable primer.", "Stir and thin with water as the pack directs.", "Apply two coats by roller, letting each dry."]
+   },
+   "tip": {
+    "ar": "احتفظ بقليل من الدهان في عبوة صغيرة محكمة الإغلاق لإصلاح الخدوش لاحقاً بنفس اللون.",
+    "en": "Keep a little paint in a small sealed tub to touch up scuffs later in the same colour."
+   }
+  },
+  "lakers-vinyl-matt-700": {
+   "summary": {
+    "ar": "ليكرز فاينل مات أبيض 700: قوام كريمي، لون مثالي، وتشطيب يدوم، للداخل والخارج.",
+    "en": "Lakers Vinyl Matt White 700: creamy body, perfect colour and a durable finish, inside and out."
+   },
+   "about": {
+    "ar": [
+     "ليكرز فاينل مات دهان بقوام كريمي غني ينساب بسهولة تحت الرول ويغطي بنعومة، ليترك سطحاً مطفياً راقياً.",
+     "يعِد الملصق بأربعة أشياء: قوام كريمي، تأثير مثالي، لون مثالي، وتشطيب متين، إضافة إلى عبارة داخلي وخارجي وأبيض 700 من المنار للدهانات."
+    ],
+    "en": [
+     "Lakers Vinyl Matt has a rich, creamy body that flows easily under the roller and covers smoothly, leaving a refined matt surface.",
+     "The label promises four things: creamy, perfect effect, perfect colour and a durable finish, with interior and exterior, White 700, Al Manar Paint."
+    ]
+   },
+   "features": {
+    "ar": ["قوام كريمي سهل الفرد", "لون مثالي وتشطيب متين وفق الملصق", "داخلي وخارجي", "أبيض 700"],
+    "en": ["Creamy, easy-spreading body", "Perfect colour and durable finish, as labelled", "Interior and exterior", "White 700"]
+   },
+   "uses": {
+    "ar": ["غرف المعيشة والنوم", "الأسقف والممرات", "الواجهات المحمية", "المشاريع السكنية"],
+    "en": ["Living rooms and bedrooms", "Ceilings and corridors", "Sheltered façades", "Residential projects"]
+   },
+   "howToUse": {
+    "ar": ["جهّز سطحاً نظيفاً وجافاً.", "عالج العيوب بالمعجون واصنفر.", "ضع أساساً مناسباً على الأسطح الجديدة.", "حرّك الدهان جيداً وخفّفه بالماء وفق العبوة.", "طبّق طبقتين متتاليتين بعد جفاف كل طبقة."],
+    "en": ["Prepare a clean, dry surface.", "Fill flaws with putty and sand.", "Prime new surfaces with a suitable primer.", "Stir well and thin with water as the pack directs.", "Apply two coats, letting each dry first."]
+   },
+   "tip": {
+    "ar": "حمّل الرول بالدهان جيداً ووزّعه على شكل حرف W ثم املأ الفراغات؛ يعطي ذلك سماكة متساوية.",
+    "en": "Load the roller well, lay the paint in a W shape, then fill in: it gives an even thickness."
+   }
+  },
+  "steel-vinyl-matt": {
+   "summary": {
+    "ar": "ستيل فاينل مات: أملشن غني وكريمي بلون مثالي وتشطيب يدوم.",
+    "en": "STEEL Vinyl Matt: a rich, creamy emulsion with perfect colour and a lasting finish."
+   },
+   "about": {
+    "ar": [
+     "ستيل فاينل مات أملشن مطفي بقوام غني وكريمي، يكسو الجدار بطبقة ممتلئة وناعمة تمنح الغرف إحساساً بالدفء والاكتمال.",
+     "يذكر الملصق: غني وكريمي، لون مثالي، تشطيب متين. خيار موثوق لجدران البيوت الداخلية ومشاريع التشطيب."
+    ],
+    "en": [
+     "STEEL Vinyl Matt is a matt emulsion with a rich, creamy body that covers the wall in a full, smooth coat and gives rooms a warm, finished feel.",
+     "The label reads rich and creamy, perfect colour, durable finish. A dependable choice for interior walls and finishing projects."
+    ]
+   },
+   "features": {
+    "ar": ["قوام غني وكريمي", "لون مثالي وتشطيب متين وفق الملصق", "لمسة مطفية دافئة", "عبوة كبيرة"],
+    "en": ["Rich, creamy body", "Perfect colour and durable finish, as labelled", "Warm matt look", "Large pail"]
+   },
+   "uses": {
+    "ar": ["الجدران الداخلية", "الأسقف", "غرف المعيشة والنوم", "مشاريع التشطيب"],
+    "en": ["Interior walls", "Ceilings", "Living rooms and bedrooms", "Finishing projects"]
+   },
+   "howToUse": {
+    "ar": ["نظّف السطح واتركه يجف.", "عالج العيوب بالمعجون واصنفر.", "ضع أساساً مناسباً على الأسطح الجديدة.", "حرّك الدهان وخفّفه بالماء وفق العبوة.", "طبّق طبقتين بالرول بعد جفاف كل منهما."],
+    "en": ["Clean the surface and let it dry.", "Fill flaws with putty and sand.", "Prime new surfaces with a suitable primer.", "Stir and thin with water as the pack directs.", "Apply two coats by roller, letting each dry."]
+   },
+   "tip": {
+    "ar": "تجنّب الدهان في تيار هواء أو حرارة عالية؛ الجفاف السريع جداً يترك آثار الرول ظاهرة.",
+    "en": "Avoid painting in a draught or high heat: drying too fast leaves roller marks."
+   }
+  },
+  "optema-plast-acrylic": {
+   "summary": {
+    "ar": "أوبتيما بلاست أملشن أكريليك أبيض 700: غني وكريمي، لون مثالي، للداخل والخارج.",
+    "en": "OPTEMA PLAST acrylic emulsion, White 700: rich and creamy, perfect colour, for inside and out."
+   },
+   "about": {
+    "ar": [
+     "أوبتيما بلاست دهان أملشن أكريليكي، والأكريليك يعني رابطاً مرناً متماسكاً يلتصق جيداً بالسطح ويحافظ على لونه أمام الضوء والعوامل الجوية.",
+     "يذكر الملصق: غني وكريمي، لون مثالي، تشطيب متين، داخلي وخارجي، وأبيض 700، تحت شعار «لوّن حياتك». مناسب للجدران الداخلية والواجهات على حد سواء."
+    ],
+    "en": [
+     "OPTEMA PLAST is an acrylic emulsion, and acrylic means a flexible, cohesive binder that grips the surface well and holds its colour against light and weather.",
+     "The label reads rich and creamy, perfect colour, durable finish, interior and exterior and White 700, under the line \"Color your life\". Suited to interior walls and façades alike."
+    ]
+   },
+   "features": {
+    "ar": ["رابط أكريليكي مرن ومتماسك", "غني وكريمي بلون مثالي وفق الملصق", "داخلي وخارجي", "أبيض 700"],
+    "en": ["Flexible, cohesive acrylic binder", "Rich, creamy, perfect colour, as labelled", "Interior and exterior", "White 700"]
+   },
+   "uses": {
+    "ar": ["الواجهات الخارجية", "الجدران والأسقف الداخلية", "الأسوار والجدران الإسمنتية", "المشاريع السكنية والتجارية"],
+    "en": ["Exterior façades", "Interior walls and ceilings", "Boundary and cement walls", "Residential and commercial projects"]
+   },
+   "howToUse": {
+    "ar": ["نظّف السطح من الأتربة والأملاح والأجزاء المتقشرة.", "عالج الشقوق بمادة مناسبة للداخل أو الخارج.", "ضع أساساً مناسباً، خاصة على الأسطح الخارجية الجديدة.", "حرّك الدهان وخفّفه بالماء وفق العبوة.", "طبّق طبقتين، وتجنّب الدهان الخارجي قبل المطر أو في الحر الشديد."],
+    "en": ["Clean off dust, salts and flaking material.", "Repair cracks with a filler suited to inside or outside.", "Prime with a suitable primer, especially on new exterior surfaces.", "Stir and thin with water as the pack directs.", "Apply two coats; avoid exterior work before rain or in extreme heat."]
+   },
+   "tip": {
+    "ar": "في الواجهات، ابدأ من الأعلى إلى الأسفل واتبع الظل؛ الدهان تحت الشمس المباشرة يجف قبل أن يستوي.",
+    "en": "On façades work top to bottom and follow the shade: paint in direct sun dries before it levels."
+   }
+  },
+  "luxses-super-bond-2000": {
+   "summary": {
+    "ar": "سوبر بوند 2000 من لوكسس: مادة ربط وتشطيب للحجر، في عبوة 4.5 لتر.",
+    "en": "Luxses Super Bond 2000: a bonding and finishing material for stone, in a 4.5 L can."
+   },
+   "about": {
+    "ar": [
+     "سوبر بوند 2000 مادة من فئة الربط والتشطيب، تشير مراجعة الملصق إلى استخدامها في تجميل الحجر وحمايته. مواد تجميل الحجر عادة تتغلغل في مسامه، فتُبرز عمق لونه الطبيعي وتقلّل امتصاصه للماء والأوساخ.",
+     "لأن طريقة الاستخدام ونوع الأسطح المناسبة تختلف بين مادة وأخرى، نوصي بالتواصل معنا قبل البدء لنؤكد لك الاستخدام الصحيح لسطحك."
+    ],
+    "en": [
+     "Super Bond 2000 belongs to the bonding and finishing range; the label review points to stone enhancement and protection. Stone enhancers usually soak into the pores, deepening the stone's natural colour and reducing how much water and dirt it absorbs.",
+     "Because the method and suitable surfaces vary from one product to another, talk to us before you start so we can confirm the right use for your surface."
+    ]
+   },
+   "features": {
+    "ar": ["لتجميل الحجر وحمايته وفق مراجعة الملصق", "يُبرز عمق اللون الطبيعي", "عبوة معدنية 4.5 لتر"],
+    "en": ["For stone enhancement and protection, per the label review", "Deepens natural colour", "4.5 L metal can"]
+   },
+   "uses": {
+    "ar": ["واجهات الحجر", "الحجر الطبيعي في الحدائق والمداخل", "أعمال التشطيب الديكوري (بعد التأكيد معنا)"],
+    "en": ["Stone façades", "Natural stone in gardens and entrances", "Decorative finishing work (confirm with us first)"]
+   },
+   "howToUse": {
+    "ar": ["تواصل معنا لتأكيد ملاءمة المادة لنوع الحجر والسطح.", "نظّف الحجر جيداً من الغبار والأملاح والدهون، واتركه يجف تماماً.", "جرّب المادة أولاً على جزء صغير غير ظاهر؛ تأثير مواد تجميل الحجر لا يُعكس.", "طبّق بطبقة رقيقة منتظمة بالفرشاة أو الرول، وامسح أي فائض قبل أن يجف.", "احمِ السطح من المطر والاستعمال حتى يجف تماماً وفق التعليمات."],
+    "en": ["Contact us to confirm the product suits your stone and surface.", "Clean the stone of dust, salts and grease and let it dry fully.", "Test first on a small hidden patch: a stone enhancer's effect cannot be reversed.", "Apply a thin, even coat by brush or roller and wipe off any excess before it dries.", "Protect from rain and traffic until fully dry, as directed."]
+   },
+   "tip": {
+    "ar": "التجربة على قطعة حجر جانبية قبل العمل الكامل تكشف لك اللون النهائي بدقة.",
+    "en": "A test on a spare piece of stone before the full job shows you the final colour exactly."
+   }
+  },
+  "luxses-super-paint-gloss": {
+   "summary": {
+    "ar": "زياتي لوكسس سوبر بينت: دهان زيتي بلمعة عالية للخشب والحديد، داخلي وخارجي.",
+    "en": "Luxses Super Paint: a high-gloss oil paint for wood and metal, interior and exterior."
+   },
+   "about": {
+    "ar": [
+     "سوبر بينت دهان زيتي يجف إلى سطح لامع صلب كالمرآة، يحمي ما تحته ويُبرز تفاصيل الأبواب والشبابيك والحديد المشغول.",
+     "الدهانات الزيتية اللامعة معروفة بمتانتها ومقاومتها للاحتكاك والرطوبة وسهولة تنظيفها، لذلك هي الخيار التقليدي للأبواب والحلوق والدرابزين والبوابات. يذكر الملصق: لمعة عالية، داخلي وخارجي."
+    ],
+    "en": [
+     "Super Paint is an oil paint that dries to a hard, mirror-like gloss that protects what lies beneath and brings out the detail of doors, windows and wrought iron.",
+     "Gloss oil paints are known for their toughness, resistance to rubbing and moisture, and easy cleaning, which makes them the traditional choice for doors, frames, railings and gates. The label reads gloss finish, interior and exterior."
+    ]
+   },
+   "features": {
+    "ar": ["لمعة عالية كالمرآة", "طبقة صلبة مقاومة للاحتكاك والرطوبة", "للخشب والحديد بعد الأساس المناسب", "داخلي وخارجي", "ثلاثة أحجام من الصيانة إلى المشاريع"],
+    "en": ["Mirror-like high gloss", "Hard film that resists rubbing and moisture", "For wood and metal over the right primer", "Interior and exterior", "Three sizes, from touch-ups to projects"]
+   },
+   "uses": {
+    "ar": ["الأبواب والحلوق الخشبية", "الشبابيك والدرابزين", "البوابات والحديد المشغول", "الأثاث المعدني والخشبي"],
+    "en": ["Wooden doors and frames", "Windows and railings", "Gates and wrought iron", "Metal and wooden furniture"]
+   },
+   "howToUse": {
+    "ar": ["نظّف السطح من الغبار والدهون والشمع، واصنفر الدهان القديم اللامع لخلق التصاق.", "على الحديد العاري ضع أساساً مضاداً للصدأ، وعلى الخشب العاري ضع أساساً للخشب.", "حرّك الدهان جيداً، وخفّفه بالتنر المناسب للدهانات الزيتية إن لزم وفق العبوة.", "طبّق طبقات رقيقة بفرشاة جيدة باتجاه الألياف، دون إعادة التمرير كثيراً.", "اترك كل طبقة تجف تماماً، واصنفر بخفة بين الطبقات للحصول على لمعة مثالية.", "نظّف الفُرش بالتنر وليس بالماء."],
+    "en": ["Clean off dust, grease and wax, and sand old glossy paint to give a key.", "Prime bare steel with an anti-rust primer and bare wood with a wood primer.", "Stir well; thin with a suitable oil-paint thinner if needed, as the pack directs.", "Apply thin coats with a good brush, along the grain, without overbrushing.", "Let each coat dry fully and sand lightly between coats for a perfect gloss.", "Clean brushes with thinner, not water."]
+   },
+   "tip": {
+    "ar": "طبقتان رقيقتان أفضل دائماً من طبقة سميكة؛ الطبقة السميكة تسيل وتتجعد وتتأخر في الجفاف.",
+    "en": "Two thin coats always beat one thick one: a heavy coat runs, wrinkles and dries slowly."
+   }
+  },
+  "luxses-wall-putty": {
+   "summary": {
+    "ar": "معجون جدران لوكسس: مالئ مقاوم للانكماش والتشقق لإصلاح الجدران قبل الدهان.",
+    "en": "Luxses Wall Putty: a shrink and crack resistant filler that repairs walls before painting."
+   },
+   "about": {
+    "ar": [
+     "الدهان الجميل يبدأ بجدار مستوٍ. معجون جدران لوكسس يملأ الثقوب والشقوق الصغيرة وعيوب القصارة، ويجف إلى سطح ناعم قابل للصنفرة يستقبل الدهان بشكل مثالي.",
+     "يصفه الملصق بأنه مالئ مقاوم للانكماش والتشقق لجميع إصلاحات الداخل، للداخل والخارج، ومقاوم للرطوبة. يتوفر بعبوة صغيرة للإصلاحات السريعة وعبوة أكبر للأعمال الواسعة."
+    ],
+    "en": [
+     "A beautiful paint job starts with a level wall. Luxses Wall Putty fills holes, small cracks and plaster flaws, and dries to a smooth, sandable surface that takes paint perfectly.",
+     "The label calls it a shrink and crack resistant filler for all interior repairs, for interior and exterior, moisture resistant. A small tub for quick repairs and a larger pail for wide work."
+    ]
+   },
+   "features": {
+    "ar": ["مقاوم للانكماش والتشقق وفق الملصق", "يجف إلى سطح ناعم قابل للصنفرة", "للداخل والخارج ومقاوم للرطوبة", "جاهز للاستخدام في عبوتين"],
+    "en": ["Shrink and crack resistant, as labelled", "Dries to a smooth, sandable surface", "Interior and exterior, moisture resistant", "Ready to use, in two packs"]
+   },
+   "uses": {
+    "ar": ["ثقوب المسامير والبراغي", "الشقوق السطحية الصغيرة", "تسوية عيوب القصارة والجبس", "تجهيز الجدار قبل الدهان"],
+    "en": ["Nail and screw holes", "Small surface cracks", "Levelling plaster and gypsum flaws", "Preparing walls before painting"]
+   },
+   "howToUse": {
+    "ar": ["افتح الشق قليلاً بسكين وأزل الأجزاء المفككة والغبار.", "رطّب السطح الماص قليلاً أو ضع أساساً إن لزم.", "افرد المعجون بسكين معجون نظيفة، واضغطه داخل الشق.", "في الحفر العميقة طبّق على طبقات رقيقة، واترك كل طبقة تجف قبل التالية.", "بعد الجفاف التام اصنفر بخفة بورق ناعم وامسح الغبار.", "ضع أساساً على المناطق المعالجة قبل الدهان حتى لا تظهر بلون مختلف."],
+    "en": ["Open the crack slightly with a knife and remove loose material and dust.", "Dampen very absorbent surfaces slightly, or prime if needed.", "Spread the putty with a clean knife, pressing it into the crack.", "Build deep holes in thin layers, letting each dry before the next.", "Once fully dry, sand lightly with fine paper and dust off.", "Prime the repaired spots before painting so they don't show through."]
+   },
+   "tip": {
+    "ar": "إذا عاد الشق للظهور في نفس المكان فسببه حركة في الجدار، ويحتاج مادة مرنة لا معجوناً عادياً.",
+    "en": "If a crack keeps coming back in the same place, the wall is moving: it needs a flexible filler, not standard putty."
+   }
+  },
+  "luxses-bond": {
+   "summary": {
+    "ar": "لوكسس بوند: مادة لاصقة ومانعة تسرب ومُضاف للخرسانة، عالية المتانة والمقاومة.",
+    "en": "Luxses Bond: an adhesive, sealant and concrete additive with high durability and resistance."
+   },
+   "about": {
+    "ar": [
+     "لوكسس بوند مادة متعددة الاستخدامات في موقع البناء: يذكر الملصق أنها لاصق ومانع تسرب ومُضاف للخرسانة، عالية المتانة وعالية المقاومة.",
+     "مواد الربط من هذا النوع تُضاف عادة إلى المونة والروبة الإسمنتية لتحسين التصاقها بالسطح القديم ومقاومتها للماء، وتُستخدم في ربط طبقات القصارة والترميم والصبّات المتتالية، ضمن النظام الذي يحدده المصنّع."
+    ],
+    "en": [
+     "Luxses Bond is a site all-rounder: the label calls it an adhesive, sealant and concrete additive, with high durability and high resistance.",
+     "Bonding materials of this kind are usually added to mortar and cement slurry to improve their grip on old surfaces and their water resistance, and used to bond render layers, repairs and successive pours, within the system the manufacturer sets."
+    ]
+   },
+   "features": {
+    "ar": ["لاصق ومانع تسرب ومُضاف للخرسانة وفق الملصق", "عالي المتانة والمقاومة", "يحسّن التصاق المونة بالأسطح القديمة", "عبوة 1 كغم عملية"],
+    "en": ["Adhesive, sealant and concrete additive, as labelled", "High durability and resistance", "Helps mortar grip old surfaces", "Practical 1 kg tub"]
+   },
+   "uses": {
+    "ar": ["ربط القصارة الجديدة بالقديمة", "ترميم الخرسانة والحواف المكسورة", "تحسين مقاومة المونة للماء", "إغلاق الفواصل الصغيرة"],
+    "en": ["Bonding new render to old", "Repairing concrete and broken edges", "Improving mortar water resistance", "Sealing small joints"]
+   },
+   "howToUse": {
+    "ar": ["نظّف السطح من الغبار والزيوت والأجزاء المفككة.", "رطّب السطح الإسمنتي دون أن تترك ماءً متجمعاً.", "استخدم المادة بالطريقة ونسبة الخلط المذكورة على العبوة: لاصقاً أو مانع تسرب أو مضافاً للخلطة.", "عند استخدامها طبقةَ ربط، اخلطها مع الإسمنت وفق التعليمات، وطبّق المونة الجديدة وهي ما زالت رطبة.", "احمِ العمل من الشمس والجفاف السريع خلال المعالجة."],
+    "en": ["Clean off dust, oil and loose material.", "Dampen cement surfaces without leaving standing water.", "Use it as the pack directs, with its mixing ratio: as adhesive, sealant or mix additive.", "As a bonding coat, mix it with cement as directed and lay the new mortar while it is still tacky.", "Protect the work from sun and rapid drying while it cures."]
+   },
+   "tip": {
+    "ar": "لا تترك طبقة الربط تجف قبل وضع المونة الجديدة؛ الالتصاق الأفضل يكون والطبقة ما زالت رطبة.",
+    "en": "Don't let the bonding coat dry before laying the new mortar: the best grip comes while it is still tacky."
+   }
+  },
+  "luxses-linseed-oil": {
+   "summary": {
+    "ar": "زيت بذر الكتان المغلي مرتين من لوكسس: يغذّي الخشب ويُبرز دفء أليافه.",
+    "en": "Luxses double-boiled linseed oil: nourishes wood and brings out the warmth of its grain."
+   },
+   "about": {
+    "ar": [
+     "زيت الكتان المغلي من أقدم مواد تشطيب الخشب وأكثرها أصالة: يتغلغل في الألياف ويتصلّب داخلها، فيحمي الخشب ويُبرز لونه وعروقه بدفء يزداد جمالاً مع الزمن.",
+     "المعالجة «المغلية» تجعله يجف أسرع من الزيت الخام، لذلك يُستخدم في تشطيب الأثاث والأبواب الخشبية، وتجديد مقابض الأدوات، كما يدخل في تحضير بعض الدهانات والمعاجين التقليدية."
+    ],
+    "en": [
+     "Boiled linseed oil is one of the oldest and most authentic wood finishes: it soaks into the fibres and hardens there, protecting the wood and bringing out its colour and grain with a warmth that deepens with age.",
+     "The \"boiled\" treatment makes it dry faster than raw oil, so it is used to finish furniture and wooden doors, to revive tool handles, and in preparing some traditional paints and putties."
+    ]
+   },
+   "features": {
+    "ar": ["يتغلغل في الخشب ويُبرز عروقه", "يجف أسرع من الزيت الخام", "تشطيب دافئ يزداد جمالاً مع الزمن", "عبوة 830 مل"],
+    "en": ["Soaks in and brings out the grain", "Dries faster than raw oil", "A warm finish that improves with age", "830 mL can"]
+   },
+   "uses": {
+    "ar": ["الأثاث والأبواب الخشبية", "مقابض الأدوات الخشبية", "تجديد الخشب الباهت", "تحضير بعض الدهانات والمعاجين التقليدية"],
+    "en": ["Wooden furniture and doors", "Wooden tool handles", "Reviving dull wood", "Preparing some traditional paints and putties"]
+   },
+   "howToUse": {
+    "ar": ["اصنفر الخشب وأزل الغبار تماماً؛ يجب أن يكون نظيفاً وجافاً وخالياً من الشمع.", "طبّق طبقة رقيقة بقطعة قماش أو فرشاة باتجاه الألياف.", "اتركه يتشرّب قليلاً، ثم امسح كل الفائض عن السطح.", "اترك الخشب يجف تماماً قبل الطبقة التالية؛ عدة طبقات رقيقة أفضل من طبقة سميكة.", "افرد قطع القماش المستعملة لتجف في الخارج أو انقعها في الماء داخل وعاء معدني مغلق قبل التخلص منها."],
+    "en": ["Sand the wood and remove all dust: it must be clean, dry and wax-free.", "Apply a thin coat with a cloth or brush along the grain.", "Let it soak in briefly, then wipe all excess off the surface.", "Let the wood dry fully before the next coat: several thin coats beat one thick one.", "Lay used rags flat outdoors to dry, or soak them in water in a closed metal container, before disposal."]
+   },
+   "tip": {
+    "ar": "امسح الفائض دائماً؛ الزيت المتروك على السطح يبقى لزجاً ولا يجف جيداً.",
+    "en": "Always wipe off the excess: oil left on the surface stays tacky and never cures well."
+   }
+  },
+  "luxses-linseed-oil-reduced": {
+   "summary": {
+    "ar": "زيت بذر الكتان المغلي مرتين، مخفّف 40%، جودة أولى، في عبوة 3.6 كغم.",
+    "en": "Double-boiled linseed oil, 40% reduced, quality No. 1, in a 3.6 kg can."
+   },
+   "about": {
+    "ar": [
+     "هذه النسخة من زيت الكتان المغلي مخفّفة بنسبة 40% كما يذكر الملصق، والتخفيف يجعل الزيت أكثر سيولة فيتغلغل أعمق في الخشب وينتشر بسهولة على المساحات الكبيرة.",
+     "يذكر الملصق: جودة رقم 1، مخفّف (40%)، زيت بذر الكتان المغلي مرتين. عبوة أكبر تناسب الورش والنجارين وأعمال التشطيب الواسعة."
+    ],
+    "en": [
+     "This boiled linseed oil is reduced by 40%, as the label states; reducing makes the oil thinner, so it soaks deeper into wood and spreads easily over large areas.",
+     "The label reads Quality No. 1, (40%) reduced, double boiled linseed oil. A larger can for workshops, carpenters and wide finishing work."
+    ]
+   },
+   "features": {
+    "ar": ["مخفّف 40% وفق الملصق: أكثر سيولة وتغلغلاً", "جودة رقم 1", "عبوة 3.6 كغم للورش"],
+    "en": ["40% reduced, as labelled: thinner and deeper-penetrating", "Quality No. 1", "3.6 kg can for workshops"]
+   },
+   "uses": {
+    "ar": ["الطبقة الأولى على الخشب الجديد", "المساحات الخشبية الكبيرة", "ورش النجارة والأثاث"],
+    "en": ["The first coat on new wood", "Large wooden areas", "Carpentry and furniture workshops"]
+   },
+   "howToUse": {
+    "ar": ["جهّز خشباً نظيفاً وجافاً ومصنفراً.", "طبّق طبقة رقيقة بالفرشاة أو القماش باتجاه الألياف.", "اترك الزيت يتشرّب ثم امسح الفائض كله.", "اترك كل طبقة تجف تماماً قبل التالية.", "تعامل مع القماش المستعمل بحذر: افرده ليجف في الخارج أو انقعه في الماء داخل وعاء معدني مغلق."],
+    "en": ["Prepare clean, dry, sanded wood.", "Apply a thin coat by brush or cloth along the grain.", "Let it soak in, then wipe off all excess.", "Let each coat dry fully before the next.", "Handle used rags with care: lay them flat outdoors to dry or soak them in water in a closed metal container."]
+   },
+   "tip": {
+    "ar": "استخدم النسخة المخفّفة للطبقة الأولى لتتغلغل عميقاً، ثم أكمل بالزيت الكامل للطبقات الأخيرة.",
+    "en": "Use the reduced oil for the first coat to penetrate deep, then finish with full-strength oil for the last coats."
+   }
+  },
+  "rt-metal-primer": {
+   "summary": {
+    "ar": "أساس معادن آر تي المضاد للصدأ: الطبقة التي تحمي الحديد قبل الدهان النهائي.",
+    "en": "RT Anti-Rust Metal Primer: the coat that protects steel before the finish."
+   },
+   "about": {
+    "ar": [
+     "الصدأ يبدأ من الداخل، والحماية تبدأ من الطبقة الأولى. أساس المعادن من آر تي يغلّف الحديد بطبقة مانعة للصدأ تلتصق بالمعدن وتمنح الدهان النهائي أساساً متيناً.",
+     "أساسات منع الصدأ مصمّمة للمعادن الحديدية مثل الحديد والصلب الطري، وتُطبَّق مباشرة بعد تنظيف المعدن من الصدأ، ثم يُغطّى بدهان زيتي لامع أو دهان معادن مناسب."
+    ],
+    "en": [
+     "Rust starts underneath, and protection starts with the first coat. RT Metal Primer wraps steel in an anti-rust layer that grips the metal and gives the finish a strong base.",
+     "Anti-rust primers are made for ferrous metals such as iron and mild steel, applied straight after the metal is cleaned of rust, then topped with a gloss oil paint or a suitable metal finish."
+    ]
+   },
+   "features": {
+    "ar": ["مضاد للصدأ وفق الملصق", "التصاق قوي بالمعادن الحديدية", "أساس متين للدهان الزيتي اللامع", "ثلاثة أحجام"],
+    "en": ["Anti-rust, as labelled", "Strong grip on ferrous metals", "A solid base for gloss oil paint", "Three sizes"]
+   },
+   "uses": {
+    "ar": ["البوابات والأسوار الحديدية", "الدرابزين والشبابيك المعدنية", "الهياكل والأعمدة الحديدية", "الأبواب المعدنية والخزانات"],
+    "en": ["Steel gates and fences", "Railings and metal windows", "Steel frames and columns", "Metal doors and tanks"]
+   },
+   "howToUse": {
+    "ar": ["أزل الصدأ المفكك والقشور والدهان المتقشر بفرشاة سلك أو ورق صنفرة.", "نظّف المعدن من الغبار والزيوت واتركه جافاً تماماً.", "طبّق الأساس سريعاً بعد التنظيف قبل أن يعود الصدأ للظهور.", "حرّك جيداً وطبّق بالفرشاة أو الرول أو الرش وفق العبوة.", "بعد الجفاف التام، غطِّ بدهان زيتي لامع أو دهان معادن مناسب."],
+    "en": ["Remove loose rust, scale and flaking paint with a wire brush or sandpaper.", "Clean off dust and oil and let the metal dry fully.", "Prime soon after cleaning, before rust can return.", "Stir well and apply by brush, roller or spray, as the pack directs.", "Once fully dry, top with a gloss oil paint or suitable metal finish."]
+   },
+   "tip": {
+    "ar": "أساس منع الصدأ لا يُستخدم على الحديد المجلفن أو الستانلس؛ هذه الأسطح تحتاج أساساً خاصاً.",
+    "en": "An anti-rust primer is not for galvanised or stainless steel: those surfaces need a dedicated primer."
+   }
+  },
+  "luxses-hardware-cold-black-petroleum": {
+   "summary": {
+    "ar": "لوكسس هاردوير: طبقة عازلة مقاومة للمطر تلتصق حتى على الأسطح الرطبة.",
+    "en": "Luxses Hardware: a rainproof protective coat that sticks even to wet surfaces."
+   },
+   "about": {
+    "ar": [
+     "لوكسس هاردوير طبقة حماية سوداء من عائلة البيتومين البترولي، تُطبَّق على البارد وتكوّن غشاءً متماسكاً يصدّ الماء.",
+     "يصف الملصق المادة بأنها مستحلب مُصمّم لحماية طويلة الأمد، مقاوم للمطر، متين ومقاوم للعوامل الجوية، يلتصق بالأسطح الرطبة، ويصلح للإسمنت والخرسانة والقصارة وما يشبهها، في الداخل والخارج."
+    ],
+    "en": [
+     "Luxses Hardware is a black protective coat from the petroleum-bitumen family, applied cold to form a cohesive film that keeps water out.",
+     "The label describes an emulsion formulated for long-lasting protection, rainproof, durable and weather resistant, that sticks to wet surfaces and suits cement, concrete, plaster and similar substrates, inside and out."
+    ]
+   },
+   "features": {
+    "ar": ["مقاوم للمطر وفق الملصق", "يلتصق بالأسطح الرطبة", "متين ومقاوم للعوامل الجوية", "للإسمنت والخرسانة والقصارة", "يُطبَّق على البارد"],
+    "en": ["Rainproof, as labelled", "Sticks to wet surfaces", "Durable and weather resistant", "For cement, concrete and plaster", "Applied cold"]
+   },
+   "uses": {
+    "ar": ["الإصلاحات الصغيرة للأسطح", "حماية الخرسانة المعرّضة للماء", "حول المزاريب وفتحات التصريف", "الجدران الملامسة للتربة"],
+    "en": ["Small roof repairs", "Protecting concrete exposed to water", "Around gutters and drain outlets", "Walls in contact with soil"]
+   },
+   "howToUse": {
+    "ar": ["نظّف المنطقة من الأتربة والأجزاء المفككة والزيوت.", "عالج الشقوق الكبيرة أولاً بمادة إصلاح مناسبة.", "حرّك المادة جيداً وطبّقها بالفرشاة أو الرول على طبقات متصلة.", "طبّق طبقة ثانية متعامدة مع الأولى بعد جفافها لتغطية كاملة.", "ارتدِ قفازات، وأبعد المادة عن الأطفال، ولا تبتلعها."],
+    "en": ["Clean the area of dirt, loose material and oil.", "Repair large cracks first with a suitable repair material.", "Stir well and apply by brush or roller in continuous coats.", "Once dry, apply a second coat crosswise to the first for full cover.", "Wear gloves, keep away from children, and do not swallow."]
+   },
+   "tip": {
+    "ar": "مدّ الطبقة العازلة بضعة سنتيمترات فوق الجدران المحيطة؛ الماء يتسرب غالباً من الزوايا لا من الوسط.",
+    "en": "Carry the coat a few centimetres up the surrounding walls: water usually gets in at the corners, not the middle."
+   }
+  },
+  "luxses-hardware-hot-black": {
+   "summary": {
+    "ar": "لوكسس هاردوير: إسمنت أسطح بلاستيكي مقوّى بالألياف لسد التسريبات، رطباً أو جافاً.",
+    "en": "Luxses Hardware: fibred plastic roof cement that seals leaks, wet or dry."
+   },
+   "about": {
+    "ar": [
+     "عندما يتسرب الماء من السطح، تحتاج مادة كثيفة تُغلق الفجوة وتبقى في مكانها. لوكسس هاردوير معجون بيتوميني أسود مقوّى بالألياف، يُطبَّق بالمسطرين ليملأ الشقوق والوصلات ويسد مناطق التسرب.",
+     "على العبوة: مقاوم للمطر، إسمنت أسطح بلاستيكي مقوّى بالألياف (رطب أو جاف)، ويلتصق بالأسطح الرطبة. ويحمل الملصق تحذيراً: ضار أو قاتل إذا ابتُلع، وقابل للاحتراق."
+    ],
+    "en": [
+     "When water gets through a roof, you need a dense material that closes the gap and stays put. Luxses Hardware is a black, fibre-reinforced bitumen compound applied by trowel to fill cracks and joints and seal leak points.",
+     "The pack reads rainproof, fibered roof plastic cement (wet or dry), sticks to wet surfaces. It also warns: harmful or fatal if swallowed, combustible."
+    ]
+   },
+   "features": {
+    "ar": ["مقوّى بالألياف لقوام كثيف ومتماسك", "يُطبَّق على الأسطح الرطبة أو الجافة وفق الملصق", "مقاوم للمطر", "عبوتان معدنيتان كبيرتان"],
+    "en": ["Fibre reinforced for a thick, cohesive body", "Goes on wet or dry surfaces, as labelled", "Rainproof", "Two large metal cans"]
+   },
+   "uses": {
+    "ar": ["سد تسريبات الأسطح", "حول المداخن وفتحات التهوية والمواسير", "الوصلات والزوايا والفواصل", "إصلاح طبقات العزل القديمة"],
+    "en": ["Sealing roof leaks", "Around chimneys, vents and pipes", "Joints, corners and gaps", "Repairing old waterproofing layers"]
+   },
+   "howToUse": {
+    "ar": ["أزل الأتربة والأجزاء المفككة والماء المتجمع من منطقة الإصلاح.", "افرد المعجون بالمسطرين أو سكين عريضة بطبقة متساوية دون فراغات.", "اضغطه جيداً داخل الشقوق والوصلات، ومدّه قليلاً خارج حدود المنطقة التالفة.", "للشقوق الكبيرة، ضع شبكة تقوية بين طبقتين من المعجون.", "ارتدِ قفازات، واعمل بعيداً عن اللهب، وأبعد العبوة عن الأطفال."],
+    "en": ["Remove dirt, loose material and standing water from the repair.", "Spread with a trowel or wide knife in an even layer with no gaps.", "Press it well into cracks and joints and extend it a little past the damage.", "For large cracks, set a reinforcing mesh between two layers.", "Wear gloves, work away from flames, and keep the can from children."]
+   },
+   "tip": {
+    "ar": "أفضل وقت لإصلاح السطح هو قبل موسم الأمطار؛ أما في الطوارئ فهذه المادة تعمل حتى على السطح الرطب.",
+    "en": "The best time to repair a roof is before the rains; in an emergency, this compound still works on a wet surface."
+   }
+  },
+  "luxses-polycoat": {
+   "summary": {
+    "ar": "بوليكوت لوكسس: مستحلب بيتوميني يُطبَّق على البارد، للعزل والإصلاح وسد الفواصل.",
+    "en": "Luxses Polycoat: a cold-applied bitumen emulsion for waterproofing, repairs and joint sealing."
+   },
+   "about": {
+    "ar": [
+     "بوليكوت هو حل العزل العملي: مستحلب بيتوميني مائي يُطبَّق على البارد دون تسخين أو لهب، ويجف إلى غشاء أسود متصل يمنع تسرب الماء والرطوبة.",
+     "يذكر الملصق ستة استخدامات: الإصلاح، العزل المائي، التثبيت الكيميائي، ترميم الخرسانة، سد الفواصل، والأغشية العازلة، مع عبارة مقاوم للرطوبة والعفن، داخلي وخارجي. ويتوفر بثلاثة أحجام."
+    ],
+    "en": [
+     "Polycoat is the practical waterproofing answer: a water-based bitumen emulsion applied cold, with no heating or flame, that dries to a continuous black film keeping water and damp out.",
+     "The label lists six uses: repairing, waterproofing, chemical anchoring, concrete repair, joint sealant and membrane, with moisture and mould resistant, interior and exterior. It comes in three sizes."
+    ]
+   },
+   "features": {
+    "ar": ["يُطبَّق على البارد دون تسخين", "ستة استخدامات وفق الملصق", "مقاوم للرطوبة والعفن", "داخلي وخارجي", "ثلاثة أحجام"],
+    "en": ["Applied cold, no heating", "Six uses, as labelled", "Moisture and mould resistant", "Interior and exterior", "Three sizes"]
+   },
+   "uses": {
+    "ar": ["عزل الأسطح والحمّامات والمطابخ", "الأساسات والجدران تحت الأرض", "سد الفواصل والشقوق", "ترميم الخرسانة ودهان الأغشية"],
+    "en": ["Waterproofing roofs, bathrooms and kitchens", "Foundations and below-ground walls", "Sealing joints and cracks", "Concrete repair and membrane coats"]
+   },
+   "howToUse": {
+    "ar": ["نظّف السطح من الأتربة والزيوت والأجزاء المفككة، وعالج الشقوق الكبيرة.", "يمكن العمل على سطح رطب قليلاً، لكن دون ماء متجمع.", "خفّف الطبقة الأولى بالماء لتعمل أساساً إذا سمحت العبوة بذلك.", "طبّق الطبقات التالية بالفرشاة أو الرول، كل طبقة متعامدة مع السابقة بعد جفافها.", "في الزوايا والفواصل ضع شريط أو شبكة تقوية بين الطبقات.", "احمِ الطبقة من المطر حتى تجف، ولا تطبّقها في البرد الشديد."],
+    "en": ["Clean off dirt, oil and loose material, and repair large cracks.", "A slightly damp surface is fine, but no standing water.", "Thin the first coat with water as a primer, if the pack allows.", "Apply further coats by brush or roller, each crosswise to the last once dry.", "Set reinforcing tape or mesh between coats at corners and joints.", "Protect from rain until dry, and don't apply in severe cold."]
+   },
+   "tip": {
+    "ar": "في الحمّامات، ارفع العزل على الجدران فوق مستوى الأرضية، وخاصة خلف الدش.",
+    "en": "In bathrooms, carry the waterproofing up the walls above floor level, especially behind the shower."
+   }
+  },
+  "luxses-polycoat-water-based-white": {
+   "summary": {
+    "ar": "بوليكوت لوكسس: مستحلب بيتوميني مائي يُطبَّق على البارد لعزل الأسطح ومنع الرطوبة.",
+    "en": "Luxses Polycoat: a water-based, cold-applied bitumen emulsion for roofs and damp proofing."
+   },
+   "about": {
+    "ar": [
+     "هذه العبوة من بوليكوت مخصّصة للأسطح ومنع الرطوبة: مستحلب بيتوميني بأساس مائي يُطبَّق على البارد، ويكوّن غشاءً متصلاً يحمي البناء من الماء.",
+     "يذكر الملصق: عزل الأسطح، العزل المائي، ومنع الرطوبة، مع عبارة مقاوم للرطوبة والعفن، داخلي وخارجي، في عبوة كبيرة للمشاريع."
+    ],
+    "en": [
+     "This Polycoat pail is set for roofs and damp proofing: a water-based bitumen emulsion applied cold that forms a continuous film protecting the building from water.",
+     "The label reads roofing, water proofing and damp proof, with moisture and mould resistant, interior and exterior, in a large project pail."
+    ]
+   },
+   "features": {
+    "ar": ["أساس مائي يُطبَّق على البارد", "للأسطح والعزل ومنع الرطوبة وفق الملصق", "مقاوم للرطوبة والعفن", "عبوة كبيرة للمشاريع"],
+    "en": ["Water based, applied cold", "For roofing, waterproofing and damp proofing, as labelled", "Moisture and mould resistant", "Large project pail"]
+   },
+   "uses": {
+    "ar": ["عزل الأسطح", "الجدران المعرّضة للرطوبة", "الأساسات والجدران الاستنادية", "المناطق الرطبة في البناء"],
+    "en": ["Roof waterproofing", "Walls exposed to damp", "Foundations and retaining walls", "Wet areas of a building"]
+   },
+   "howToUse": {
+    "ar": ["نظّف السطح وعالج الشقوق وأزل الأجزاء المفككة.", "اعمل على سطح جاف أو رطب قليلاً، دون ماء متجمع.", "طبّق طبقة أولى مخففة بالماء أساساً إذا سمحت العبوة.", "طبّق طبقتين أو أكثر، كل واحدة متعامدة مع السابقة بعد جفافها.", "قوِّ الزوايا والفواصل بشبكة بين الطبقات، واحمِ العمل من المطر حتى يجف."],
+    "en": ["Clean the surface, repair cracks and remove loose material.", "Work on a dry or slightly damp surface, with no standing water.", "Apply a water-thinned first coat as a primer, if the pack allows.", "Apply two or more coats, each crosswise to the last once dry.", "Reinforce corners and joints with mesh between coats, and protect from rain until dry."]
+   },
+   "tip": {
+    "ar": "اعزل السطح على مراحل متداخلة بحيث تغطي كل مرحلة حافة السابقة؛ هكذا لا تبقى خطوط ضعيفة.",
+    "en": "Work the roof in overlapping sections so each one covers the edge of the last, leaving no weak lines."
+   }
+  },
+  "km-emulsion-700": {
+   "summary": {
+    "ar": "كي إم فاينل مات أكريليكي أبيض 700، بتشطيب أكريليكي غني، للداخل والخارج.",
+    "en": "KM acrylic vinyl matt, White 700, with a rich acrylic finish, for inside and out."
+   },
+   "about": {
+    "ar": [
+     "كي إم فاينل مات دهان أكريليكي يجف إلى سطح مطفي ناعم بلون أبيض نقي، ويمنح الغرف هدوءاً وأناقة.",
+     "يذكر الملصق: أبيض 700، المنار للدهانات، داخلي وخارجي، وتشطيب أكريليكي غني. والرابط الأكريليكي معروف بالتصاقه الجيد وثبات لونه."
+    ],
+    "en": [
+     "KM Vinyl Matt is an acrylic paint that dries to a smooth matt surface in a pure white, bringing calm and elegance to a room.",
+     "The label reads White 700, Al Manar Paint, interior and exterior, Acrylic Rich Finish. Acrylic binders are known for good adhesion and colour stability."
+    ]
+   },
+   "features": {
+    "ar": ["تشطيب أكريليكي غني وفق الملصق", "لمسة مطفية ناعمة", "داخلي وخارجي", "أبيض 700"],
+    "en": ["Acrylic Rich Finish, as labelled", "Smooth matt look", "Interior and exterior", "White 700"]
+   },
+   "uses": {
+    "ar": ["الجدران والأسقف الداخلية", "غرف المعيشة والنوم", "الواجهات المحمية"],
+    "en": ["Interior walls and ceilings", "Living rooms and bedrooms", "Sheltered façades"]
+   },
+   "howToUse": {
+    "ar": ["نظّف السطح واتركه يجف تماماً.", "عالج العيوب بالمعجون واصنفر.", "ضع أساساً مناسباً على الأسطح الجديدة.", "حرّك الدهان وخفّفه بالماء وفق العبوة.", "طبّق طبقتين، مع ترك كل طبقة تجف."],
+    "en": ["Clean the surface and let it dry fully.", "Fill flaws with putty and sand.", "Prime new surfaces with a suitable primer.", "Stir and thin with water as the pack directs.", "Apply two coats, letting each dry."]
+   },
+   "tip": {
+    "ar": "أغلق العبوة بإحكام بعد كل استخدام وخزّنها بعيداً عن الصقيع والحرارة.",
+    "en": "Close the pail tightly after each use and store it away from frost and heat."
+   }
+  },
+  "km-vinyl-silk-700": {
+   "summary": {
+    "ar": "كي إم فاينل سلك أكريليكي أبيض 700، بلمعة حريرية وتشطيب غني، للداخل والخارج.",
+    "en": "KM acrylic vinyl silk, White 700, with a silky sheen and rich finish, for inside and out."
+   },
+   "about": {
+    "ar": [
+     "كي إم فاينل سلك يمنح الجدار لمعة حريرية دافئة تعكس الضوء بنعومة، وسطحاً متيناً يسهل مسحه.",
+     "يذكر الملصق: أبيض 700، المنار للدهانات، داخلي وخارجي، وتشطيب أكريليكي غني. مثالي للصالونات والمداخل والأماكن التي تحتاج تنظيفاً دائماً."
+    ],
+    "en": [
+     "KM Vinyl Silk gives a wall a warm silky sheen that reflects light softly, on a durable surface that wipes clean easily.",
+     "The label reads White 700, Al Manar Paint, interior and exterior, Acrylic Rich Finish. Ideal for salons, entrances and spaces that need constant cleaning."
+    ]
+   },
+   "features": {
+    "ar": ["لمعة حريرية دافئة", "تشطيب أكريليكي غني وفق الملصق", "سطح سهل المسح", "داخلي وخارجي", "أبيض 700"],
+    "en": ["Warm silky sheen", "Acrylic Rich Finish, as labelled", "Wipe-clean surface", "Interior and exterior", "White 700"]
+   },
+   "uses": {
+    "ar": ["الصالونات والمداخل", "المطابخ والممرات", "المكاتب", "الواجهات المحمية"],
+    "en": ["Salons and entrances", "Kitchens and corridors", "Offices", "Sheltered façades"]
+   },
+   "howToUse": {
+    "ar": ["جهّز سطحاً أملس ونظيفاً وجافاً.", "عالج العيوب بالمعجون واصنفر جيداً.", "ضع أساساً مناسباً على الأسطح الجديدة.", "حرّك الدهان وخفّفه بالماء وفق العبوة.", "طبّق بطبقات رقيقة منتظمة بالرول، مع ترك كل طبقة تجف."],
+    "en": ["Prepare a smooth, clean, dry surface.", "Fill flaws with putty and sand well.", "Prime new surfaces with a suitable primer.", "Stir and thin with water as the pack directs.", "Roll on thin, even coats, letting each dry."]
+   },
+   "tip": {
+    "ar": "استخدم رولاً قصير الوبر ولا تعد لتمرير الرول على جزء بدأ يجف؛ هذا يحفظ اللمعة متجانسة.",
+    "en": "Use a short-pile roller and don't go back over a section that has started to dry: it keeps the sheen even."
+   }
+  }
+ }
+}

@@ -20,6 +20,15 @@ const media = path.join(root, "public/media/products");
 const out = path.join(root, "src/data/collection/catalog.json");
 
 const raw = JSON.parse(fs.readFileSync(src, "utf8"));
+// Brands and products the client added after the bundle (additions-*.json, same product format), in date order.
+for (const f of fs.readdirSync(path.join(root, "src/data/collection")).filter((n) => /^additions-.*\.json$/.test(n)).sort()) {
+  const add = JSON.parse(fs.readFileSync(path.join(root, "src/data/collection", f), "utf8"));
+  for (const b of add.brands ?? []) if (!raw.brands.includes(b)) raw.brands.push(b);
+  for (const p of add.products) {
+    if (raw.products.some((x) => x.id === p.id)) throw new Error(`Addition: ${p.id} already exists`);
+    raw.products.push(p);
+  }
+}
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
 
 /**
@@ -28,6 +37,8 @@ const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefin
  * are split into their own products as the patch's suggestedGrouping says.
  */
 const patchFile = path.resolve(root, "../Reference_Assets/Catalog_34_V2/whatsapp-updates-2026-12-17.json");
+const profiles = Object.assign({}, ...fs.readdirSync(path.join(root, "src/data/collection")).filter((n) => /^profiles-.*\.json$/.test(n)).sort()
+  .map((n) => JSON.parse(fs.readFileSync(path.join(root, "src/data/collection", n), "utf8")).profiles));
 const fixes = JSON.parse(fs.readFileSync(path.join(root, "src/data/collection/copy-fixes.json"), "utf8")).products;
 if (fs.existsSync(patchFile)) applyPatch(JSON.parse(fs.readFileSync(patchFile, "utf8")));
 // Later size confirmations from the client, same format, applied in date order.
@@ -159,8 +170,13 @@ for (const p of raw.products) {
       box: await box(file),
     });
   }
+  // the product's full story (profiles-*.json): its short description becomes the lede, its steps the guide
+  const story = profiles[p.id];
+  if (!story) throw new Error(`No profile for ${p.id}`);
   products.push({
-    ...pick(p, ["id", "slug", "brand", "categoryId", "categoryIds", "familyId", "subcategory", "name", "description", "howToUse", "finish", "labelCode", "defaultVariantId", "contentStatus", "classificationStatus"]),
+    ...pick(p, ["id", "slug", "brand", "categoryId", "categoryIds", "familyId", "subcategory", "name", "finish", "labelCode", "defaultVariantId", "contentStatus", "classificationStatus"]),
+    description: story.summary,
+    about: story.about, features: story.features, uses: story.uses, howToUse: story.howToUse, tip: story.tip,
     variants,
   });
 }

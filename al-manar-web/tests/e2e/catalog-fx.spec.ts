@@ -79,7 +79,7 @@ test("warehouse: with reduced motion there is no 3D, and the shelf list links ev
 test("magazine catalog: print pages, and the PDF downloads from the catalog", async ({ page }) => {
   await quiet(page);
   await page.goto("/en/products/print");
-  await expect(page.locator(".mag-page")).toHaveCount(18);
+  await expect(page.locator(".mag-page")).toHaveCount(20);
   await expect(page.locator(".mag-back")).toContainText("+962 79 992 0995");
   await page.goto("/ar/products");
   const link = page.locator("a.cx-tool--book");

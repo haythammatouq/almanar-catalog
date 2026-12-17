@@ -6,6 +6,7 @@ import { asLocale } from "@/i18n/server";
 import { collection as C } from "@/content/collection";
 import { getCategory, getProduct, packImage, packLabel, packOf, products, relatedTo } from "@/data/collection";
 import { ProductDetail } from "@/components/collection/ProductDetail";
+import { ProductStory, ProductTip } from "@/components/collection/ProductStory";
 import { PackCard } from "@/components/collection/PackCard";
 import { href, routes } from "@/lib/paths";
 import "@/components/collection/collection.css";
@@ -59,6 +60,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
             </div>
           </dl>
 
+          <ProductStory product={p} locale={l} idPrefix="pd" />
           <section className="pd__section" aria-labelledby="pd-use">
             <h2 className="pd__h" id="pd-use">{C.howToUse[l]}</h2>
             {p.howToUse[l].length ? (
@@ -70,6 +72,7 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
               </>
             ) : <p className="pd__fine">{C.noGuide[l]}</p>}
           </section>
+          <ProductTip product={p} locale={l} />
 
           {linseed && (
             <aside className="pd__safety" aria-labelledby="pd-safety">

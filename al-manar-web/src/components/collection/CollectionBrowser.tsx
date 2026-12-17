@@ -160,7 +160,7 @@ export function CollectionBrowser({ locale: l }: { locale: Locale }) {
       {/* brand plates */}
       <section className="cx-brands wrap" aria-labelledby="cx-brands-title">
         <h2 id="cx-brands-title" className="cx-kicker">{C.brandsTitle[l]}</h2>
-        <ul className="cx-brands__list" role="list">
+        <ul className="cx-brands__list" role="list" style={{ "--n": brands.length } as React.CSSProperties}>
           {brands.map((b) => {
             const ps = products.filter((p) => p.brand === b.name);
             const hero = brandHero(b.name);

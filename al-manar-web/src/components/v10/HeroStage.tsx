@@ -6,6 +6,7 @@ import { dirOf } from "@/i18n/config";
 import { ui } from "@/content/ui";
 import type { PackScene } from "./packScene";
 import { asset } from "@/lib/asset";
+import pyramid from "@/data/hero-pyramid.json";
 
 /** Live 3D only where it helps: WebGL available, motion allowed, no data saver. */
 function canRun3D(): boolean {
@@ -50,6 +51,7 @@ export function HeroStage({ locale }: { locale: Locale }) {
       if (cancelled) return;
       scene = createPackScene(canvas, {
         url: asset("/media/v10/pack.glb"),
+        packs: pyramid.packs.map((p) => ({ ...p, label: asset(p.label) })),
         side: dirOf(locale) === "rtl" ? 1 : -1,
         mode: mode(),
         onReady: () => setLive(true),
@@ -73,8 +75,8 @@ export function HeroStage({ locale }: { locale: Locale }) {
     <div className="v-stage" data-live={live}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        className="hero__fallback" src={asset("/media/v7/pack_hero.webp")} alt={ui.v8.packAlt[locale]}
-        width={763} height={919} fetchPriority="high" decoding="async"
+        className="hero__fallback" src={asset("/media/v10/lux-pyramid.webp")} alt={ui.v8.packAlt[locale]}
+        width={2300} height={780} fetchPriority="high" decoding="async"
       />
       <canvas ref={canvasRef} className="v-stage__canvas" aria-hidden="true" />
     </div>

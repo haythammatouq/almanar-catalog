@@ -1,0 +1,35 @@
+{
+ "source": "production/blender/scripts/make_luxses_labels.py",
+ "packs": [
+  {
+   "id": "am-12",
+   "label": "/media/v10/lux/am-12.webp",
+   "widen": 1.133,
+   "lid": "#e4e4e6"
+  },
+  {
+   "id": "am-26",
+   "label": "/media/v10/lux/am-26.webp",
+   "widen": 0.91,
+   "lid": "#fffdff"
+  },
+  {
+   "id": "am-22",
+   "label": "/media/v10/lux/am-22.webp",
+   "widen": 0.821,
+   "lid": "#ded2c2"
+  },
+  {
+   "id": "am-20",
+   "label": "/media/v10/lux/am-20.webp",
+   "widen": 0.883,
+   "lid": "#f4f3f6"
+  },
+  {
+   "id": "am-21",
+   "label": "/media/v10/lux/am-21.webp",
+   "widen": 0.923,
+   "lid": "#e1e2e7"
+  }
+ ]
+}

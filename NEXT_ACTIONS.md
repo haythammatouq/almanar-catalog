@@ -72,3 +72,7 @@ In priority order. Read `CLAUDE.md` and `PROJECT_STATUS.md` first. Current work:
 - To publish an update, commit locally, then run from the repo root (Git Bash):
   `export GIT_INDEX_FILE=.git/publish-index; git read-tree HEAD; git rm -r -q --cached Reference_Assets; T=$(git write-tree); unset GIT_INDEX_FILE; rm .git/publish-index; git fetch github; C=$(git commit-tree $T -p github/main -m "Update site"); git push github $C:refs/heads/main`
 - The preview is `noindex`. Products: production shows no products until real ones are added (fixtures are dev-only).
+
+## From 2026-12-17
+- Ask the client for KM pack sizes. The supplier calls the matt "داخلي", but the label says Interior / Exterior.
+- Rich short and full descriptions for every product (in progress).

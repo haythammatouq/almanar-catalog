@@ -123,7 +123,7 @@ html[lang="ar"] .cx-ladder__label { font-family: var(--font-body); font-size: va
 
 /* ------------------------------------------------------------ brand plates */
 .cx-brands { padding-block: var(--space-8) var(--space-6); }
-.cx-brands__list { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
+.cx-brands__list { display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr)); gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
 .cx-plate {
   width: 100%; display: grid; gap: 0.2rem; padding: 0 0 var(--space-4); cursor: pointer; text-align: start;
   background: var(--c-card); color: inherit; font: inherit;
@@ -447,10 +447,10 @@ html[lang="en"] .pd__h { text-transform: uppercase; letter-spacing: 0.18em; font
 /* ---------------------------------------------------------------- the catalog inside the homepage */
 .cx--home { padding-top: 0; }
 .cx-stats--home { margin: var(--space-5) auto var(--space-7); }
-/* the front row: one 25 kg pail per brand, the same size, evenly spaced */
+/* the front row: each brand's largest pack, the same size, evenly spaced (one column per brand) */
 .cx-front {
-  --H: clamp(120px, 13.5vw, 230px);
-  list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  --H: clamp(110px, calc(81vw / var(--n, 6)), 230px);
+  list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 6), minmax(0, 1fr));
   align-items: end; gap: clamp(0.5rem, 2vw, 2rem); container-type: inline-size;
 }
 .cx-front__step { position: relative; z-index: 1; display: flex; justify-content: center; }
@@ -467,7 +467,9 @@ html[lang="en"] .pd__h { text-transform: uppercase; letter-spacing: 0.18em; font
 }
 .cx-front__step:hover::before { opacity: 1; }
 @media (max-width: 899px) {
-  .cx-front { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-6); --H: 25vw; }
+  /* phones: rows of three, a last short row centred */
+  .cx-front { display: flex; flex-wrap: wrap; justify-content: center; row-gap: var(--space-6); --H: 25vw; }
+  .cx-front > li { flex: 0 0 calc((100% - 2 * clamp(0.5rem, 2vw, 2rem)) / 3); }
   .cx-front__brand { font-size: var(--step-0); }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -475,3 +477,34 @@ html[lang="en"] .pd__h { text-transform: uppercase; letter-spacing: 0.18em; font
 }
 .wh-home { margin-top: var(--space-9, 6rem); }
 .cx-home-browse { position: relative; }
+
+/* ---------------------------------------------------------------- the product's story */
+.pk-card__sum {
+  margin: var(--space-2) 0 0; font-size: var(--step--1); line-height: 1.65; color: var(--c-text);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.pd__story { margin-top: var(--space-7); padding-top: var(--space-6); border-top: 1px solid var(--c-line); }
+.pd__about p { margin: 0 0 var(--space-4); font-size: var(--step-0); line-height: 1.95; color: var(--c-text); max-width: 68ch; }
+.pd__about p:first-child::first-letter { color: var(--c-gold); }
+.pd__twin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); margin-top: var(--space-6); }
+.pd__h--sm { margin-bottom: var(--space-3); }
+.pd__feats, .pd__uses { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.7rem; }
+.pd__feats li, .pd__uses li { position: relative; padding-inline-start: 1.6rem; line-height: 1.7; color: var(--c-heading); }
+.pd__feats li::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: 0.62em; width: 0.7rem; height: 0.38rem;
+  border-left: 2px solid var(--c-gold); border-bottom: 2px solid var(--c-gold); transform: rotate(-45deg);
+}
+.pd__uses li::before {
+  content: ""; position: absolute; inset-inline-start: 0.2rem; top: 0.72em; width: 0.42rem; height: 0.42rem;
+  border: 1px solid var(--c-gold); transform: rotate(45deg);
+}
+.pd__tip {
+  position: relative; margin-top: var(--space-6); padding: var(--space-5) var(--space-5) var(--space-5) var(--space-6);
+  border: 1px solid color-mix(in oklab, var(--c-gold) 45%, transparent);
+  background: linear-gradient(135deg, color-mix(in oklab, var(--c-gold) 12%, transparent), transparent 70%);
+}
+.pd__tip::before { content: ""; position: absolute; inset-block: var(--space-4); inset-inline-start: 0; width: 3px; background: var(--c-gold); }
+.pd__tip-k { margin: 0 0 var(--space-2); font-size: var(--step--1); color: var(--c-gold); }
+html[lang="en"] .pd__tip-k { text-transform: uppercase; letter-spacing: 0.18em; font-size: 0.7rem; }
+.pd__tip-v { margin: 0; font-family: var(--font-display); font-size: var(--step-1); line-height: 1.6; color: var(--c-heading); }
+@media (max-width: 699px) { .pd__twin { grid-template-columns: minmax(0, 1fr); } }

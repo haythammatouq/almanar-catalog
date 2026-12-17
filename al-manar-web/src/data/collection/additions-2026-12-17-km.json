@@ -1,0 +1,56 @@
+{
+ "source": "Client on WhatsApp, 2026-12-17: the KM brand and two pack images with their names. The label is read for facts (White 700, Al Manar Paint, Interior/Exterior, Acrylic Rich Finish). Sizes not given yet.",
+ "brands": ["KM"],
+ "products": [
+  {
+   "id": "km-emulsion-700",
+   "slug": "km-emulsion-700",
+   "brand": "KM",
+   "categoryId": "interior-paints",
+   "categoryIds": ["interior-paints", "exterior-paints"],
+   "name": { "ar": "كي إم إملشن مطفي داخلي", "en": "KM Interior Matt Emulsion" },
+   "description": {
+    "ar": "دهان فاينل مطفي أكريليكي، أبيض 700 من المنار للدهانات، للداخل والخارج وفق الملصق.",
+    "en": "Acrylic vinyl matt paint, White 700 by Al Manar Paint, marked for interior and exterior use."
+   },
+   "howToUse": {
+    "ar": ["نظّف السطح واتركه يجف، وعالج العيوب بمادة متوافقة.", "استخدم أساساً مناسباً عند الحاجة وحرّك الدهان حسب تعليمات العبوة.", "طبّق بفرشاة أو رول مناسب إذا سمحت التعليمات، وانتظر الجفاف المحدد قبل الطبقة التالية."],
+    "en": ["Clean and dry the substrate; repair defects using a compatible filler.", "Use a compatible primer if required and stir according to the label.", "Apply by an approved brush or roller and follow the specified recoat interval."]
+   },
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "finish": "matt",
+   "labelCode": "White 700",
+   "defaultVariantId": "am-35",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    { "id": "am-35", "assetId": 35, "filename": "35-KM-Vinyl-Matt.png", "image": "products/35-KM-Vinyl-Matt.png", "visualSize": "large", "packaging": "plastic",
+      "quantity": null, "unit": null, "quantityStatus": "needs_supplier_confirmation", "displayLabel": { "ar": "كبير / درم", "en": "Large / drum" } }
+   ]
+  },
+  {
+   "id": "km-vinyl-silk-700",
+   "slug": "km-vinyl-silk-700",
+   "brand": "KM",
+   "categoryId": "interior-paints",
+   "categoryIds": ["interior-paints", "exterior-paints"],
+   "name": { "ar": "كي إم فاينل سلك بلاستيكي", "en": "KM Vinyl Silk – Plastic Pail" },
+   "description": {
+    "ar": "دهان فاينل سلك أكريليكي بلمسة حريرية، أبيض 700 من المنار للدهانات، للداخل والخارج وفق الملصق.",
+    "en": "Acrylic vinyl silk paint with a silk sheen, White 700 by Al Manar Paint, marked for interior and exterior use."
+   },
+   "howToUse": {
+    "ar": ["نظّف السطح واتركه يجف، وعالج العيوب بمادة متوافقة.", "استخدم أساساً مناسباً عند الحاجة وحرّك الدهان حسب تعليمات العبوة.", "طبّق بفرشاة أو رول مناسب إذا سمحت التعليمات، وانتظر الجفاف المحدد قبل الطبقة التالية."],
+    "en": ["Clean and dry the substrate; repair defects using a compatible filler.", "Use a compatible primer if required and stir according to the label.", "Apply by an approved brush or roller and follow the specified recoat interval."]
+   },
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "finish": "silk",
+   "labelCode": "White 700",
+   "defaultVariantId": "am-36",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    { "id": "am-36", "assetId": 36, "filename": "36-KM-Vinyl-Silk.png", "image": "products/36-KM-Vinyl-Silk.png", "visualSize": "large", "packaging": "plastic",
+      "quantity": null, "unit": null, "quantityStatus": "needs_supplier_confirmation", "displayLabel": { "ar": "كبير / درم", "en": "Large / drum" } }
+   ]
+  }
+ ]
+}

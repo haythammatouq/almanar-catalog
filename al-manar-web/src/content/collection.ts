@@ -51,6 +51,9 @@ export const collection = {
     en: "We don't list usage steps for this product until the manufacturer's technical sheet arrives. Contact us for the company's instructions.",
   },
   description: { ar: "عن المنتج", en: "About the product" },
+  features: { ar: "أبرز المزايا", en: "Key features" },
+  uses: { ar: "أين يُستخدم", en: "Where to use it" },
+  tip: { ar: "نصيحة الخبير", en: "Expert tip" },
   howToUse: { ar: "طريقة الاستخدام", en: "How to use" },
   manufacturerNote: {
     ar: "إرشادات عامة مأخوذة من ملصق العبوة؛ تعليمات الشركة المصنّعة ونشراتها الفنية هي المرجع عند أي اختلاف.",
@@ -181,7 +184,7 @@ export const collection = {
   },
   showcase: {
     cta: { ar: "تصفح الكتالوج الكامل", en: "Explore the full catalog" },
-    front: { ar: "علامة واحدة، عبوة واحدة: الـ٢٥ كغم من كل علامة", en: "One brand, one pack: the 25 kg pail of each brand" },
+    front: { ar: "علامة واحدة، عبوة واحدة: أكبر عبوة من كل علامة", en: "One brand, one pack: the largest pack of each brand" },
     weHave: { ar: "لدينا", en: "We carry" },
     brandsWord: { ar: "علامات تجارية", en: "brands" },
     brandsLine: { ar: "منتجات، عبوات بكل الأحجام، وتصنيفات لكل سطح.", en: "products, packs in every size, and categories for every surface." },

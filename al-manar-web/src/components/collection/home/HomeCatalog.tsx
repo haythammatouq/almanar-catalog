@@ -33,7 +33,7 @@ export function HomeCatalog({ locale: l }: { locale: Locale }) {
         <p className="cx-we__line">{fmt(products.length)} {C.stats.products[l]} · {fmt(packCount)} {C.stats.packs[l]} · {fmt(categories.length)} {C.stats.categories[l]}</p>
       </div>
 
-      <ol className="wrap cx-front" aria-label={C.showcase.front[l]}>
+      <ol className="wrap cx-front" aria-label={C.showcase.front[l]} style={{ "--n": brands.length } as CSSProperties}>
         {front.map(({ b, p, v }, i) => (
           <li className="cx-front__step" key={b.id} style={{ "--k": i, "--s": packScale(v), "--bw": v.box.w, "--bh": v.box.h, "--tint": b.color } as CSSProperties}>
             <BrandLink id={brandId(b.name)} href={`${base}/brands/${b.id}`} className="cx-ladder__link">

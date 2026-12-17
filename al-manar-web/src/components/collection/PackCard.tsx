@@ -38,6 +38,7 @@ export function PackCard({ product: p, locale: l, index = 0 }: { product: Collec
           <FlyLink pack={pack.id} href={href}>{p.name[l]}</FlyLink>
         </h3>
         <p className="pk-card__alt" lang={l === "ar" ? "en" : "ar"}>{p.name[l === "ar" ? "en" : "ar"]}</p>
+        <p className="pk-card__sum">{p.description[l]}</p>
         <div className="pk-card__sizes" role="radiogroup" aria-label={`${C.chooseSize[l]}: ${p.name[l]}`}>
           {packs.map((v) => (
             <button

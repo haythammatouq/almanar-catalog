@@ -8,6 +8,7 @@ import { brandId, brands, getCategory, getProduct, products, relatedTo } from "@
 import { useQuery } from "@/lib/query-state";
 import { ProductDetail } from "./ProductDetail";
 import { PackCard } from "./PackCard";
+import { ProductStory, ProductTip } from "./ProductStory";
 import { closeProduct, modalHost } from "./product-modal";
 
 /**
@@ -101,6 +102,7 @@ export function ProductModal() {
                 </dd>
               </div>
             </dl>
+            <ProductStory product={p} locale={l} idPrefix="pm" headingAs="h3" />
             <section className="pd__section" aria-labelledby="pm-use">
               <h3 className="pd__h" id="pm-use">{C.howToUse[l]}</h3>
               {p.howToUse[l].length ? (
@@ -110,6 +112,7 @@ export function ProductModal() {
                 </>
               ) : <p className="pd__fine">{C.noGuide[l]}</p>}
             </section>
+            <ProductTip product={p} locale={l} />
             {linseed && (
               <aside className="pd__safety" aria-labelledby="pm-safety">
                 <h3 id="pm-safety">{C.safety[l]}</h3>

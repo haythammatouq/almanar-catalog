@@ -11,6 +11,7 @@ import { ui } from "@/content/ui";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
+import { AgentInvite } from "@/components/AgentInvite";
 import { Splash, splashScript } from "@/components/Splash";
 import { headlines } from "@/content/company";
 import { themeBootScript } from "@/lib/theme-boot";
@@ -90,6 +91,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <ProductModal />
         <Pail />
         <CursorBrush />
+        <AgentInvite locale={lang} />
         {studio && <StudioLoader />}
       </body>
     </html>

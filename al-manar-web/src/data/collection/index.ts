@@ -39,6 +39,11 @@ export type CollectionProduct = {
   name: L10n;
   description: L10n;
   howToUse: { ar: string[]; en: string[] };
+  /** the full story: paragraphs, key features, where to use it, an expert tip */
+  about: { ar: string[]; en: string[] };
+  features: { ar: string[]; en: string[] };
+  uses: { ar: string[]; en: string[] };
+  tip: L10n;
   finish?: string | null;
   labelCode?: string | null;
   defaultVariantId: string;
@@ -160,7 +165,7 @@ export function packImage(v: Pack) {
 /** Text searched for a product, in both languages. */
 export function searchText(p: CollectionProduct) {
   return [
-    p.name.ar, p.name.en, p.brand, p.description.ar, p.description.en, p.labelCode, p.finish,
+    p.name.ar, p.name.en, p.brand, p.description.ar, p.description.en, ...p.features.ar, ...p.features.en, ...p.uses.ar, ...p.uses.en, p.labelCode, p.finish,
     ...p.categoryIds.flatMap((id) => { const c = getCategory(id); return c ? [c.name.ar, c.name.en] : []; }),
     ...p.variants.flatMap((v) => [
       v.displayLabel.ar, v.displayLabel.en, isConfirmed(v) ? `${v.quantity} ${v.unit}` : "",

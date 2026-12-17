@@ -4,10 +4,14 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { clamp } from "@/lib/motion-math";
 
 /**
- * V10 hero: the paint pack (GLB exported from the Blender V7 scene) on a dark stage.
+ * V10 hero: five Luxses pails on a stepped plinth, a pyramid with the flagship on the top step.
+ * One pail model (GLB exported from the Blender V7 scene) is cloned five times; each clone wears its own
+ * pack's original artwork, wrapped by production/blender/scripts/make_luxses_labels.py, is widened to that
+ * pack's proportions and takes its lid colour. Each pail turns to keep its face towards the visitor.
  * A warm spot light ("the lighthouse") follows the pointer and throws a pool of light and a
  * moving contact shadow on the floor; an amber rim light draws the silhouette.
- * setProgress(0..1) is driven by the hero's scroll pin: the pack turns, the lid lifts, the camera moves in.
+ * setProgress(0..1) is driven by the hero's scroll pin: the lids lift one after another from the top step
+ * down (and close again scrolling back), the camera moves in. On arrival each lid lifts once in turn, a hello.
  * The render loop runs only while the canvas is on screen and the tab is visible.
  */
 export type PackScene = {
@@ -18,7 +22,18 @@ export type PackScene = {
 };
 
 export type Mode = "dark" | "light";
-type Opts = { url: string; side: 1 | -1; mode: Mode; onReady(): void; onError(e: unknown): void };
+export type PyramidPack = { id: string; label: string; widen: number; lid: string };
+type Opts = { url: string; packs: PyramidPack[]; side: 1 | -1; mode: Mode; onReady(): void; onError(e: unknown): void };
+
+/** Places, left to right: x, the step it stands on (0 floor, 1, 2 top), its size, and the order its lid opens in. */
+const PLACES = [
+  { x: -0.86, step: 0, size: 0.86, order: 2 },
+  { x: -0.43, step: 1, size: 1, order: 1 },
+  { x: 0, step: 2, size: 1.06, order: 0 },
+  { x: 0.43, step: 1, size: 1, order: 1 },
+  { x: 0.86, step: 0, size: 0.92, order: 2 },
+];
+const STEP = 0.11;
 
 /** Per-theme stage: dark is a lamp in a black room, light is the same lamp in a sunlit one. */
 const LOOK = {
@@ -40,19 +55,20 @@ export function createPackScene(canvas: HTMLCanvasElement, opts: Opts): PackScen
 
   const scene = new THREE.Scene();
   const BG = new THREE.Color(LOOK.dark.bg);
-  scene.fog = new THREE.Fog(BG, 2.4, 6.5);
+  const fog = new THREE.Fog(BG, 5, 11);
+  scene.fog = fog;
   const pmrem = new THREE.PMREMGenerator(renderer);
   const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environment = envTex;
   scene.environmentIntensity = 0.28;
 
-  const camera = new THREE.PerspectiveCamera(26, 1, 0.05, 20);
+  const camera = new THREE.PerspectiveCamera(28, 1, 0.05, 30);
 
   // ---- lights
-  const key = new THREE.SpotLight("#FFE7C2", 0, 7, 0.42, 0.85, 1.4);
-  key.position.set(0.9, 2.4, 1.6);
+  const key = new THREE.SpotLight("#FFE7C2", 0, 10, 0.62, 0.8, 1.2);
+  key.position.set(0.9, 3, 2.6);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
+  key.shadow.mapSize.set(2048, 2048);
   key.shadow.bias = -0.0004;
   key.shadow.radius = 6;
   scene.add(key, key.target);
@@ -73,7 +89,7 @@ export function createPackScene(canvas: HTMLCanvasElement, opts: Opts): PackScen
   g2.fillStyle = grad; g2.fillRect(0, 0, 256, 256);
   const alphaMap = new THREE.CanvasTexture(fade);
   const floor = new THREE.Mesh(
-    new THREE.CircleGeometry(2.2, 96),
+    new THREE.CircleGeometry(3.4, 96),
     new THREE.MeshStandardMaterial({ color: "#16130f", roughness: 0.78, metalness: 0.0, transparent: true, alphaMap, envMapIntensity: 0.15 }),
   );
   const floorMat = floor.material as THREE.MeshStandardMaterial;
@@ -93,33 +109,71 @@ export function createPackScene(canvas: HTMLCanvasElement, opts: Opts): PackScen
 
   const rig = new THREE.Group();
   scene.add(rig);
-  let lid: THREE.Object3D | null = null;
+
+  // ---- the stepped plinth: dark lacquer, a gold line along each step's front edge
+  const lacquer = new THREE.MeshStandardMaterial({ color: "#15110d", roughness: 0.34, metalness: 0.2 });
+  const gold = new THREE.MeshBasicMaterial({ color: "#E9A23B" });
+  for (const [w, top] of [[1.42, STEP], [0.52, STEP * 2]] as const) {
+    const block = new THREE.Mesh(new THREE.BoxGeometry(w, STEP, 0.62), lacquer);
+    block.position.set(0, top - STEP / 2, -0.04);
+    block.castShadow = true; block.receiveShadow = true;
+    const line = new THREE.Mesh(new THREE.BoxGeometry(w, 0.004, 0.004), gold);
+    line.position.set(0, top - 0.002, 0.27);
+    rig.add(block, line);
+  }
+
+  type Pail = { root: THREE.Object3D; lid: THREE.Object3D | null; order: number; base: THREE.Vector3 };
+  const pails: Pail[] = [];
 
   // ---- state
   let progress = 0, shownProgress = 0;
   const pointer = new THREE.Vector2(0.35, 0.2), shownPointer = new THREE.Vector2(0.35, 0.2);
   let lightIn = 0;          // 0 → 1 once the model is ready: "the light comes on"
   let visible = true, raf = 0, disposed = false, ready = false;
-  let last = performance.now(), elapsed = 0;
+  let last = performance.now(), elapsed = 0, readyAt = 0;
 
-  new GLTFLoader().load(opts.url, (gltf) => {
+  const loader = new THREE.TextureLoader();
+  const labelTex = (url: string) => new Promise<THREE.Texture>((res, rej) => loader.load(url, (t) => {
+    t.flipY = false; // glTF texture convention: the first row is the label's top
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    res(t);
+  }, undefined, rej));
+
+  Promise.all([
+    new Promise<import("three/addons/loaders/GLTFLoader.js").GLTF>((res, rej) => new GLTFLoader().load(opts.url, res, undefined, rej)),
+    Promise.all(opts.packs.map((p) => labelTex(p.label))),
+  ]).then(([gltf, labels]) => {
     if (disposed) return;
-    const pack = gltf.scene.getObjectByName("Pack") ?? gltf.scene;
-    pack.traverse((o) => {
-      const m = o as THREE.Mesh;
-      if (m.isMesh) {
+    const model = gltf.scene.getObjectByName("Pack") ?? gltf.scene;
+    opts.packs.slice(0, PLACES.length).forEach((p, i) => {
+      const place = PLACES[i];
+      const pack = model.clone(true);
+      const plastic = new THREE.Color(p.lid);
+      pack.traverse((o) => {
+        const m = o as THREE.Mesh;
+        if (!m.isMesh) return;
         m.castShadow = true;
         m.receiveShadow = true;
-        const mat = m.material as THREE.MeshPhysicalMaterial;
-        if (mat.map) mat.map.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-      }
+        const mat = (m.material as THREE.MeshPhysicalMaterial).clone();
+        if (m.name === "Label") { mat.map = labels[i]; mat.needsUpdate = true; }
+        else if (m.name !== "Bail" && m.name !== "Paint" && "color" in mat) mat.color.copy(plastic);
+        m.material = mat;
+      });
+      const holder = new THREE.Group();
+      holder.add(pack);
+      holder.scale.set(place.size * p.widen, place.size, place.size * p.widen);
+      holder.position.set(place.x, place.step * STEP, 0);
+      rig.add(holder);
+      pails.push({ root: holder, lid: pack.getObjectByName("Lid") ?? null, order: place.order, base: holder.position.clone() });
     });
-    lid = pack.getObjectByName("Lid") ?? null;
-    rig.add(gltf.scene);
+    // the original model's own textures are not shown: free them
+    model.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { const mat = m.material as THREE.MeshPhysicalMaterial; mat.map?.dispose(); } });
     ready = true;
+    readyAt = elapsed;
     resize();
     opts.onReady();
-  }, undefined, (e) => { if (!disposed) opts.onError(e); });
+  }).catch((e) => { if (!disposed) opts.onError(e); });
 
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -128,11 +182,17 @@ export function createPackScene(canvas: HTMLCanvasElement, opts: Opts): PackScen
     camera.aspect = w / h;
     // Push the pack towards the visual "end" side on wide screens so the headline has room.
     const wide = w / h > 1.15;
+    // the group spans ~2.1 m: step back until it fits the width it is given (half the screen when wide)
+    const vf = THREE.MathUtils.degToRad(camera.fov) / 2;
+    const hf = Math.atan(Math.tan(vf) * camera.aspect);
+    fit = Math.max(1.05 / Math.tan(vf), (wide ? 1.2 : 1.12) / Math.tan(hf) / (wide ? 0.52 : 0.94));
     const shift = wide ? opts.side * w * 0.2 : 0;
+    fog.near = fit + 0.6; fog.far = fit + 6;
     camera.setViewOffset(w, h, shift, wide ? 0 : -h * 0.06, w, h);
     camera.updateProjectionMatrix();
   }
 
+  let fit = 4.2;
   function frame() {
     raf = 0;
     if (disposed || !visible || document.hidden) return;
@@ -148,25 +208,30 @@ export function createPackScene(canvas: HTMLCanvasElement, opts: Opts): PackScen
     const p = shownProgress;
 
     // camera: a slow push-in and lift as the visitor scrolls
-    const dist = 1.95 - ease(p) * 0.2;
-    camera.position.set(Math.sin(p * 0.5) * 0.18, 0.5 + ease(p) * 0.45, dist);
-    camera.lookAt(0, 0.21 + ease(p) * 0.1, 0);
+    const dist = fit * (1.05 - ease(p) * 0.08);
+    camera.position.set(Math.sin(p * 0.5) * 0.25 + shownPointer.x * 0.12, 0.62 + ease(p) * 0.4, dist);
+    camera.lookAt(0, 0.3 + ease(p) * 0.05, 0);
 
-    // pack: idle sway + pointer parallax + scroll turn
-    // the reference label only covers the front, so the pack never turns more than ~45 degrees
-    rig.rotation.y = Math.sin(t * 0.35) * 0.06 + shownPointer.x * 0.18 - ease(p) * 0.55;
-    rig.position.y = Math.sin(t * 0.8) * 0.004;
-
-    if (lid) {
-      const lp = ease((p - 0.15) / 0.6);
-      lid.position.y = LID_Y + lp * 0.17;
-      lid.position.z = -lp * 0.05;
-      lid.rotation.x = -lp * 0.55;
+    // the group sways a little with the pointer; each pail keeps its face towards the visitor
+    rig.rotation.y = Math.sin(t * 0.3) * 0.03 + shownPointer.x * 0.08;
+    for (const [i, pl] of pails.entries()) {
+      pl.root.position.y = pl.base.y + Math.sin(t * 0.8 + i) * 0.003;
+      const local = rig.worldToLocal(camera.position.clone());
+      pl.root.rotation.y = Math.atan2(local.x - pl.base.x, local.z - pl.base.z) * 0.85;
+      if (!pl.lid) continue;
+      // scroll: top step first, then down the steps; arrival: one lift each, in turn
+      const lp = ease((p - 0.08 - pl.order * 0.12) / 0.45);
+      const since = elapsed - readyAt - 0.9 - i * 0.18;
+      const hello = ready && since > 0 && since < 0.9 ? Math.sin((since / 0.9) * Math.PI) * 0.35 : 0;
+      const k2 = Math.max(lp, hello);
+      pl.lid.position.y = LID_Y + k2 * 0.17;
+      pl.lid.position.z = -k2 * 0.05;
+      pl.lid.rotation.x = -k2 * 0.55;
     }
 
     // the lighthouse: key light follows the pointer and swings over the stage
-    key.position.set(shownPointer.x * 1.6, 2.2 + shownPointer.y * 0.5, 1.3 - shownPointer.y * 0.4);
-    key.target.position.set(shownPointer.x * 0.25, 0.1, 0);
+    key.position.set(shownPointer.x * 1.8, 2.8 + shownPointer.y * 0.5, 2.4 - shownPointer.y * 0.4);
+    key.target.position.set(shownPointer.x * 0.35, 0.15, 0);
     key.intensity = look.key * li;
     rim.intensity = look.rim * li;
     renderer.render(scene, camera);

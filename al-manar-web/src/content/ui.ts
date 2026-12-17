@@ -56,8 +56,8 @@ export const ui = {
     explore: { ar: "استكشف منتجاتنا", en: "Explore our products" },
     tryColors: { ar: "جرّب الألوان", en: "Try colours" },
     packAlt: {
-      ar: "عبوة مرجعية مقدَّمة من العميل (تصوّر ثلاثي الأبعاد للمعاينة الداخلية)",
-      en: "Client-supplied reference pack (3D visualisation for internal preview)",
+      ar: "خمس عبوات من لوكسيس على منصة مدرّجة: معجون الجدران، إكشل، فاينل مات، فاينل سلك، وبوليكوت",
+      en: "Five Luxses pails on a stepped stand: Wall Putty, Eggshell, Vinyl Matt, Vinyl Silk and Polycoat",
     },
     storyTitle: { ar: "أكثر من ثلاثة عقود من الخبرة.", en: "More than three decades of expertise." },
     storyBody: {

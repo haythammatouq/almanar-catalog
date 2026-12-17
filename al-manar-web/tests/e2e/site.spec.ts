@@ -143,16 +143,16 @@ test("language switch flips to English LTR", async ({ page, isMobile }) => {
   await expect(page.locator("h1")).toContainText("Beyond Color.");
 });
 
-test("the whole catalog is in the homepage: a 25 kg pail per brand, every product, the warehouse, no link away", async ({ page }) => {
+test("the whole catalog is in the homepage: the largest pack per brand, every product, the warehouse, no link away", async ({ page }) => {
   await skipSplash(page);
   await page.goto("/ar");
   const shop = page.locator("#products");
   await expect(shop.getByRole("heading", { name: "مجموعة المنتجات" })).toBeVisible();
   await expect(page.getByText("عينة تطوير")).toHaveCount(0);
-  await expect(shop.locator(".cx-front > li")).toHaveCount(6);
-  await expect(shop.locator(".cx-front__brand")).toHaveText(["Luxses", "RT", "Lakers", "OPTEMA PLAST", "SISAR", "STEEL"]);
-  await expect(page.locator(".cx-we__n")).toContainText("٦");
-  await expect(shop.locator(".cx-results .pk-card")).toHaveCount(23);
+  await expect(shop.locator(".cx-front > li")).toHaveCount(7);
+  await expect(shop.locator(".cx-front__brand")).toHaveText(["Luxses", "RT", "KM", "Lakers", "OPTEMA PLAST", "SISAR", "STEEL"]);
+  await expect(page.locator(".cx-we__n")).toContainText("٧");
+  await expect(shop.locator(".cx-results .pk-card")).toHaveCount(25);
   await expect(shop.locator("#warehouse")).toHaveCount(1);
   await expect(shop.locator('a[href="/ar/products"], a[href$="/products/warehouse"]')).toHaveCount(0);
   const sitemap = await (await page.request.get("/sitemap.xml")).text();
@@ -307,4 +307,30 @@ test("a brand opens a popup with all its products; a product opens over it and B
   await expect(page.locator(".pm-brand__name")).toHaveText("RT");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("the agent invitation names the visitor's country and opens WhatsApp with it", async ({ page }) => {
+  await skipSplash(page);
+  await page.goto("/ar?agent=SA");
+  const card = page.getByRole("dialog", { name: /كن وكيلاً للمنار الدولية/ });
+  await expect(card).toBeVisible();
+  await expect(card.locator(".ag__name")).toHaveText("المملكة العربية السعودية");
+  const href = decodeURIComponent((await card.locator(".ag__cta").getAttribute("href"))!);
+  expect(href).toContain("wa.me/962799920995");
+  expect(href).toContain("وكيلاً للمنار الدولية في المملكة العربية السعودية");
+  await card.locator(".ag__change").click();
+  await card.locator(".ag__pick").selectOption("EG");
+  await expect(card.locator(".ag__name")).toHaveText("مصر");
+  await page.keyboard.press("Escape");
+  await expect(card).toHaveCount(0);
+});
+
+test("every product carries its short description, full story, features, uses and an expert tip", async ({ page }) => {
+  await skipSplash(page);
+  await page.goto("/en/products/luxses-wall-putty");
+  await expect(page.locator(".pd__lede")).toContainText("shrink and crack resistant");
+  await expect(page.locator(".pd__about p")).toHaveCount(2);
+  await expect(page.locator(".pd__feats li").first()).toBeVisible();
+  await expect(page.locator(".pd__uses li").first()).toBeVisible();
+  await expect(page.locator(".pd__tip-v")).toContainText("flexible filler");
 });
