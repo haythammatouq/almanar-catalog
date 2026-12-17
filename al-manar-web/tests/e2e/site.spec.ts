@@ -20,11 +20,13 @@ test("root redirects to Arabic RTL with the V10 headline and the pack stage", as
 
 test.describe("splash", () => {
   test("dismisses by itself within 2 s, with no Skip button, and never replays", async ({ page }) => {
-    await page.goto("/ar", { waitUntil: "domcontentloaded" });
+    // check as soon as the document arrives: on a busy machine DOMContentLoaded can come late in the 1.8 s
+    await page.goto("/ar", { waitUntil: "commit" });
     const splash = page.locator(".splash");
     await expect(splash).toBeVisible();
     await expect(page.getByRole("button", { name: /تخطي|skip/i })).toHaveCount(0);
-    await expect.poll(() => splash.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe("none"); // once the stylesheet has applied
+    // while it shows (once its stylesheet has applied) it never blocks the page underneath
+    await expect.poll(() => splash.evaluate((el) => !document.documentElement.hasAttribute("data-splash") || getComputedStyle(el).pointerEvents === "none")).toBe(true);
     await expect(splash).toBeHidden({ timeout: 2000 });
     await page.reload();
     await expect(page.locator("html")).not.toHaveAttribute("data-splash", /.*/);
@@ -279,17 +281,6 @@ test("the 3D warehouse: a brand or a size brings one shelf in front, the aisle c
   await expect(page.locator(".wh__scale-v")).not.toHaveText("كل الأحجام");
   await page.getByRole("button", { name: "الممر كاملًا" }).click();
   await expect(wh).not.toHaveClass(/is-focus/);
-});
-
-test("the brush cursor is off until chosen, then paints in the chosen colour", async ({ page, isMobile }) => {
-  test.skip(isMobile, "fine pointers only");
-  await page.goto("/ar");
-  await expect(page.locator("html")).not.toHaveClass(/has-cb/);
-  await page.locator(".brush-tg__btn").click();
-  await page.locator(".brush-tg__sw > button").nth(2).click();
-  await expect(page.locator("html")).toHaveClass(/has-cb/);
-  await page.locator(".brush-tg__off").click();
-  await expect(page.locator("html")).not.toHaveClass(/has-cb/);
 });
 
 test("a brand opens a popup with all its products; a product opens over it and Back returns to the brand", async ({ page }) => {

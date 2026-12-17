@@ -5,6 +5,7 @@ import type { Locale } from "@/i18n/config";
 import { dirOf } from "@/i18n/config";
 import { ui } from "@/content/ui";
 import type { PackScene } from "./packScene";
+import { afterSplash } from "@/lib/after-splash";
 import { asset } from "@/lib/asset";
 import pyramid from "@/data/hero-pyramid.json";
 
@@ -13,13 +14,11 @@ function canRun3D(): boolean {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   if (conn?.saveData) return false;
-  try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch {
-    return false;
-  }
+  // no throwaway context: the first WebGL context starts the GPU process, which can take a second; the
+  // real renderer is created once, later, and a failure there falls back to the still image
+  return "WebGLRenderingContext" in window;
 }
+
 
 /**
  * The hero stage. The static pack render is always in the markup (LCP, no-JS, reduced motion,
@@ -48,7 +47,7 @@ export function HeroStage({ locale }: { locale: Locale }) {
     const mode = () => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
     const onTheme = () => scene?.setMode(mode());
 
-    import("./packScene").then(({ createPackScene }) => {
+    const stopWaiting = afterSplash(() => import("./packScene").then(({ createPackScene }) => {
       if (cancelled) return;
       scene = createPackScene(canvas, {
         url: asset("/media/v10/pack.glb"),
@@ -61,10 +60,11 @@ export function HeroStage({ locale }: { locale: Locale }) {
       window.addEventListener("pointermove", onMove, { passive: true });
       window.addEventListener("am:hero", onProgress);
       window.addEventListener("am-theme", onTheme);
-    }).catch(() => { setLive(false); giveUp(); });
+    }).catch(() => { setLive(false); giveUp(); }));
 
     return () => {
       cancelled = true;
+      stopWaiting();
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("am:hero", onProgress);
       window.removeEventListener("am-theme", onTheme);

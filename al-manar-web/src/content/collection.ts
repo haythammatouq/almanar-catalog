@@ -130,6 +130,31 @@ export const collection = {
       door: { ar: "الأبواب والشبابيك", en: "Doors and windows" },
       metal: { ar: "البوابة والدرابزين الحديد", en: "The iron gate and railings" },
     },
+    lab: {
+      intro: {
+        ar: "بيت ثلاثي الأبعاد يدور بين يديك. اختر جزءًا منه، ثم المنتج واللون، وشاهده يُطبَّق أمامك خطوة بخطوة كما تقول تعليمات المنتج.",
+        en: "A 3D house that turns in your hands. Pick a part, then a product and a colour, and watch it applied step by step, the way the product's own instructions say.",
+      },
+      whole: { ar: "البيت كاملًا", en: "The whole house" },
+      hint: { ar: "اسحب لتدوير البيت، واضغط على أي جزء منه لتدخله", en: "Drag to turn the house; tap any part of it to go in" },
+      hintPart: { ar: "اسحب لتنظر حولك", en: "Drag to look around" },
+      product: { ar: "المنتج", en: "Product" },
+      colour: { ar: "اللون", en: "Colour" },
+      look: { ar: "مظهر المنتج نفسه", en: "The product's own look" },
+      play: { ar: "شاهد طريقة الاستخدام خطوة بخطوة", en: "Watch how it's used, step by step" },
+      skip: { ar: "تخطَّ إلى النتيجة", en: "Skip to the result" },
+      steps: { ar: "طريقة الاستخدام", en: "How it's used" },
+      details: { ar: "تفاصيل المنتج", en: "Product details" },
+      loading: { ar: "نبني البيت…", en: "Building the house…" },
+      note: {
+        ar: "عرض توضيحي ثلاثي الأبعاد: الألوان واللمعة والمراحل تقريبية، والألوان ليست قائمة ألوان رسمية. اتبع دائمًا التعليمات المطبوعة على العبوة.",
+        en: "An illustrative 3D view: colours, sheen and stages are approximate, and the colours are not an official range. Always follow the instructions printed on the pack.",
+      },
+      label: {
+        ar: "بيت ثلاثي الأبعاد تفاعلي: اختر جزءًا من القائمة لرؤية المنتج مطبّقًا عليه.",
+        en: "Interactive 3D house: pick a part from the list to see a product applied to it.",
+      },
+    },
   },
   mag: {
     title: { ar: "الكتالوج", en: "The catalog" },

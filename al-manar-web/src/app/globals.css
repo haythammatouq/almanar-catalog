@@ -253,25 +253,3 @@ html[dir="ltr"] .site-header { --progress-origin: left; }
   -webkit-background-clip: text; background-clip: text; user-select: none;
 }
 
-/* the brush toggle (header): fine pointers only */
-.brush-tg { position: relative; }
-.brush-tg__btn {
-  width: 34px; height: 30px; display: grid; place-items: center; cursor: pointer; padding: 0;
-  border: 1px solid var(--c-border); border-radius: 999px; background: var(--c-bg-2); color: var(--c-muted);
-  transition: color var(--dur-quick) ease, border-color var(--dur-quick) ease;
-}
-.brush-tg__btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linejoin: round; }
-.brush-tg__btn.is-on { color: var(--c-heading); border-color: var(--paint); }
-.brush-tg__btn.is-on .brush-tg__tip { fill: var(--paint); stroke: var(--paint); }
-.brush-tg__panel {
-  position: absolute; top: calc(100% + 10px); inset-inline-end: -8px; z-index: 70; width: 13.5rem; padding: 0.8rem;
-  display: grid; gap: 0.7rem; border: 1px solid var(--c-line); border-radius: var(--radius); background: var(--c-surface); box-shadow: var(--shadow-panel);
-}
-.brush-tg__off { justify-self: start; padding: 0.35rem 0.8rem; border-radius: 999px; border: 1px solid var(--c-border); background: transparent; color: var(--c-text); font: inherit; font-size: 0.8rem; cursor: pointer; }
-.brush-tg__off[aria-pressed="true"] { border-color: var(--c-gold); color: var(--c-heading); }
-.brush-tg__sw { display: flex; flex-wrap: wrap; gap: 0.45rem; }
-.brush-tg__sw > button, .brush-tg__any { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; outline: 1px solid var(--c-border); background: var(--paint); cursor: pointer; padding: 0; }
-.brush-tg__sw > button[aria-pressed="true"] { border-color: var(--c-surface); outline: 2px solid var(--c-heading); }
-.brush-tg__any { position: relative; overflow: hidden; background: conic-gradient(red, yellow, lime, cyan, blue, magenta, red); }
-.brush-tg__any input { position: absolute; inset: -6px; width: 40px; height: 40px; opacity: 0; cursor: pointer; }
-@media (pointer: coarse), (prefers-reduced-motion: reduce) { .brush-tg { display: none; } }

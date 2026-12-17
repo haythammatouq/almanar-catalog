@@ -19,7 +19,6 @@ import { themeBootScript } from "@/lib/theme-boot";
 import { StudioLoader, studioBootScript } from "@/components/studio/StudioLoader";
 import { cssMediaVars } from "@/lib/asset";
 import { Pail } from "@/components/collection/Pail";
-import { CursorBrush } from "@/components/collection/fx/CursorBrush";
 import { ProductModal } from "@/components/collection/ProductModal";
 import "@/components/collection/collection.css";
 import "@/components/collection/fx/fx.css";
@@ -92,7 +91,6 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <WhatsAppFloat locale={lang} />
         <ProductModal />
         <Pail />
-        <CursorBrush />
         <AgentInvite locale={lang} />
         {studio && <StudioLoader />}
       </body>

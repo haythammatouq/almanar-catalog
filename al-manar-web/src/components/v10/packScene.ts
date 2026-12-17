@@ -157,9 +157,10 @@ export function createPackScene(canvas: HTMLCanvasElement, opts: Opts): PackScen
   Promise.all([
     new Promise<import("three/addons/loaders/GLTFLoader.js").GLTF>((res, rej) => new GLTFLoader().load(opts.url, res, undefined, rej)),
     Promise.all(opts.packs.map((p) => labelTex(p.label))),
-  ]).then(([gltf, labels]) => {
+  ]).then(async ([gltf, labels]) => {
     if (disposed) return;
     const model = gltf.scene.getObjectByName("Pack") ?? gltf.scene;
+    const batch = new THREE.Group();   // built and compiled off-stage, then put on the stage in one go
     opts.packs.slice(0, PLACES.length).forEach((p, i) => {
       const place = PLACES[i];
       const pack = model.clone(true);
@@ -178,11 +179,17 @@ export function createPackScene(canvas: HTMLCanvasElement, opts: Opts): PackScen
       holder.add(pack);
       holder.scale.set(place.size * p.widen, place.size, place.size * p.widen);
       holder.position.set(place.x, place.y, place.z);
-      rig.add(holder);
+      batch.add(holder);
       pails.push({ root: holder, lid: pack.getObjectByName("Lid") ?? null, order: place.order, base: holder.position.clone() });
     });
     // the original model's own textures are not shown: free them
     model.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh) { const mat = m.material as THREE.MeshPhysicalMaterial; mat.map?.dispose(); } });
+    // upload one label per frame and compile the shaders off the main thread where the GPU allows, so the
+    // page never freezes while the pails arrive (a single 1.3 s stall held up the splash and the first scroll)
+    for (const t of labels) { renderer.initTexture(t); await new Promise((r) => requestAnimationFrame(r)); if (disposed) return; }
+    await renderer.compileAsync(batch, camera, scene);
+    if (disposed) return;
+    rig.add(...batch.children);
     ready = true;
     readyAt = elapsed;
     resize();

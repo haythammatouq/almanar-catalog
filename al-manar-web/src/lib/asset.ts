@@ -7,4 +7,4 @@ export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 export const asset = (path: string) => `${BASE_PATH}${path}`;
 
 /** Media used from CSS, exposed as custom properties so the stylesheet stays path-agnostic. */
-export const cssMediaVars = `:root{--img-office:url("${asset("/media/v10/office.webp")}");--img-pour-poster:url("${asset("/media/v10/pour_poster.webp")}");--img-room:url("${asset("/media/v10/room.webp")}");--img-room-sm:url("${asset("/media/v10/room_1280.webp")}");--img-room-mask:url("${asset("/media/v10/room_mask.webp")}")}`;
+export const cssMediaVars = `:root{--img-office:url("${asset("/media/v10/office.webp")}");--img-pour-poster:url("${asset("/media/v10/pour_poster.webp")}");--img-room:url("${asset("/media/v10/room-stand.webp")}");--img-room-sm:url("${asset("/media/v10/room-stand_1280.webp")}");--img-room-mask:url("${asset("/media/v10/room-stand_mask.webp")}")}`;

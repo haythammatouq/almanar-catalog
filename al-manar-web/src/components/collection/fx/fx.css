@@ -68,27 +68,6 @@ html[dir="rtl"] .brush.is-armed .brush__head { scale: -1 1; }
 .brush.is-painted .brush__head { animation: fx-brush-head 1.1s cubic-bezier(0.55, 0.05, 0.25, 1) var(--brush-delay, 0ms) forwards; }
 @keyframes fx-brush-head { 0% { opacity: 0; inset-inline-start: -0.25em; } 8%, 86% { opacity: 1; } 100% { opacity: 0; inset-inline-start: calc(100% - 0.25em); } }
 
-/* ------------------------------------------------------------ cursor brush */
-/* the brush cursor (CursorBrush): the whole site, except where text is typed */
-html.has-cb, html.has-cb * { cursor: none !important; }
-html.has-cb :is(input, textarea, select, [contenteditable]) { cursor: text !important; }
-.cb { position: fixed; inset: 0; z-index: 2147483000; pointer-events: none; }
-.cb__trail { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cb__brush {
-  position: absolute; left: 0; top: 0; width: 54px; height: 59px; opacity: 0;
-  transform-origin: 5.1px 53.9px; will-change: transform; transition: opacity 0.2s, scale 0.18s var(--ease-out);
-  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.35));
-}
-.cb.is-in .cb__brush { opacity: 1; }
-.cb[data-mode="text"] .cb__brush { opacity: 0; }
-.cb.is-down .cb__brush { scale: 0.9; }
-.cb__brush img { position: absolute; inset: 0; width: 100%; height: 100%; }
-/* the paint on the bristles takes the colour being laid, keeping the render's light and shade */
-.cb__brush i {
-  position: absolute; inset: 0; background: var(--paint, #E9A23B); mix-blend-mode: multiply;
-  -webkit-mask: var(--mask) center / 100% 100% no-repeat; mask: var(--mask) center / 100% 100% no-repeat;
-}
-
 /* ------------------------------------------------------------ the flying pack */
 .fx-flight { position: fixed; z-index: 96; margin: 0; max-width: none; object-fit: contain; pointer-events: none; filter: var(--img-shadow); transform-origin: 50% 100%; }
 

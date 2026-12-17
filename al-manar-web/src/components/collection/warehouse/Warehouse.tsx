@@ -39,8 +39,8 @@ export function Warehouse({ bays, stops, copy }: { bays: WareBay[]; stops: WareS
 
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const probe = document.createElement("canvas");
-    if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) return;
+    // no throwaway WebGL context: it starts the GPU process early and can freeze the page start
+    if (!("WebGLRenderingContext" in window)) return;
     const on = requestAnimationFrame(() => setState("loading"));
     return () => cancelAnimationFrame(on);
   }, []);
@@ -51,13 +51,17 @@ export function Warehouse({ bays, stops, copy }: { bays: WareBay[]; stops: WareS
     let alive = true;
     let io: IntersectionObserver | null = null;
     let cleanup = () => {};
-    (async () => {
+    let near: IntersectionObserver | null = null;
+    // the aisle is built only when the visitor comes near it, so the page starts light
+    const build = async () => {
       const { createWarehouse } = await import("./warehouseScene");
       const family = getComputedStyle(document.documentElement).getPropertyValue("--f-instrument").trim() || "Georgia";
       const arabic = getComputedStyle(document.documentElement).getPropertyValue("--f-alexandria").trim();
       try { await document.fonts.load(`italic 128px ${family}`); } catch { /* the fallback serif is fine */ }
       if (!alive || !canvas.current || !section.current) return;
-      const s = createWarehouse(canvas.current, bays, arabic ? `${family}, ${arabic}` : family, () => alive && setState("ready"));
+      let s: ReturnType<typeof createWarehouse>;
+      try { s = createWarehouse(canvas.current, bays, arabic ? `${family}, ${arabic}` : family, () => alive && setState("ready")); }
+      catch { setState("off"); return; }
       scene.current = s;
       trigger.current = ScrollTrigger.create({
         trigger: section.current, start: "top top", end: "bottom bottom",
@@ -70,9 +74,14 @@ export function Warehouse({ bays, stops, copy }: { bays: WareBay[]; stops: WareS
       const rs = () => s.resize();
       addEventListener("resize", rs);
       cleanup = () => { document.removeEventListener("visibilitychange", vis); removeEventListener("resize", rs); };
-    })();
+    };
+    if (section.current) {
+      near = new IntersectionObserver(([e]) => { if (e.isIntersecting) { near?.disconnect(); void build(); } }, { rootMargin: "150% 0px" });
+      near.observe(section.current);
+    }
     return () => {
       alive = false;
+      near?.disconnect();
       io?.disconnect();
       cleanup();
       trigger.current?.kill();

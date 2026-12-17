@@ -25,12 +25,6 @@ export const ui = {
     },
   },
   /* V9 homepage (catalog first) */
-  brush: {
-    label: { ar: "فرشاة الرسم", en: "Paint brush" },
-    off: { ar: "بدون فرشاة", en: "No brush" },
-    colour: { ar: "لون", en: "Colour" },
-    any: { ar: "اختر أي لون", en: "Pick any colour" },
-  },
   v9: {
     headline: { ar: "جودة تتجاوز اللون.", en: "Quality beyond colour." },
     support: { ar: "مؤسسة المنار الدولية لصناعة الدهانات والمعاجين، خبرة صناعية منذ عام 1990.", en: "Al Manar International Paints & Putties Establishment, manufacturing expertise since 1990." },

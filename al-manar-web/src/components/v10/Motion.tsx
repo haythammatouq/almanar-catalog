@@ -121,10 +121,33 @@ export function Motion() {
       }
     });
 
+    // A refresh puts the scroll back where it was. If the visitor has just followed a link to a section (the
+    // menu, early in the load), that would stop them short: take them on to the section afterwards.
+    // The jump stays pending until the section is reached or the visitor scrolls by themselves; every refresh
+    // (ours on load, and ScrollTrigger's own) takes them on to it.
+    let pending: string | null = null;
+    const target = () => (pending ? document.getElementById(pending) : null);
+    // the browser's own jump can be dropped while the page is busy starting up: always go there ourselves too
+    const onHash = () => { pending = decodeURIComponent(location.hash.slice(1)) || null; resume(); };
+    const own = () => { pending = null; };
+    const resume = () => { const t = target(); if (t) requestAnimationFrame(() => target()?.scrollIntoView()); };
+    const arrived = () => { const t = target(); if (t && Math.abs(t.getBoundingClientRect().top) < window.innerHeight / 2) pending = null; };
     const refresh = () => ScrollTrigger.refresh();
+    const mine = ["wheel", "touchstart", "keydown"] as const;
+    window.addEventListener("hashchange", onHash);
+    window.addEventListener("scrollend", arrived);
+    for (const e of mine) window.addEventListener(e, own, { passive: true });
+    ScrollTrigger.addEventListener("refresh", resume);
     document.fonts?.ready.then(refresh);
     window.addEventListener("load", refresh);
-    return () => { window.removeEventListener("load", refresh); mm.revert(); };
+    return () => {
+      window.removeEventListener("load", refresh);
+      window.removeEventListener("hashchange", onHash);
+      window.removeEventListener("scrollend", arrived);
+      for (const e of mine) window.removeEventListener(e, own);
+      ScrollTrigger.removeEventListener("refresh", resume);
+      mm.revert();
+    };
   }, []);
 
   return null;

@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { HouseLab } from "./house/HouseLab";
 import type { Locale } from "@/i18n/config";
 import { collection as C } from "@/content/collection";
 import { getCategory, products } from "@/data/collection";
@@ -27,6 +28,14 @@ type PartId = (typeof PARTS)[number]["id"];
  */
 export function RoomGuide({ locale: l, base }: { locale: Locale; base: string }) {
   const [part, setPart] = useState<PartId>("inside");
+  // the 3D paint lab where WebGL runs; the drawn house below otherwise
+  const [three, setThree] = useState(false);
+  useEffect(() => {
+    // no throwaway context (it would start the GPU early): the lab falls back here if its renderer fails
+    const ok = "WebGLRenderingContext" in window;
+    const t = window.setTimeout(() => setThree(ok), 0);
+    return () => window.clearTimeout(t);
+  }, []);
   const [, setQuery] = useQuery();
   const stage = useRef<HTMLDivElement>(null);
   const cur = PARTS.find((p) => p.id === part)!;
@@ -51,7 +60,8 @@ export function RoomGuide({ locale: l, base }: { locale: Locale; base: string })
     <section className="rg wrap" id="guide" aria-labelledby="rg-title">
       <p className="cx-kicker">{C.guide.kicker[l]}</p>
       <h2 id="rg-title" className="sz__title">{C.guide.title[l]}</h2>
-      <p className="rg__intro">{C.guide.intro[l]}</p>
+      <p className="rg__intro">{three ? C.guide.lab.intro[l] : C.guide.intro[l]}</p>
+      {three ? <HouseLab locale={l} base={base} onLeave={() => setThree(false)} /> : (
       <div className="rg__grid">
         <div className="rg__stage" ref={stage} onPointerMove={tilt} onPointerLeave={reset}>
           <svg className="rg__house" viewBox="0 0 600 470" aria-hidden="true">
@@ -114,6 +124,7 @@ export function RoomGuide({ locale: l, base }: { locale: Locale; base: string })
           </div>
         </div>
       </div>
+      )}
     </section>
   );
 }

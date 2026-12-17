@@ -9,6 +9,7 @@ import { v10 } from "@/content/v10";
 import { getPaint, subscribePaint } from "@/lib/paint-store";
 import { ColorDeck } from "./ColorDeck";
 import type { PourScene } from "./pourScene";
+import { afterSplash } from "@/lib/after-splash";
 import { asset } from "@/lib/asset";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -18,12 +19,9 @@ const C = v10.chapters.craft;
 function canRun3D(): boolean {
   const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
   if (conn?.saveData) return false;
-  try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
-  } catch {
-    return false;
-  }
+  // no throwaway context (it starts the GPU process early and can freeze the page start); the scene is
+  // created only when its chapter comes near, and a failure there keeps the still image
+  return "WebGLRenderingContext" in window;
 }
 
 /**
@@ -45,12 +43,13 @@ export function Pour({ locale, children }: { locale: Locale; children: ReactNode
     let cancelled = false;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
     let unsub = () => {};
+    let stopWaiting = () => {};
     // load three.js only when the chapter is near
     const io = new IntersectionObserver(([e]) => {
       if (!e.isIntersecting) return;
       io.disconnect();
       new Image().src = asset("/media/v10/office.webp");   // the backdrop the live scene swaps to
-      import("./pourScene").then(({ createPourScene }) => {
+      stopWaiting = afterSplash(() => import("./pourScene").then(({ createPourScene }) => {
         if (cancelled) return;
         scene.current = createPourScene(cv, {
           url: asset("/media/v10/pack.glb"), color: getPaint().hex, still,
@@ -58,10 +57,10 @@ export function Pour({ locale, children }: { locale: Locale; children: ReactNode
           onError: () => { setLive(false); scene.current?.dispose(); scene.current = null; },
         });
         unsub = subscribePaint(() => scene.current?.setColor(getPaint().hex));
-      }).catch(() => setLive(false));
+      }).catch(() => setLive(false)));
     }, { rootMargin: "250% 0px" });   // start early: the pail should be live before the visitor arrives
     io.observe(cv);
-    return () => { cancelled = true; io.disconnect(); unsub(); scene.current?.dispose(); scene.current = null; };
+    return () => { cancelled = true; stopWaiting(); io.disconnect(); unsub(); scene.current?.dispose(); scene.current = null; };
   }, []);
 
   useGSAP(() => {

@@ -264,7 +264,8 @@ html[lang="en"] .v-light__title { font-style: italic; font-weight: 400; line-hei
  */
 .v-room {
   --room: var(--img-room); --room-pos: 50% 50%;
-  position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 16 / 9; max-height: 84svh; width: 100%;
+  /* always the whole room: 16:9 like the render, never cropped; on a short landscape screen it narrows instead */
+  position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 16 / 9; width: min(100%, calc(min(84svh, 100svh - 6rem) * 16 / 9));
   margin-inline: auto; border-radius: var(--radius); background: #1d1a17; touch-action: none; cursor: crosshair;
 }
 .v-room > span, .v-room__lit > span { position: absolute; inset: 0; pointer-events: none; }
@@ -296,9 +297,7 @@ html[lang="en"] .v-light__title { font-style: italic; font-weight: 400; line-hei
   0% { --lx: 30%; --ly: 42%; } 35% { --lx: 58%; --ly: 34%; } 70% { --lx: 72%; --ly: 55%; } 100% { --lx: 44%; --ly: 52%; }
 }
 @media (max-width: 899px) {
-  /* phones: a wider frame pushed right, so the sofa, the art and the Luxses stand all stay in view */
-  .v-room { --room: var(--img-room-sm); aspect-ratio: 4 / 3.4; --room-pos: 100% 60%; }
-  .v-room__stand { --sx: 83.5%; -webkit-mask-image: radial-gradient(ellipse 17% 42% at var(--sx) 60%, #000 62%, transparent 100%); mask-image: radial-gradient(ellipse 17% 42% at var(--sx) 60%, #000 62%, transparent 100%); }
+  .v-room { --room: var(--img-room-sm); }
   .v-light { --r: 25vmax; }
 }
 

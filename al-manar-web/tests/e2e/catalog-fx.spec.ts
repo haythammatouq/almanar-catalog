@@ -54,9 +54,44 @@ test("size scale: the heaviest stop drops exactly the packs of that size", async
   await expect(page.locator(".sz__pack a").first()).toHaveAttribute("href", /\/en\/products\//);
 });
 
-test("room guide: the roof leads to waterproofing and filters the catalog", async ({ page }) => {
+test("paint lab: the 3D house takes the roof to waterproofing, shows the product's steps, and filters the catalog", async ({ page }) => {
   await quiet(page);
   await page.goto("/en/products");
+  const lab = page.locator(".hl");
+  await page.locator("#guide").scrollIntoViewIfNeeded();
+  await expect(lab).toHaveAttribute("data-ready", "true", { timeout: 20_000 });
+  await lab.getByRole("button", { name: "The roof" }).click();
+  await expect(page.locator(".rg__cat")).toHaveText("Waterproofing & Moisture Protection");
+  const list = data.products.filter((p) => p.categoryIds.includes("waterproofing"));
+  await expect(page.locator(".hl__products > li")).toHaveCount(list.length);
+  // the first product offered is a waterproofing coat, and its own steps are listed
+  const first = page.locator(".hl__product[aria-checked=true]");
+  await expect(first).toContainText(/Polycoat/i);
+  const chosen = list.find((p) => /polycoat/i.test(p.slug))!;
+  await expect(page.locator(".hl__steps > li")).toHaveCount(chosen.howToUse.en.length);
+  await expect(page.locator(".hl__caption")).toBeVisible({ timeout: 6000 });
+  // inside walls take a colour, chosen from the swatches
+  await lab.getByRole("button", { name: "Inside walls" }).click();
+  const sw = page.locator(".hl__swatches button").nth(3);
+  await sw.click();
+  await expect(sw).toHaveAttribute("aria-checked", "true");
+  await lab.getByRole("button", { name: "The roof" }).click();
+  await page.locator(".rg__more").click();
+  await expect(page).toHaveURL(/cat=waterproofing/);
+  await expect(page.locator(".cx-results .pk-card")).toHaveCount(list.length);
+});
+
+test("room guide without WebGL: the drawn house, the roof leads to waterproofing", async ({ page }) => {
+  await quiet(page);
+  await page.addInitScript(() => {
+    const get = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      return /webgl/.test(type) ? null : (get as (...a: unknown[]) => unknown).call(this, type, ...rest);
+    } as typeof get;
+  });
+  await page.goto("/en/products");
+  await page.locator("#guide").scrollIntoViewIfNeeded();
+  await expect(page.locator(".hl")).toHaveCount(0, { timeout: 10_000 });
   await page.getByRole("button", { name: "The roof" }).click();
   await expect(page.locator(".rg__cat")).toHaveText("Waterproofing & Moisture Protection");
   const n = data.products.filter((p) => p.categoryIds.includes("waterproofing")).length;
