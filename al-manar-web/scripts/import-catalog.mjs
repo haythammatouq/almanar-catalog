@@ -22,6 +22,64 @@ const out = path.join(root, "src/data/collection/catalog.json");
 const raw = JSON.parse(fs.readFileSync(src, "utf8"));
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
 
+/**
+ * Sizes and names the supplier confirmed on WhatsApp (2026-12-17), applied on top of the untouched bundle.
+ * Only the listed variant ids change; ids, files and every other pack stay as they are. Four bitumen types
+ * are split into their own products as the patch's suggestedGrouping says.
+ */
+const patchFile = path.resolve(root, "../Reference_Assets/Catalog_34_V2/whatsapp-updates-2026-12-17.json");
+const fixes = JSON.parse(fs.readFileSync(path.join(root, "src/data/collection/copy-fixes.json"), "utf8")).products;
+if (fs.existsSync(patchFile)) applyPatch(JSON.parse(fs.readFileSync(patchFile, "utf8")));
+
+function applyPatch(patch) {
+  const where = new Map();
+  for (const p of raw.products) for (const v of p.variants) where.set(v.id, p);
+  const find = (id) => { const p = where.get(id); const v = p?.variants.find((x) => x.id === id); if (!v) throw new Error(`Patch: unknown variant ${id}`); return { p, v }; };
+  const recs = new Map();
+
+  for (const u of patch.updates) {
+    const { p, v } = find(u.variantId);
+    if (p.id !== u.existingProductId || v.filename !== u.filename) throw new Error(`Patch: ${u.variantId} does not match ${u.existingProductId}/${u.filename}`);
+    if (!["kg", "L"].includes(u.unit) || !(u.quantity > 0)) throw new Error(`Patch: bad quantity for ${u.variantId}`);
+    Object.assign(v, { quantity: u.quantity, unit: u.unit, quantityStatus: u.quantityStatus, displayLabel: u.displayLabel, name: u.name });
+    delete v.internalMarketEstimate;
+    if (u.colorOptions) v.colors = u.colorOptions;
+    if (u.colorAvailability === "multiple_colors_supplier_unspecified") v.colorsNote = "multiple";
+    if (u.categoryRecommendation) recs.set(v.id, u.categoryRecommendation);
+  }
+
+  for (const g of patch.suggestedGrouping) {
+    const from = find(g.variantIds[0]).p;
+    const variants = g.variantIds.map((id) => { const { p, v } = find(id); p.variants = p.variants.filter((x) => x !== v); return v; });
+    const fix = fixes[g.suggestedProductId];
+    if (!fix) throw new Error(`Patch: no copy for split product ${g.suggestedProductId}`);
+    raw.products.splice(raw.products.indexOf(from) + 1, 0, {
+      ...from, id: g.suggestedProductId, slug: g.suggestedProductId, name: g.name, familyId: "luxses-bitumen",
+      description: fix.description, howToUse: fix.howToUse, defaultVariantId: variants[0].id, variants,
+      contentStatus: "whatsapp_name_and_weight_only_pending_tds_sds",
+    });
+    for (const v of variants) where.set(v.id, raw.products[raw.products.indexOf(from) + 1]);
+    from.familyId = "luxses-bitumen";
+  }
+  raw.products = raw.products.filter((p) => p.variants.length);
+
+  const order = new Map(raw.categories.map((c) => [c.id, c.sortOrder]));
+  for (const p of raw.products) {
+    if (!p.variants.some((v) => v.id === p.defaultVariantId)) p.defaultVariantId = p.variants[0].id;
+    // One confirmed name for every pack of the product → it becomes the product's title.
+    const names = p.variants.map((v) => v.name && `${v.name.ar}|${v.name.en}`);
+    if (names.every((n) => n && n === names[0])) p.name = p.variants[0].name;
+    // Category advice applies only when it covers every pack of the product.
+    const r = p.variants.map((v) => recs.get(v.id));
+    if (r.every(Boolean)) {
+      p.categoryIds = [...new Set(r.flat())].sort((a, b) => order.get(a) - order.get(b));
+      if (!p.categoryIds.includes(p.categoryId)) p.categoryId = p.categoryIds[0];
+    }
+    const fix = fixes[p.id];
+    if (fix) Object.assign(p, pick(fix, ["description", "howToUse"]));
+  }
+}
+
 /** Visible box of a transparent PNG, as fractions of the square (alpha > 24). */
 async function box(file) {
   const { data, info } = await sharp(file).ensureAlpha().extractChannel(3).raw().toBuffer({ resolveWithObject: true });
@@ -32,6 +90,10 @@ async function box(file) {
   const r = (n) => Math.round(n * 1000) / 1000;
   return { x: r(x0 / info.width), y: r(y0 / info.height), w: r((x1 - x0 + 1) / info.width), h: r((y1 - y0 + 1) / info.height) };
 }
+
+const ids = raw.products.flatMap((p) => p.variants.map((v) => v.id));
+if (new Set(ids).size !== ids.length) throw new Error("Duplicate pack id");
+if (new Set(raw.products.map((p) => p.slug)).size !== raw.products.length) throw new Error("Duplicate product slug");
 
 const seen = new Set();
 const products = [];
@@ -49,7 +111,7 @@ for (const p of raw.products) {
       if (!fs.existsSync(dst)) await sharp(file).resize(w, w, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 84, alphaQuality: 90 }).toFile(dst);
     }
     variants.push({
-      ...pick(v, ["id", "assetId", "filename", "image", "visualSize", "packaging", "quantity", "unit", "quantityStatus", "displayLabel"]),
+      ...pick(v, ["id", "assetId", "filename", "image", "visualSize", "packaging", "quantity", "unit", "quantityStatus", "displayLabel", "name", "colors", "colorsNote"]),
       box: await box(file),
     });
   }

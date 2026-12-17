@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { collection as C } from "@/content/collection";
-import { getCategory, isConfirmed, packLabel, packOf, packsBySize, type CollectionProduct } from "@/data/collection";
+import { getCategory, isConfirmed, packLabel, packOf, packsBySize, sizeSource, type CollectionProduct } from "@/data/collection";
 import { PackFigure } from "./PackFigure";
 
 /**
@@ -52,7 +52,7 @@ export function PackCard({ product: p, locale: l, index = 0 }: { product: Collec
         </div>
         <p className="pk-card__status">
           <span className={isConfirmed(pack) ? "pk-dot pk-dot--ok" : "pk-dot"} aria-hidden="true" />
-          {isConfirmed(pack) ? C.confirmed[l] : C.unconfirmed[l]}
+          {{ label: C.confirmed, company: C.confirmedCompany, none: C.unconfirmed }[sizeSource(pack) ?? "none"][l]}
         </p>
       </div>
     </article>

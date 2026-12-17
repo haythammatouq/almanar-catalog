@@ -4,8 +4,9 @@ import { asset } from "@/lib/asset";
 
 /**
  * The client's product collection (bundle "Catalog 34 V2", imported by scripts/import-catalog.mjs).
- * 21 products · 34 packs · 7 categories · 6 brands. catalog.json is the single source of truth; this
- * module only adds typed accessors and display helpers. Internal size estimates were stripped on import.
+ * 24 products · 34 packs · 7 categories · 6 brands, with the sizes the supplier confirmed on WhatsApp
+ * (2026-12-17) applied on import. catalog.json is the single source of truth; this module only adds typed
+ * accessors and display helpers. Internal size estimates were stripped on import.
  */
 export type L10n = { ar: string; en: string };
 export type Box = { x: number; y: number; w: number; h: number };
@@ -18,8 +19,14 @@ export type Pack = {
   packaging: string;
   quantity: number | null;
   unit: string | null;
-  quantityStatus: "confirmed_original_label" | "needs_supplier_confirmation" | string;
+  quantityStatus: "confirmed_original_label" | "confirmed_whatsapp" | "needs_supplier_confirmation" | string;
   displayLabel: L10n;
+  /** The supplier's name for this pack, when it differs from the product's title. */
+  name?: L10n;
+  /** Colours the supplier listed for this pack. */
+  colors?: L10n[];
+  /** "multiple": several colours, no list given. */
+  colorsNote?: "multiple";
   box: Box;
 };
 export type CollectionProduct = {
@@ -71,10 +78,20 @@ export function packOf(p: CollectionProduct, id?: string | null) {
 /** Packs ordered from the smallest to the largest, for size lineups. */
 export const packsBySize = (p: CollectionProduct) => [...p.variants].sort((a, b) => packScale(a) - packScale(b));
 
-export const isConfirmed = (v: Pack) => v.quantityStatus === "confirmed_original_label" && v.quantity != null && !!v.unit;
+/** Where a confirmed size comes from: printed on the pack, or given by the company. */
+export function sizeSource(v: Pack): "label" | "company" | null {
+  if (v.quantity == null || !v.unit) return null;
+  if (v.quantityStatus === "confirmed_original_label") return "label";
+  if (v.quantityStatus === "confirmed_whatsapp") return "company";
+  return null;
+}
+export const isConfirmed = (v: Pack) => sizeSource(v) !== null;
+
+/** The pack's own name, or the product's. */
+export const packName = (p: CollectionProduct, v: Pack, l: Locale) => v.name?.[l] ?? p.name[l];
 
 /**
- * Relative on-screen height of a pack (1 = a large drum). Confirmed quantities printed on the label
+ * Relative on-screen height of a pack (1 = a large drum). Confirmed quantities (on the label or from the company)
  * order the tins; otherwise the packaging class from the catalog decides. This is a visual comparison of
  * pack shapes only, never a stated capacity.
  */
@@ -83,7 +100,11 @@ export function packScale(v: Pack): number {
     const q = v.unit === "mL" ? v.quantity! / 1000 : v.quantity!;
     if (q <= 0.6) return 0.56;
     if (q <= 1) return 0.64;
-    return v.unit === "kg" ? 0.84 : 0.8;
+    if (q <= 6) return v.unit === "kg" ? 0.84 : 0.8;
+    if (q <= 12) return 0.88;
+    if (q <= 16) return 0.94;
+    if (q <= 20) return 0.97;
+    return 1;
   }
   const tin = v.packaging.includes("metal");
   switch (v.visualSize) {
@@ -128,7 +149,10 @@ export function searchText(p: CollectionProduct) {
   return [
     p.name.ar, p.name.en, p.brand, p.description.ar, p.description.en, p.labelCode, p.finish,
     ...p.categoryIds.flatMap((id) => { const c = getCategory(id); return c ? [c.name.ar, c.name.en] : []; }),
-    ...p.variants.flatMap((v) => [v.displayLabel.ar, v.displayLabel.en, isConfirmed(v) ? `${v.quantity} ${v.unit}` : ""]),
+    ...p.variants.flatMap((v) => [
+      v.displayLabel.ar, v.displayLabel.en, isConfirmed(v) ? `${v.quantity} ${v.unit}` : "",
+      v.name?.ar, v.name?.en, ...(v.colors ?? []).flatMap((c) => [c.ar, c.en]),
+    ]),
   ].filter(Boolean).join(" ");
 }
 

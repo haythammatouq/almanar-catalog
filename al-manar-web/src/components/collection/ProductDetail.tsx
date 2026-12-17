@@ -4,7 +4,7 @@ import { useEffect, useRef, type KeyboardEvent } from "react";
 import type { Locale } from "@/i18n/config";
 import { brand as company } from "@/config/brand";
 import { collection as C } from "@/content/collection";
-import { isConfirmed, packImage, packLabel, packOf, packsBySize, type CollectionProduct } from "@/data/collection";
+import { isConfirmed, packImage, packLabel, packName, packOf, packsBySize, sizeSource, type CollectionProduct, type Pack } from "@/data/collection";
 import { useQuery } from "@/lib/query-state";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { PackFigure } from "./PackFigure";
@@ -21,6 +21,8 @@ export function ProductDetail({ product: p, locale: l, children }: { product: Co
   const packs = packsBySize(p);
   const group = useRef<HTMLDivElement>(null);
   const label = packLabel(pack, l);
+  const name = packName(p, pack, l);
+  const status = (v: Pack) => ({ label: C.confirmed, company: C.confirmedCompany, none: C.unconfirmed })[sizeSource(v) ?? "none"][l];
 
   // Warm the cache with the other packs of this product, so a switch is instant.
   useEffect(() => {
@@ -46,8 +48,8 @@ export function ProductDetail({ product: p, locale: l, children }: { product: Co
   };
 
   const message = l === "ar"
-    ? `مرحبًا، أرغب بالاستفسار عن ${p.name.ar} (${p.brand}) — العبوة: ${label}. رمز العبوة: ${pack.id}.`
-    : `Hello, I would like to ask about ${p.name.en} (${p.brand}) — pack: ${label}. Pack ref: ${pack.id}.`;
+    ? `مرحبًا، أرغب بالاستفسار عن ${packName(p, pack, "ar")} (${p.brand}) — العبوة: ${label}. رمز العبوة: ${pack.id}.`
+    : `Hello, I would like to ask about ${packName(p, pack, "en")} (${p.brand}) — pack: ${label}. Pack ref: ${pack.id}.`;
 
   return (
     <div className="pd">
@@ -61,6 +63,7 @@ export function ProductDetail({ product: p, locale: l, children }: { product: Co
         <p className="pd__badge" aria-live="polite">
           <span className="pd__badge-k">{C.selected[l]}</span>
           <span className="pd__badge-v">{label}</span>
+          {name !== p.name[l] && <span className="pd__badge-n">{name}</span>}
         </p>
       </div>
 
@@ -69,6 +72,13 @@ export function ProductDetail({ product: p, locale: l, children }: { product: Co
         <h1 className="pd__title">{p.name[l]}</h1>
         <p className="pd__alt" lang={l === "ar" ? "en" : "ar"}>{p.name[l === "ar" ? "en" : "ar"]}</p>
         <p className="pd__lede">{p.description[l]}</p>
+        {(pack.colors || pack.colorsNote) && (
+          <p className="pd__colors">
+            {pack.colors ? (
+              <><span className="pd__colors-k">{C.colors[l]}</span>{pack.colors.map((c) => <span key={c.en} className="pd__color">{c[l]}</span>)}</>
+            ) : C.manyColors[l]}
+          </p>
+        )}
 
         <div className="pd__choose">
           <h2 className="pd__h" id="pd-sizes">{C.chooseSize[l]}</h2>
@@ -89,7 +99,7 @@ export function ProductDetail({ product: p, locale: l, children }: { product: Co
                     <PackFigure product={p} pack={v} locale={l} className="is-on" />
                   </span>
                   <span className="pd__opt-label">{packLabel(v, l)}</span>
-                  <span className={`pd__opt-k${isConfirmed(v) ? " is-ok" : ""}`}>{isConfirmed(v) ? C.confirmed[l] : C.unconfirmed[l]}</span>
+                  <span className={`pd__opt-k${isConfirmed(v) ? " is-ok" : ""}`}>{status(v)}</span>
                 </button>
               );
             })}

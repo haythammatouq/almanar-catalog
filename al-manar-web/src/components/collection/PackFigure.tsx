@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import type { Locale } from "@/i18n/config";
-import { packImage, packLabel, packScale, type CollectionProduct, type Pack } from "@/data/collection";
+import { packImage, packLabel, packName, packScale, type CollectionProduct, type Pack } from "@/data/collection";
 
 /**
  * One pack standing on the stage floor at its relative scale. The image is the supplied square PNG
@@ -16,8 +16,8 @@ export function PackFigure({ product, pack, locale, size = "small", priority = f
     "--s": packScale(pack), "--bx": pack.box.x, "--by": pack.box.y, "--bw": pack.box.w, "--bh": pack.box.h,
   } as CSSProperties;
   const alt = locale === "ar"
-    ? `عبوة ${product.name.ar} — ${packLabel(pack, "ar")}`
-    : `${product.name.en} pack — ${packLabel(pack, "en")}`;
+    ? `عبوة ${packName(product, pack, "ar")} — ${packLabel(pack, "ar")}`
+    : `${packName(product, pack, "en")} pack — ${packLabel(pack, "en")}`;
   return (
     // eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized WebP copies
     <img

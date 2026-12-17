@@ -3,8 +3,10 @@
 In priority order. Read `CLAUDE.md` and `PROJECT_STATUS.md` first. Current work: V10 on branch `redesign/homepage-v10` (local only). V9 is backed up as tag `backup/v9-midnight` and its branch; V8 is on `redesign/homepage-v8-luxury`.
 
 ## Product collection follow-ups (Catalog 34 V2)
-- Ask Al Manar for the official capacity of every SKU (litres or kg). Then set `quantity`, `unit`, `quantityStatus: "confirmed_original_label"` in `Reference_Assets/Catalog_34_V2/catalog.json` (keep variant ids and filenames) and rerun `node scripts/import-catalog.mjs`.
-- Confirm with the company: the interior/exterior listing of three products, Super Bond 2000 under Decorative Materials, whether Hardware's plastic/yellow/white packs are the same formula, Polycoat wide vs tall, and the TDS/SDS for every product.
+- 6 packs still have no confirmed size: am-12 (wall putty, medium), am-13 (Luxses vinyl eggshell gallon), am-14 (gloss, small), am-15 and am-19 (Polycoat small and large-wide, type also unknown), am-22 (Luxses vinyl matt drum). Add them as a new patch file beside `whatsapp-updates-2026-12-17.json` (same format) and extend `applyPatch` in `scripts/import-catalog.mjs`; never edit the bundle's `catalog.json`.
+- Super Bond 2000 (am-09): the supplier confirmed 3.6 L but the pack image reads 4.5 L. The image was not changed; get a corrected label from a trusted original before any final publication.
+- Ask for the TDS/SDS of every product. The four bitumen products and the kerb emulsion show no usage steps until then.
+- Confirm with the company: the interior/exterior listing of three products and Super Bond 2000 under Decorative Materials.
 - Review the catalog with the client (`/ar/products`, `/en/products`). Publishing to GitHub Pages needs the client's go-ahead.
 - Optional cleanup: remove the unused `components/catalog/*` and the fixture repository once the client approves.
 

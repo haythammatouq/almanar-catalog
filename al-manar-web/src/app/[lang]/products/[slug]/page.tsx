@@ -61,10 +61,14 @@ export default async function ProductPage({ params }: PageProps<"/[lang]/product
 
           <section className="pd__section" aria-labelledby="pd-use">
             <h2 className="pd__h" id="pd-use">{C.howToUse[l]}</h2>
-            <ol className="pd__steps">
-              {p.howToUse[l].map((s, i) => <li key={i}>{s}</li>)}
-            </ol>
-            <p className="pd__fine">{C.manufacturerNote[l]}</p>
+            {p.howToUse[l].length ? (
+              <>
+                <ol className="pd__steps">
+                  {p.howToUse[l].map((s, i) => <li key={i}>{s}</li>)}
+                </ol>
+                <p className="pd__fine">{C.manufacturerNote[l]}</p>
+              </>
+            ) : <p className="pd__fine">{C.noGuide[l]}</p>}
           </section>
 
           {linseed && (

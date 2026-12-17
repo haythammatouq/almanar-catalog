@@ -1,5 +1,8 @@
 # Project Status: Al Manar International
 
+## Catalog sizes from the supplier's WhatsApp (2026-12-17)
+`Reference_Assets/Catalog_34_V2/whatsapp-updates-2026-12-17.json` (the client's patch) is applied by `scripts/import-catalog.mjs` on top of the untouched bundle: 23 packs get a confirmed size (kg or L, never converted), the supplier's name for the pack, and colours where given (kerb emulsion black/yellow; gloss oil paint "several colours"). The size status reads "Size confirmed by the company", distinct from "Printed on the pack". Luxses Hardware was split into hot black bitumen (am-28 15 kg, am-23 20 kg) and cold black petroleum bitumen (am-01 1 kg); Polycoat lost am-21 (white water-based, 25 kg) and am-18 (cold petroleum, 10 kg) to their own products. Now 24 products, 34 packs. Contradicted copy (kerb paint, RT eggshell sheen) is corrected in `src/data/collection/copy-fixes.json`; split products show no usage steps until the TDS arrives. The catalog hero's size ladder now shows confirmed sizes from 0.5 L to 25 kg. Images untouched.
+
 ## Product collection: Catalog 34 V2 (2026-12-17, branch `redesign/homepage-v10`, local only)
 The client's product bundle (`Al_Manar_Claude_Catalog_34_V2.zip`) is live in the site: 21 products, 34 packs, 7 categories, 6 brands (Luxses, RT, Lakers, OPTEMA PLAST, SISAR, STEEL).
 - **Source:** the bundle's docs and `catalog.json` are kept in `Reference_Assets/Catalog_34_V2/` (never published). `al-manar-web/scripts/import-catalog.mjs` writes `src/data/collection/catalog.json` with internal size estimates, review notes and original-photo references stripped, measures each pack's visible box, and writes WebP copies (`public/media/products/w480`, `w1200`). The 34 PNGs are in `public/media/products/` unchanged.

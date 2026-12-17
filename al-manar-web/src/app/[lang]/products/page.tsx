@@ -3,7 +3,7 @@ import Link from "next/link";
 import { asLocale } from "@/i18n/server";
 import { href, routes } from "@/lib/paths";
 import { collection as C } from "@/content/collection";
-import { brands, categories, packCount, packLabel, packScale, products } from "@/data/collection";
+import { brands, categories, packCount, packLabel, packName, packScale, products } from "@/data/collection";
 import { CollectionBrowser } from "@/components/collection/CollectionBrowser";
 import { PackFigure } from "@/components/collection/PackFigure";
 import "@/components/collection/collection.css";
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/products">
 }
 
 /** The hero "size ladder": real packs from the smallest tin to the largest drum, each at relative scale. */
-const LADDER = ["am-03", "am-02", "am-04", "am-05", "am-12", "am-19", "am-22"];
+const LADDER = ["am-03", "am-02", "am-04", "am-05", "am-07", "am-18", "am-25", "am-24"];
 function ladder() {
   return LADDER.flatMap((id) => {
     const p = products.find((x) => x.variants.some((v) => v.id === id));
@@ -59,7 +59,7 @@ export default async function ProductsPage({ params }: PageProps<"/[lang]/produc
               <Link href={`${href(l, routes.products)}/${p.slug}?v=${v.id}`} className="cx-ladder__link">
                 <span className="cx-ladder__fig"><PackFigure product={p} pack={v} locale={l} className="is-on" size="large" sizes="(max-width: 899px) 160px, 300px" priority /></span>
                 <span className="cx-ladder__label">{packLabel(v, l)}</span>
-                <span className="cx-ladder__name">{p.name[l]}</span>
+                <span className="cx-ladder__name">{packName(p, v, l)}</span>
               </Link>
             </li>
           ))}

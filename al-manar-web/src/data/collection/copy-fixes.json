@@ -1,0 +1,34 @@
+{
+ "_about": "Copy changes applied by scripts/import-catalog.mjs after the WhatsApp size update of 2026-12-17. Each entry replaces a description that the supplier's own wording contradicts, or gives a product split out of a family a description built only from that wording. No usage steps are written for these: an empty howToUse shows 'ask for the manufacturer's sheet' instead.",
+ "products": {
+  "luxses-vinyl-matt-washable": {
+   "reason": "Supplier names am-08 a kerb emulsion (أطاريف) in black and yellow, not a washable wall paint.",
+   "description": { "ar": "دهان إملشن مائي للأطاريف من لوكسيس، متوفر باللونين الأسود والأصفر.", "en": "Luxses water-based emulsion for kerbs, available in black and yellow." },
+   "howToUse": { "ar": [], "en": [] }
+  },
+  "rt-eggshell-700": {
+   "reason": "Supplier calls the finish matt (مطفي); the draft's 'soft low sheen' is dropped.",
+   "description": { "ar": "دهان إكشل مائي سمّته الشركة مطفيًا، للاستعمال الداخلي والخارجي وفق الملصق.", "en": "Water-based eggshell paint, named matt by the supplier, marked for interior and exterior use." }
+  },
+  "luxses-hardware-hot-black": {
+   "reason": "Split from luxses-hardware (am-28, am-23).",
+   "description": { "ar": "زفتة سوداء ساخنة من لوكسيس للعزل المائي.", "en": "Luxses hot black bitumen for waterproofing." },
+   "howToUse": { "ar": [], "en": [] }
+  },
+  "luxses-hardware-cold-black-petroleum": {
+   "reason": "Split from luxses-hardware (am-01).",
+   "description": { "ar": "زفتة سوداء نفطية باردة من لوكسيس.", "en": "Luxses cold black petroleum-based bitumen." },
+   "howToUse": { "ar": [], "en": [] }
+  },
+  "luxses-polycoat-water-based-white": {
+   "reason": "Split from luxses-polycoat (am-21).",
+   "description": { "ar": "زفتة بيضاء مائية من لوكسيس للعزل المائي.", "en": "Luxses white water-based bitumen for waterproofing." },
+   "howToUse": { "ar": [], "en": [] }
+  },
+  "luxses-polycoat-cold-petroleum": {
+   "reason": "Split from luxses-polycoat (am-18).",
+   "description": { "ar": "زفتة نفطية باردة من لوكسيس.", "en": "Luxses cold petroleum-based bitumen." },
+   "howToUse": { "ar": [], "en": [] }
+  }
+ }
+}

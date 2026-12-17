@@ -45,6 +45,13 @@ export const collection = {
   chooseSize: { ar: "اختر العبوة", en: "Choose a pack" },
   selected: { ar: "العبوة المختارة", en: "Selected pack" },
   confirmed: { ar: "مطبوع على العبوة", en: "Printed on the pack" },
+  confirmedCompany: { ar: "حجم مؤكد من الشركة", en: "Size confirmed by the company" },
+  colors: { ar: "الألوان المتوفرة", en: "Available colours" },
+  manyColors: { ar: "متوفر بعدة ألوان، اسألنا عن اللون", en: "Available in several colours; ask us for yours" },
+  noGuide: {
+    ar: "لا نعرض خطوات استخدام لهذا المنتج قبل وصول النشرة الفنية من المصنع. تواصل معنا وسنرسل لك تعليمات الشركة.",
+    en: "We don't list usage steps for this product until the manufacturer's technical sheet arrives. Contact us for the company's instructions.",
+  },
   unconfirmed: { ar: "استفسر عن الحجم والتوفر", en: "Ask about size and availability" },
   description: { ar: "عن المنتج", en: "About the product" },
   howToUse: { ar: "طريقة الاستخدام", en: "How to use" },

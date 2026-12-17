@@ -7,12 +7,12 @@ const skipSplash = (page: Page) => page.addInitScript(() => sessionStorage.setIt
 const cardIds = (page: Page) => page.locator(".cx-results .pk-card").evaluateAll((els) => els.map((e) => e.getAttribute("aria-labelledby")));
 const stageFile = (page: Page) => page.locator(".pd__stage .pk-fig.is-on").evaluate((img: HTMLImageElement) => img.currentSrc.split("/").pop());
 
-test("catalog: 21 unique products, grouped by the 6 brands, the 7 categories in order", async ({ page }) => {
+test("catalog: 24 unique products, grouped by the 6 brands, the 7 categories in order", async ({ page }) => {
   await skipSplash(page);
   await page.goto("/ar/products");
-  await expect(page.locator(".cx-results .pk-card")).toHaveCount(21);
+  await expect(page.locator(".cx-results .pk-card")).toHaveCount(24);
   const ids = await cardIds(page);
-  expect(new Set(ids).size).toBe(21);
+  expect(new Set(ids).size).toBe(24);
   expect(ids.map((id) => id!.slice(3)).sort()).toEqual(data.products.map((p) => p.id).sort());
   await expect(page.locator(".cx-brand h2")).toHaveCount(6);
   const tabs = await page.locator(".cx-tab").allTextContents();
@@ -38,8 +38,10 @@ test("catalog: bilingual search", async ({ page }) => {
   const box = page.getByRole("searchbox");
   await box.fill("polycoat");
   await expect(page.locator(".cx-results .pk-card")).toHaveCount(1);
-  await box.fill("معجون");
-  await expect(page.locator(".cx-results .pk-card")).toHaveCount(2);
+  await box.fill("زفتة");
+  await expect(page.locator(".cx-results .pk-card")).toHaveCount(4);
+  await box.fill("kerb");
+  await expect(page.locator(".cx-results .pk-card")).toHaveCount(1);
   await box.fill("0.9");
   await expect(page.locator(".cx-results .pk-card")).toHaveCount(1);
 });
@@ -77,13 +79,36 @@ test("lineup is a keyboard radio group; an unknown ?v falls back to the default 
   await expect(page).toHaveURL(/\?v=am-/);
 });
 
-test("all 42 product pages render; no internal estimates or notes are published", async ({ page }) => {
+test("all 48 product pages render; no internal estimates or notes are published", async ({ page }) => {
   for (const lang of ["ar", "en"]) for (const p of data.products) {
     const res = await page.request.get(`/${lang}/products/${p.slug}`);
     expect(res.status(), `${lang}/${p.slug}`).toBe(200);
     const html = await res.text();
     expect(html).not.toMatch(/internalMarketEstimate|reviewNote|16\.2–20|3\.6–4 L/);
   }
+});
+
+test("sizes confirmed by the company: kg labels, their own status, pack names and colours", async ({ page }) => {
+  await page.goto("/en/products/luxses-hardware-hot-black");
+  await expect(page.locator(".pd__opt-label")).toHaveText(["15 kg", "20 kg"]);
+  await expect(page.locator(".pd__opt-k").first()).toHaveText("Size confirmed by the company");
+  await expect(async () => { // retried: a click before hydration on a cold server does nothing
+    await page.getByRole("radio", { name: /^20 kg/ }).click();
+    expect(await stageFile(page)).toBe("23-Luxses-Hardware-Yellow.webp");
+  }).toPass();
+  expect(decodeURIComponent((await page.locator(".pd__cta").getAttribute("href"))!)).toContain("Luxses Hot Black Bitumen Waterproofing (Luxses) — pack: 20 kg. Pack ref: am-23");
+
+  await page.goto("/ar/products/luxses-vinyl-matt-washable");
+  await expect(page.locator(".pd__colors")).toContainText("أسود");
+  await expect(page.locator(".pd__colors")).toContainText("أصفر");
+  await expect(page.locator(".pd__steps")).toHaveCount(0); // no invented usage steps
+
+  await page.goto("/en/products/luxses-super-paint-gloss?v=am-10");
+  await expect(page.locator(".pd__badge-v")).toHaveText("3.6 L");
+  await expect(page.locator(".pd__badge-n")).toHaveText("Luxses Gloss Oil Paint");
+  await expect(page.locator(".pd__colors")).toContainText("several colours");
+
+  expect((await page.request.get("/en/products/luxses-hardware")).status()).toBe(404); // split into two bitumen products
 });
 
 test("linseed oil keeps its fire-safety note", async ({ page }) => {
