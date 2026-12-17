@@ -142,15 +142,17 @@ test("language switch flips to English LTR", async ({ page, isMobile }) => {
   await expect(page.locator("h1")).toContainText("Beyond Color.");
 });
 
-test("production catalog shows no samples and offers contact", async ({ page }) => {
+test("homepage collection shows one pack per brand and leads to the full catalog", async ({ page }) => {
   await skipSplash(page);
   await page.goto("/ar");
   const shop = page.locator("#products");
   await expect(shop.getByRole("heading", { name: "مجموعة المنتجات" })).toBeVisible();
   await expect(page.getByText("عينة تطوير")).toHaveCount(0);
-  await expect(shop.locator('a[href^="https://wa.me/"]')).toHaveCount(1);
+  await expect(shop.locator(".pk-card")).toHaveCount(6);
+  await expect(shop.getByRole("link", { name: "تصفح الكتالوج الكامل" })).toHaveAttribute("href", "/ar/products");
   const sitemap = await (await page.request.get("/sitemap.xml")).text();
   expect(sitemap).not.toMatch(/fixture|dev-sample/);
+  expect(sitemap).toContain("/ar/products/rt-metal-primer");
   expect(await (await page.request.get("/robots.txt")).text()).toMatch(/Disallow: \//);
 });
 

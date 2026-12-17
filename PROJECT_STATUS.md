@@ -1,5 +1,14 @@
 # Project Status: Al Manar International
 
+## Product collection: Catalog 34 V2 (2026-12-17, branch `redesign/homepage-v10`, local only)
+The client's product bundle (`Al_Manar_Claude_Catalog_34_V2.zip`) is live in the site: 21 products, 34 packs, 7 categories, 6 brands (Luxses, RT, Lakers, OPTEMA PLAST, SISAR, STEEL).
+- **Source:** the bundle's docs and `catalog.json` are kept in `Reference_Assets/Catalog_34_V2/` (never published). `al-manar-web/scripts/import-catalog.mjs` writes `src/data/collection/catalog.json` with internal size estimates, review notes and original-photo references stripped, measures each pack's visible box, and writes WebP copies (`public/media/products/w480`, `w1200`). The 34 PNGs are in `public/media/products/` unchanged.
+- **Sizes:** only the 5 sizes printed on the original labels are shown as quantities (RT primer 0.5/0.9/3.6 L, linseed oil 830 mL and 3.6 kg). Every other pack shows its packaging label (small, gallon, drum, …) and "Ask about size and availability". Packs are drawn at a relative scale by packaging class (`packScale` in `src/data/collection/index.ts`); this compares pack shapes and is never presented as a capacity.
+- **Catalog** `/[lang]/products`: hero with a size ladder (0.5 L tin up to the drum), brand plates, sticky search (Arabic/English, normalised) plus category tabs, sidebar or phone sheet filters for category, brand and pack size, results grouped by brand. Filters live in the URL (`?q=&cat=&brand=&size=`). One card per product; size chips swap the pack on the card.
+- **Product pages** `/[lang]/products/[slug]` (42 prerendered): lit stage, size lineup as a keyboard radio group, `?v=<variant.id>` deep links with fallback to the default pack, WhatsApp inquiry carrying product, pack label and pack id, how-to-use with the manufacturer-precedence note, linseed fire-safety note, related products.
+- **Homepage chapter 07** shows the widest range of each brand and links to the catalog. The old `[category]` routes and the dev-fixture catalog spec are removed; the old `components/catalog/*` files are no longer used.
+- **Checks:** tsc, lint, build and the GitHub Pages export pass; vitest 20/20; new `tests/e2e/collection.spec.ts` 15 passed / 1 skipped (exact image per pack for all products, no duplicate cards, no estimates published). Full prod e2e: the 3 splash/hero tests that failed once passed on rerun (flaky under load).
+
 ## V10 "Light reveals colour" (2026-12-16, branch `redesign/homepage-v10`, local only, from V9)
 **Not approved by the client.** The concept plays on المنار as a lighthouse: light moves across a dark stage, and wherever it lands, colour appears.
 Design: `docs/superpowers/specs/2026-12-16-homepage-v10-light-design.md`. Plan: `docs/superpowers/plans/2026-12-16-homepage-v10-light.md`.

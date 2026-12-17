@@ -4,7 +4,7 @@ import { asLocale } from "@/i18n/server";
 import { ui } from "@/content/ui";
 import { v10 } from "@/content/v10";
 import { messages, whatsappUrl } from "@/lib/whatsapp";
-import { HomeCatalog } from "@/components/catalog/HomeCatalog";
+import { CollectionShowcase } from "@/components/collection/CollectionShowcase";
 import { LocationCard } from "@/components/home/LocationCard";
 import { WaIcon } from "@/components/WhatsAppFloat";
 import { Hero, Words } from "@/components/v10/Hero";
@@ -12,7 +12,6 @@ import { Pour } from "@/components/v10/Pour";
 import { LightWall } from "@/components/v10/LightWall";
 import { Motion } from "@/components/v10/Motion";
 import { PointerLight } from "@/components/v10/PointerLight";
-import { getCategories, getProducts, showFixtures } from "@/data/repository";
 import "./home.css";
 import "@/components/v10/v10.css";
 
@@ -122,7 +121,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
             <h2 id="shop-title" className="shop__title v-h2">{v10.products.title[l]}</h2>
             <p className="shop__line">{v10.products.line[l]}</p>
           </header>
-          <HomeCatalog locale={l} products={getProducts()} categories={getCategories()} samples={showFixtures} />
+          <CollectionShowcase locale={l} />
         </div>
       </section>
 

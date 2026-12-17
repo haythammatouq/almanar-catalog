@@ -1,0 +1,141 @@
+import raw from "./catalog.json";
+import type { Locale } from "@/i18n/config";
+import { asset } from "@/lib/asset";
+
+/**
+ * The client's product collection (bundle "Catalog 34 V2", imported by scripts/import-catalog.mjs).
+ * 21 products · 34 packs · 7 categories · 6 brands. catalog.json is the single source of truth; this
+ * module only adds typed accessors and display helpers. Internal size estimates were stripped on import.
+ */
+export type L10n = { ar: string; en: string };
+export type Box = { x: number; y: number; w: number; h: number };
+export type Pack = {
+  id: string;
+  assetId: number;
+  filename: string;
+  image: string;
+  visualSize: string;
+  packaging: string;
+  quantity: number | null;
+  unit: string | null;
+  quantityStatus: "confirmed_original_label" | "needs_supplier_confirmation" | string;
+  displayLabel: L10n;
+  box: Box;
+};
+export type CollectionProduct = {
+  id: string;
+  slug: string;
+  brand: string;
+  categoryId: string;
+  categoryIds: string[];
+  familyId?: string;
+  name: L10n;
+  description: L10n;
+  howToUse: { ar: string[]; en: string[] };
+  finish?: string | null;
+  labelCode?: string | null;
+  defaultVariantId: string;
+  variants: Pack[];
+};
+export type CollectionCategory = { id: string; name: L10n; sortOrder: number };
+
+const data = raw as unknown as {
+  contentNotice: L10n;
+  categories: CollectionCategory[];
+  brands: string[];
+  products: CollectionProduct[];
+};
+
+export const contentNotice = data.contentNotice;
+export const categories = data.categories;
+export const products = data.products;
+
+/** Brands, largest range first (then by name), each with a URL-safe id. */
+export const brands = data.brands
+  .map((name) => ({ name, id: brandId(name), count: products.filter((p) => p.brand === name).length }))
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+
+export function brandId(name: string) {
+  return name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
+export const getCategory = (id: string) => categories.find((c) => c.id === id);
+export const packCount = products.reduce((n, p) => n + p.variants.length, 0);
+
+/** The selected pack, falling back to the product's default when the id is absent or unknown. */
+export function packOf(p: CollectionProduct, id?: string | null) {
+  return p.variants.find((v) => v.id === id) ?? p.variants.find((v) => v.id === p.defaultVariantId) ?? p.variants[0];
+}
+
+/** Packs ordered from the smallest to the largest, for size lineups. */
+export const packsBySize = (p: CollectionProduct) => [...p.variants].sort((a, b) => packScale(a) - packScale(b));
+
+export const isConfirmed = (v: Pack) => v.quantityStatus === "confirmed_original_label" && v.quantity != null && !!v.unit;
+
+/**
+ * Relative on-screen height of a pack (1 = a large drum). Confirmed quantities printed on the label
+ * order the tins; otherwise the packaging class from the catalog decides. This is a visual comparison of
+ * pack shapes only, never a stated capacity.
+ */
+export function packScale(v: Pack): number {
+  if (isConfirmed(v)) {
+    const q = v.unit === "mL" ? v.quantity! / 1000 : v.quantity!;
+    if (q <= 0.6) return 0.56;
+    if (q <= 1) return 0.64;
+    return v.unit === "kg" ? 0.84 : 0.8;
+  }
+  const tin = v.packaging.includes("metal");
+  switch (v.visualSize) {
+    case "small": return tin ? 0.62 : 0.66;
+    case "medium": return tin ? 0.8 : 0.82;
+    case "metal": return 0.8;
+    case "large-wide": return 0.94;
+    case "large-tall": return 1;
+    case "large": return tin ? 0.84 : 1;
+    default: return 0.8;
+  }
+}
+
+/** Size class used by the filter: small packs, gallons and tins, drums and large pails. */
+export type SizeClass = "small" | "medium" | "large";
+export const sizeClass = (v: Pack): SizeClass => {
+  const s = packScale(v);
+  return s < 0.7 ? "small" : s < 0.9 ? "medium" : "large";
+};
+
+/** The pack's label: the printed quantity when confirmed, otherwise the descriptive packaging option. */
+export function packLabel(v: Pack, l: Locale) {
+  if (isConfirmed(v)) {
+    const unit = { L: { ar: "لتر", en: "L" }, mL: { ar: "مل", en: "mL" }, kg: { ar: "كغم", en: "kg" } }[v.unit as "L" | "mL" | "kg"];
+    if (unit) return `${new Intl.NumberFormat(l === "ar" ? "ar-JO" : "en-US").format(v.quantity!)} ${unit[l]}`;
+  }
+  return v.displayLabel[l];
+}
+
+/** Image URLs for a pack: WebP copies for display, the untouched PNG as the master. */
+export function packImage(v: Pack) {
+  const base = v.filename.replace(/\.png$/, "");
+  return {
+    small: asset(`/media/products/w480/${base}.webp`),
+    large: asset(`/media/products/w1200/${base}.webp`),
+    master: asset(`/media/${v.image}`),
+  };
+}
+
+/** Text searched for a product, in both languages. */
+export function searchText(p: CollectionProduct) {
+  return [
+    p.name.ar, p.name.en, p.brand, p.description.ar, p.description.en, p.labelCode, p.finish,
+    ...p.categoryIds.flatMap((id) => { const c = getCategory(id); return c ? [c.name.ar, c.name.en] : []; }),
+    ...p.variants.flatMap((v) => [v.displayLabel.ar, v.displayLabel.en, isConfirmed(v) ? `${v.quantity} ${v.unit}` : ""]),
+  ].filter(Boolean).join(" ");
+}
+
+/** Other products of the same family first, then the same brand and primary category. */
+export function relatedTo(p: CollectionProduct, n = 4) {
+  const score = (x: CollectionProduct) =>
+    (p.familyId && x.familyId === p.familyId ? 4 : 0) + (x.categoryId === p.categoryId ? 2 : 0) + (x.brand === p.brand ? 1 : 0);
+  return products.filter((x) => x.id !== p.id).map((x) => [x, score(x)] as const).filter(([, s]) => s > 0)
+    .sort((a, b) => b[1] - a[1]).slice(0, n).map(([x]) => x);
+}

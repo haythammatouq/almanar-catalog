@@ -1,0 +1,1576 @@
+{
+ "schemaVersion": "2.0.0",
+ "contentNotice": {
+  "ar": "أوصاف أولية مبنية على ملصقات العبوات الأصلية وإرشادات عامة. لا تُغني عن نشرات المصنع. الأحجام التقديرية الداخلية ليست أحجاماً مؤكدة ولا تظهر للعميل.",
+  "en": "Draft descriptions based on original package labels and general practice. Not manufacturer technical instructions. Internal size estimates must not appear to customers."
+ },
+ "categories": [
+  {
+   "id": "interior-paints",
+   "name": {
+    "ar": "دهانات داخلية",
+    "en": "Interior Paints"
+   },
+   "sortOrder": 1
+  },
+  {
+   "id": "exterior-paints",
+   "name": {
+    "ar": "دهانات خارجية",
+    "en": "Exterior Paints"
+   },
+   "sortOrder": 2
+  },
+  {
+   "id": "decorative-materials",
+   "name": {
+    "ar": "مواد ديكورية",
+    "en": "Decorative Materials"
+   },
+   "sortOrder": 3
+  },
+  {
+   "id": "gloss-paints",
+   "name": {
+    "ar": "دهانات زيتية لامعة",
+    "en": "Gloss Oil Paints"
+   },
+   "sortOrder": 4
+  },
+  {
+   "id": "wall-preparation",
+   "name": {
+    "ar": "المعاجين وتجهيز الأسطح",
+    "en": "Fillers & Surface Preparation"
+   },
+   "sortOrder": 5
+  },
+  {
+   "id": "metal-primers",
+   "name": {
+    "ar": "أساسات المعادن",
+    "en": "Metal Primers"
+   },
+   "sortOrder": 6
+  },
+  {
+   "id": "waterproofing",
+   "name": {
+    "ar": "العزل ومقاومة الرطوبة",
+    "en": "Waterproofing & Moisture Protection"
+   },
+   "sortOrder": 7
+  }
+ ],
+ "brands": [
+  "Lakers",
+  "Luxses",
+  "OPTEMA PLAST",
+  "RT",
+  "SISAR",
+  "STEEL"
+ ],
+ "products": [
+  {
+   "id": "luxses-vinyl-matt-700",
+   "slug": "luxses-vinyl-matt-700",
+   "brand": "Luxses",
+   "categoryId": "interior-paints",
+   "categoryIds": [
+    "interior-paints",
+    "exterior-paints"
+   ],
+   "name": {
+    "ar": "لوكسس فينيل مات أبيض 700",
+    "en": "Luxses Vinyl Matt Emulsion – White 700"
+   },
+   "description": {
+    "ar": "دهان إملشن فينيل بلمسة مطفية، مخصص للجدران الداخلية والخارجية المناسبة حسب الملصق.",
+    "en": "Matt vinyl emulsion for suitable interior and exterior walls as marked on the packaging."
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف السطح واتركه يجف، وعالج العيوب بمادة متوافقة.",
+     "استخدم أساساً مناسباً عند الحاجة وحرّك الدهان حسب تعليمات العبوة.",
+     "طبّق بفرشاة أو رول مناسب إذا سمحت التعليمات، وانتظر الجفاف المحدد قبل الطبقة التالية."
+    ],
+    "en": [
+     "Clean and dry the substrate; repair defects using a compatible filler.",
+     "Use a compatible primer if required and stir according to the label.",
+     "Apply by an approved brush or roller and follow the specified recoat interval."
+    ]
+   },
+   "finish": "matt",
+   "labelCode": "White 700",
+   "defaultVariantId": "am-07",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-07",
+     "assetId": 7,
+     "filename": "07-Luxses-Vinyl-Matt-White-700-Metal.png",
+     "image": "products/07-Luxses-Vinyl-Matt-White-700-Metal.png",
+     "visualSize": "medium",
+     "packaging": "metal",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "وسط / جالون",
+      "en": "Medium / gallon"
+     },
+     "box": {
+      "x": 0.155,
+      "y": 0.077,
+      "w": 0.691,
+      "h": 0.854
+     }
+    },
+    {
+     "id": "am-22",
+     "assetId": 22,
+     "filename": "22-Luxses-Vinyl-Matt-White-700-Large.png",
+     "image": "products/22-Luxses-Vinyl-Matt-White-700-Large.png",
+     "visualSize": "large",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "كبير / درم",
+      "en": "Large / drum"
+     },
+     "box": {
+      "x": 0.125,
+      "y": 0.039,
+      "w": 0.746,
+      "h": 0.932
+     }
+    }
+   ]
+  },
+  {
+   "id": "luxses-vinyl-matt-washable",
+   "slug": "luxses-vinyl-matt-washable",
+   "brand": "Luxses",
+   "categoryId": "interior-paints",
+   "categoryIds": [
+    "interior-paints"
+   ],
+   "name": {
+    "ar": "لوكسس فينيل مات قابل للغسل",
+    "en": "Luxses Vinyl Matt Washable Emulsion"
+   },
+   "description": {
+    "ar": "دهان إملشن مائي مطفي مع إشارة إلى قابلية الغسل على الملصق الأسود والأصفر.",
+    "en": "Matt water-based emulsion with washable designation on the black-and-yellow label."
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف السطح واتركه يجف، وعالج العيوب بمادة متوافقة.",
+     "استخدم أساساً مناسباً عند الحاجة وحرّك الدهان حسب تعليمات العبوة.",
+     "طبّق بفرشاة أو رول مناسب إذا سمحت التعليمات، وانتظر الجفاف المحدد قبل الطبقة التالية."
+    ],
+    "en": [
+     "Clean and dry the substrate; repair defects using a compatible filler.",
+     "Use a compatible primer if required and stir according to the label.",
+     "Apply by an approved brush or roller and follow the specified recoat interval."
+    ]
+   },
+   "finish": "matt",
+   "labelCode": null,
+   "defaultVariantId": "am-08",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "provisional_interior_listing_confirm_substrate_and_scope",
+   "variants": [
+    {
+     "id": "am-08",
+     "assetId": 8,
+     "filename": "08-Luxses-Vinyl-Matt-Washable-Metal.png",
+     "image": "products/08-Luxses-Vinyl-Matt-Washable-Metal.png",
+     "visualSize": "medium",
+     "packaging": "metal",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "وسط / جالون",
+      "en": "Medium / gallon"
+     },
+     "box": {
+      "x": 0.127,
+      "y": 0.061,
+      "w": 0.744,
+      "h": 0.887
+     }
+    }
+   ]
+  },
+  {
+   "id": "luxses-vinyl-eggshell",
+   "slug": "luxses-vinyl-eggshell",
+   "brand": "Luxses",
+   "categoryId": "interior-paints",
+   "categoryIds": [
+    "interior-paints"
+   ],
+   "familyId": "luxses-eggshell-range",
+   "name": {
+    "ar": "لوكسس فينيل إيغشل 700",
+    "en": "Luxses Vinyl Eggshell 700"
+   },
+   "description": {
+    "ar": "دهان فينيل بتشطيب إيغشل، بلمعة هادئة بين المطفي واللامع.",
+    "en": "Vinyl eggshell paint with a subtle sheen between matt and gloss."
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف السطح واتركه يجف، وعالج العيوب بمادة متوافقة.",
+     "استخدم أساساً مناسباً عند الحاجة وحرّك الدهان حسب تعليمات العبوة.",
+     "طبّق بفرشاة أو رول مناسب إذا سمحت التعليمات، وانتظر الجفاف المحدد قبل الطبقة التالية."
+    ],
+    "en": [
+     "Clean and dry the substrate; repair defects using a compatible filler.",
+     "Use a compatible primer if required and stir according to the label.",
+     "Apply by an approved brush or roller and follow the specified recoat interval."
+    ]
+   },
+   "finish": "eggshell",
+   "labelCode": "700",
+   "defaultVariantId": "am-13",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "provisional_interior_listing_confirm_substrate_and_scope",
+   "variants": [
+    {
+     "id": "am-13",
+     "assetId": 13,
+     "filename": "13-Luxses-Vinyl-Eggshell-Metal.png",
+     "image": "products/13-Luxses-Vinyl-Eggshell-Metal.png",
+     "visualSize": "medium",
+     "packaging": "metal",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "وسط / جالون",
+      "en": "Medium / gallon"
+     },
+     "box": {
+      "x": 0.132,
+      "y": 0.061,
+      "w": 0.736,
+      "h": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "id": "luxses-vinyl-silk",
+   "slug": "luxses-vinyl-silk",
+   "brand": "Luxses",
+   "categoryId": "interior-paints",
+   "categoryIds": [
+    "interior-paints",
+    "exterior-paints"
+   ],
+   "name": {
+    "ar": "لوكسس فينيل سيلك",
+    "en": "Luxses Vinyl Silk"
+   },
+   "description": {
+    "ar": "دهان إملشن فينيل بلمسة حريرية للأعمال الداخلية والخارجية المناسبة وفق الملصق.",
+    "en": "Vinyl emulsion with a silk sheen for suitable interior and exterior surfaces as labeled."
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف السطح واتركه يجف، وعالج العيوب بمادة متوافقة.",
+     "استخدم أساساً مناسباً عند الحاجة وحرّك الدهان حسب تعليمات العبوة.",
+     "طبّق بفرشاة أو رول مناسب إذا سمحت التعليمات، وانتظر الجفاف المحدد قبل الطبقة التالية."
+    ],
+    "en": [
+     "Clean and dry the substrate; repair defects using a compatible filler.",
+     "Use a compatible primer if required and stir according to the label.",
+     "Apply by an approved brush or roller and follow the specified recoat interval."
+    ]
+   },
+   "finish": "silk",
+   "labelCode": null,
+   "defaultVariantId": "am-20",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-20",
+     "assetId": 20,
+     "filename": "20-Luxses-Vinyl-Silk-Large.png",
+     "image": "products/20-Luxses-Vinyl-Silk-Large.png",
+     "visualSize": "large",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "كبير / درم",
+      "en": "Large / drum"
+     },
+     "box": {
+      "x": 0.106,
+      "y": 0.037,
+      "w": 0.771,
+      "h": 0.943
+     }
+    }
+   ]
+  },
+  {
+   "id": "rt-emulsion-700",
+   "slug": "rt-emulsion-700",
+   "brand": "RT",
+   "categoryId": "interior-paints",
+   "categoryIds": [
+    "interior-paints"
+   ],
+   "name": {
+    "ar": "آر تي إملشن أبيض 700",
+    "en": "RT Emulsion – White 700"
+   },
+   "description": {
+    "ar": "دهان إملشن أساسه الماء للجدران والأسقف الداخلية حسب الملصق، بدرجة الأبيض 700.",
+    "en": "Water-based emulsion for interior walls and ceilings, labeled White 700."
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف السطح واتركه يجف، وعالج العيوب بمادة متوافقة.",
+     "استخدم أساساً مناسباً عند الحاجة وحرّك الدهان حسب تعليمات العبوة.",
+     "طبّق بفرشاة أو رول مناسب إذا سمحت التعليمات، وانتظر الجفاف المحدد قبل الطبقة التالية."
+    ],
+    "en": [
+     "Clean and dry the substrate; repair defects using a compatible filler.",
+     "Use a compatible primer if required and stir according to the label.",
+     "Apply by an approved brush or roller and follow the specified recoat interval."
+    ]
+   },
+   "finish": null,
+   "labelCode": "White 700",
+   "defaultVariantId": "am-33",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-33",
+     "assetId": 33,
+     "filename": "33-RT-Emulsion-Metal.png",
+     "image": "products/33-RT-Emulsion-Metal.png",
+     "visualSize": "medium",
+     "packaging": "metal",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "وسط / جالون",
+      "en": "Medium / gallon"
+     },
+     "box": {
+      "x": 0.107,
+      "y": 0.033,
+      "w": 0.782,
+      "h": 0.936
+     }
+    },
+    {
+     "id": "am-24",
+     "assetId": 24,
+     "filename": "24-RT-Emulsion-White-700-Large.png",
+     "image": "products/24-RT-Emulsion-White-700-Large.png",
+     "visualSize": "large",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "كبير / درم",
+      "en": "Large / drum"
+     },
+     "box": {
+      "x": 0.114,
+      "y": 0.062,
+      "w": 0.772,
+      "h": 0.883
+     }
+    }
+   ]
+  },
+  {
+   "id": "rt-vinyl-silk-700",
+   "slug": "rt-vinyl-silk-700",
+   "brand": "RT",
+   "categoryId": "interior-paints",
+   "categoryIds": [
+    "interior-paints",
+    "exterior-paints"
+   ],
+   "name": {
+    "ar": "آر تي فينيل سيلك أبيض 700",
+    "en": "RT Vinyl Silk – White 700"
+   },
+   "description": {
+    "ar": "دهان فينيل سيلك مائي بلمسة حريرية، للداخل والخارج وفق الملصق.",
+    "en": "Water-based vinyl silk paint with a silk sheen, marked for interior/exterior use."
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف السطح واتركه يجف، وعالج العيوب بمادة متوافقة.",
+     "استخدم أساساً مناسباً عند الحاجة وحرّك الدهان حسب تعليمات العبوة.",
+     "طبّق بفرشاة أو رول مناسب إذا سمحت التعليمات، وانتظر الجفاف المحدد قبل الطبقة التالية."
+    ],
+    "en": [
+     "Clean and dry the substrate; repair defects using a compatible filler.",
+     "Use a compatible primer if required and stir according to the label.",
+     "Apply by an approved brush or roller and follow the specified recoat interval."
+    ]
+   },
+   "finish": "silk",
+   "labelCode": "White 700",
+   "defaultVariantId": "am-25",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-25",
+     "assetId": 25,
+     "filename": "25-RT-Vinyl-Silk-Large.png",
+     "image": "products/25-RT-Vinyl-Silk-Large.png",
+     "visualSize": "large",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "كبير / درم",
+      "en": "Large / drum"
+     },
+     "box": {
+      "x": 0.116,
+      "y": 0.023,
+      "w": 0.77,
+      "h": 0.948
+     }
+    }
+   ]
+  },
+  {
+   "id": "luxses-eggshell",
+   "slug": "luxses-eggshell",
+   "brand": "Luxses",
+   "categoryId": "interior-paints",
+   "categoryIds": [
+    "interior-paints",
+    "exterior-paints"
+   ],
+   "familyId": "luxses-eggshell-range",
+   "name": {
+    "ar": "لوكسس إيغشل",
+    "en": "Luxses Eggshell"
+   },
+   "description": {
+    "ar": "دهان إيغشل بتشطيب منخفض اللمعان، للسطوح الداخلية والخارجية المناسبة حسب الملصق.",
+    "en": "Low-sheen eggshell paint marked for suitable interior and exterior surfaces."
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف السطح واتركه يجف، وعالج العيوب بمادة متوافقة.",
+     "استخدم أساساً مناسباً عند الحاجة وحرّك الدهان حسب تعليمات العبوة.",
+     "طبّق بفرشاة أو رول مناسب إذا سمحت التعليمات، وانتظر الجفاف المحدد قبل الطبقة التالية."
+    ],
+    "en": [
+     "Clean and dry the substrate; repair defects using a compatible filler.",
+     "Use a compatible primer if required and stir according to the label.",
+     "Apply by an approved brush or roller and follow the specified recoat interval."
+    ]
+   },
+   "finish": "eggshell",
+   "labelCode": null,
+   "defaultVariantId": "am-26",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-26",
+     "assetId": 26,
+     "filename": "26-Luxses-Eggshell-Large.png",
+     "image": "products/26-Luxses-Eggshell-Large.png",
+     "visualSize": "large",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "كبير / درم",
+      "en": "Large / drum"
+     },
+     "box": {
+      "x": 0.108,
+      "y": 0.053,
+      "w": 0.785,
+      "h": 0.912
+     }
+    }
+   ]
+  },
+  {
+   "id": "rt-eggshell-700",
+   "slug": "rt-eggshell-700",
+   "brand": "RT",
+   "categoryId": "interior-paints",
+   "categoryIds": [
+    "interior-paints",
+    "exterior-paints"
+   ],
+   "name": {
+    "ar": "آر تي إيغشل أبيض 700",
+    "en": "RT Eggshell – White 700"
+   },
+   "description": {
+    "ar": "دهان مائي بتشطيب إيغشل ناعم منخفض اللمعان، للاستعمال الداخلي والخارجي وفق الملصق.",
+    "en": "Water-based eggshell paint with a soft low sheen, marked interior/exterior."
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف السطح واتركه يجف، وعالج العيوب بمادة متوافقة.",
+     "استخدم أساساً مناسباً عند الحاجة وحرّك الدهان حسب تعليمات العبوة.",
+     "طبّق بفرشاة أو رول مناسب إذا سمحت التعليمات، وانتظر الجفاف المحدد قبل الطبقة التالية."
+    ],
+    "en": [
+     "Clean and dry the substrate; repair defects using a compatible filler.",
+     "Use a compatible primer if required and stir according to the label.",
+     "Apply by an approved brush or roller and follow the specified recoat interval."
+    ]
+   },
+   "finish": "eggshell",
+   "labelCode": "White 700",
+   "defaultVariantId": "am-27",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-27",
+     "assetId": 27,
+     "filename": "27-RT-Eggshell-Large.png",
+     "image": "products/27-RT-Eggshell-Large.png",
+     "visualSize": "large",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "كبير / درم",
+      "en": "Large / drum"
+     },
+     "box": {
+      "x": 0.088,
+      "y": 0.014,
+      "w": 0.825,
+      "h": 0.955
+     }
+    }
+   ]
+  },
+  {
+   "id": "sisar-vinyl-matt",
+   "slug": "sisar-vinyl-matt",
+   "brand": "SISAR",
+   "categoryId": "interior-paints",
+   "categoryIds": [
+    "interior-paints",
+    "exterior-paints"
+   ],
+   "name": {
+    "ar": "سيسار فينيل مات إملشن",
+    "en": "SISAR Vinyl Matt Emulsion"
+   },
+   "description": {
+    "ar": "دهان إملشن فينيل مطفي للداخل والخارج وفق الملصق، يحمل رمز 400–500.",
+    "en": "Matt vinyl emulsion marked for interior/exterior use with label code 400–500."
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف السطح واتركه يجف، وعالج العيوب بمادة متوافقة.",
+     "استخدم أساساً مناسباً عند الحاجة وحرّك الدهان حسب تعليمات العبوة.",
+     "طبّق بفرشاة أو رول مناسب إذا سمحت التعليمات، وانتظر الجفاف المحدد قبل الطبقة التالية."
+    ],
+    "en": [
+     "Clean and dry the substrate; repair defects using a compatible filler.",
+     "Use a compatible primer if required and stir according to the label.",
+     "Apply by an approved brush or roller and follow the specified recoat interval."
+    ]
+   },
+   "finish": "matt",
+   "labelCode": "400–500",
+   "defaultVariantId": "am-32",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-32",
+     "assetId": 32,
+     "filename": "32-Sisar-Vinyl-Matt-Metal.png",
+     "image": "products/32-Sisar-Vinyl-Matt-Metal.png",
+     "visualSize": "medium",
+     "packaging": "metal",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "وسط / جالون",
+      "en": "Medium / gallon"
+     },
+     "box": {
+      "x": 0.12,
+      "y": 0.069,
+      "w": 0.761,
+      "h": 0.883
+     }
+    },
+    {
+     "id": "am-29",
+     "assetId": 29,
+     "filename": "29-Sisar-Vinyl-Matt-Large.png",
+     "image": "products/29-Sisar-Vinyl-Matt-Large.png",
+     "visualSize": "large",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "كبير / درم",
+      "en": "Large / drum"
+     },
+     "box": {
+      "x": 0.1,
+      "y": 0.018,
+      "w": 0.8,
+      "h": 0.967
+     }
+    }
+   ]
+  },
+  {
+   "id": "lakers-vinyl-matt-700",
+   "slug": "lakers-vinyl-matt-700",
+   "brand": "Lakers",
+   "categoryId": "interior-paints",
+   "categoryIds": [
+    "interior-paints",
+    "exterior-paints"
+   ],
+   "name": {
+    "ar": "ليكرز فينيل مات أبيض 700",
+    "en": "Lakers Vinyl Matt – White 700"
+   },
+   "description": {
+    "ar": "دهان فينيل مات مطفي للداخل والخارج حسب الملصق، بدرجة الأبيض 700.",
+    "en": "Matt vinyl paint marked for interior/exterior use, White 700."
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف السطح واتركه يجف، وعالج العيوب بمادة متوافقة.",
+     "استخدم أساساً مناسباً عند الحاجة وحرّك الدهان حسب تعليمات العبوة.",
+     "طبّق بفرشاة أو رول مناسب إذا سمحت التعليمات، وانتظر الجفاف المحدد قبل الطبقة التالية."
+    ],
+    "en": [
+     "Clean and dry the substrate; repair defects using a compatible filler.",
+     "Use a compatible primer if required and stir according to the label.",
+     "Apply by an approved brush or roller and follow the specified recoat interval."
+    ]
+   },
+   "finish": "matt",
+   "labelCode": "White 700",
+   "defaultVariantId": "am-30",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-30",
+     "assetId": 30,
+     "filename": "30-Lakers-Vinyl-Matt-Large.png",
+     "image": "products/30-Lakers-Vinyl-Matt-Large.png",
+     "visualSize": "large",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "كبير / درم",
+      "en": "Large / drum"
+     },
+     "box": {
+      "x": 0.093,
+      "y": 0.035,
+      "w": 0.815,
+      "h": 0.939
+     }
+    }
+   ]
+  },
+  {
+   "id": "steel-vinyl-matt",
+   "slug": "steel-vinyl-matt",
+   "brand": "STEEL",
+   "categoryId": "interior-paints",
+   "categoryIds": [
+    "interior-paints"
+   ],
+   "name": {
+    "ar": "ستيل فينيل مات إملشن",
+    "en": "STEEL Vinyl Matt Emulsion"
+   },
+   "description": {
+    "ar": "دهان إملشن فينيل بتشطيب مطفي للأعمال المناسبة في الجدران، وفق تعليمات المنتج.",
+    "en": "Matt vinyl emulsion for suitable wall surfaces according to product directions."
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف السطح واتركه يجف، وعالج العيوب بمادة متوافقة.",
+     "استخدم أساساً مناسباً عند الحاجة وحرّك الدهان حسب تعليمات العبوة.",
+     "طبّق بفرشاة أو رول مناسب إذا سمحت التعليمات، وانتظر الجفاف المحدد قبل الطبقة التالية."
+    ],
+    "en": [
+     "Clean and dry the substrate; repair defects using a compatible filler.",
+     "Use a compatible primer if required and stir according to the label.",
+     "Apply by an approved brush or roller and follow the specified recoat interval."
+    ]
+   },
+   "finish": "matt",
+   "labelCode": null,
+   "defaultVariantId": "am-31",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "provisional_interior_listing_confirm_substrate_and_scope",
+   "variants": [
+    {
+     "id": "am-31",
+     "assetId": 31,
+     "filename": "31-Steel-Vinyl-Matt-Large.png",
+     "image": "products/31-Steel-Vinyl-Matt-Large.png",
+     "visualSize": "large",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "كبير / درم",
+      "en": "Large / drum"
+     },
+     "box": {
+      "x": 0.094,
+      "y": 0.031,
+      "w": 0.813,
+      "h": 0.948
+     }
+    }
+   ]
+  },
+  {
+   "id": "optema-plast-acrylic",
+   "slug": "optema-plast-acrylic",
+   "brand": "OPTEMA PLAST",
+   "categoryId": "interior-paints",
+   "categoryIds": [
+    "interior-paints",
+    "exterior-paints"
+   ],
+   "name": {
+    "ar": "أوبتيما بلاست إملشن أكريليك أبيض 700",
+    "en": "OPTEMA PLAST Acrylic Emulsion – White 700"
+   },
+   "description": {
+    "ar": "دهان إملشن أكريليك للداخل والخارج وفق الملصق، بدرجة الأبيض 700.",
+    "en": "Acrylic emulsion marked for interior and exterior use, White 700."
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف السطح واتركه يجف، وعالج العيوب بمادة متوافقة.",
+     "استخدم أساساً مناسباً عند الحاجة وحرّك الدهان حسب تعليمات العبوة.",
+     "طبّق بفرشاة أو رول مناسب إذا سمحت التعليمات، وانتظر الجفاف المحدد قبل الطبقة التالية."
+    ],
+    "en": [
+     "Clean and dry the substrate; repair defects using a compatible filler.",
+     "Use a compatible primer if required and stir according to the label.",
+     "Apply by an approved brush or roller and follow the specified recoat interval."
+    ]
+   },
+   "finish": null,
+   "labelCode": "White 700",
+   "defaultVariantId": "am-34",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-34",
+     "assetId": 34,
+     "filename": "34-Optema-Plast.png",
+     "image": "products/34-Optema-Plast.png",
+     "visualSize": "large",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "كبير / درم",
+      "en": "Large / drum"
+     },
+     "box": {
+      "x": 0.081,
+      "y": 0.036,
+      "w": 0.837,
+      "h": 0.946
+     }
+    }
+   ]
+  },
+  {
+   "id": "luxses-super-bond-2000",
+   "slug": "luxses-super-bond-2000",
+   "brand": "Luxses",
+   "categoryId": "decorative-materials",
+   "categoryIds": [
+    "decorative-materials"
+   ],
+   "subcategory": {
+    "ar": "مواد تشطيب وتجميل الحجر",
+    "en": "Stone enhancement materials"
+   },
+   "name": {
+    "ar": "لوكسس سوبر بوند 2000",
+    "en": "Luxses Super Bond 2000"
+   },
+   "description": {
+    "ar": "مادة ربط من سلسلة سوبر بوند 2000. يشير الملصق إلى استخدامها في تجميل الحجر؛ التطبيق والأسطح المتوافقة يحتاجان تأكيد المصنع.",
+    "en": "Super Bond 2000 bonding product; the label refers to stone enhancement. Confirm application and compatible substrates with the supplier."
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف السطح وجهّزه وفق نوع الاستخدام.",
+     "تحقق من المادة المراد لصقها أو الخلطة مع الشركة.",
+     "اتبع طريقة التطبيق ونسبة الخلط وزمن المعالجة المحددة في النشرة دون تخمين."
+    ],
+    "en": [
+     "Clean and prepare the surface for the intended use.",
+     "Confirm substrate or mix compatibility with the supplier.",
+     "Follow the manufacturer’s application method, mixing ratio, and curing instructions."
+    ]
+   },
+   "finish": null,
+   "labelCode": null,
+   "defaultVariantId": "am-09",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "provisional_stone_enhancement_confirm_application",
+   "variants": [
+    {
+     "id": "am-09",
+     "assetId": 9,
+     "filename": "09-Luxses-Super-Bond-2000.png",
+     "image": "products/09-Luxses-Super-Bond-2000.png",
+     "visualSize": "medium",
+     "packaging": "metal",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "وسط / جالون",
+      "en": "Medium / gallon"
+     },
+     "box": {
+      "x": 0.163,
+      "y": 0.071,
+      "w": 0.675,
+      "h": 0.871
+     }
+    }
+   ]
+  },
+  {
+   "id": "luxses-super-paint-gloss",
+   "slug": "luxses-super-paint-gloss",
+   "brand": "Luxses",
+   "categoryId": "gloss-paints",
+   "categoryIds": [
+    "gloss-paints",
+    "interior-paints",
+    "exterior-paints"
+   ],
+   "name": {
+    "ar": "لوكسس سوبر بينت زيتي لامع",
+    "en": "Luxses Super Paint – Gloss Finish"
+   },
+   "description": {
+    "ar": "دهان زيتي بتشطيب لامع للاستخدام الداخلي والخارجي على الأسطح التي يوافق عليها المصنع.",
+    "en": "Gloss oil paint for approved interior and exterior substrates."
+   },
+   "howToUse": {
+    "ar": [
+     "جهّز السطح ونظّفه واستخدم أساساً متوافقاً عند الحاجة.",
+     "طبّق الدهان بالأداة المعتمدة مع تهوية جيدة.",
+     "اتبع تعليمات التخفيف والجفاف وإعادة الطلاء وأبعد مصادر الاشتعال."
+    ],
+    "en": [
+     "Prepare and clean the surface; use a compatible primer if required.",
+     "Apply with an approved tool and adequate ventilation.",
+     "Observe the label’s thinning, drying and recoat instructions and keep ignition sources away."
+    ]
+   },
+   "finish": "gloss",
+   "labelCode": null,
+   "defaultVariantId": "am-14",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-14",
+     "assetId": 14,
+     "filename": "14-Luxses-Super-Paint-Gloss-Small.png",
+     "image": "products/14-Luxses-Super-Paint-Gloss-Small.png",
+     "visualSize": "small",
+     "packaging": "metal",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "صغير",
+      "en": "Small"
+     },
+     "box": {
+      "x": 0.172,
+      "y": 0.078,
+      "w": 0.654,
+      "h": 0.876
+     }
+    },
+    {
+     "id": "am-11",
+     "assetId": 11,
+     "filename": "11-Luxses-Super-Paint-Gloss-Medium.png",
+     "image": "products/11-Luxses-Super-Paint-Gloss-Medium.png",
+     "visualSize": "medium",
+     "packaging": "metal",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "عبوة وسط",
+      "en": "Medium can"
+     },
+     "box": {
+      "x": 0.152,
+      "y": 0.077,
+      "w": 0.696,
+      "h": 0.864
+     }
+    },
+    {
+     "id": "am-10",
+     "assetId": 10,
+     "filename": "10-Luxses-Super-Paint-Gloss-Large.png",
+     "image": "products/10-Luxses-Super-Paint-Gloss-Large.png",
+     "visualSize": "large",
+     "packaging": "metal",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "عبوة كبيرة ضمن هذه المجموعة",
+      "en": "Large can in this family"
+     },
+     "box": {
+      "x": 0.131,
+      "y": 0.1,
+      "w": 0.738,
+      "h": 0.812
+     }
+    }
+   ]
+  },
+  {
+   "id": "luxses-wall-putty",
+   "slug": "luxses-wall-putty",
+   "brand": "Luxses",
+   "categoryId": "wall-preparation",
+   "categoryIds": [
+    "wall-preparation"
+   ],
+   "name": {
+    "ar": "لوكسس معجون الجدران",
+    "en": "Luxses Wall Putty"
+   },
+   "description": {
+    "ar": "معجون لملء العيوب السطحية وتنعيم الجدران قبل الدهان؛ الملصق يشير لإصلاحات داخلية واستعمال داخلي/خارجي.",
+    "en": "Wall filler for minor surface defects and smoothing prior to painting; the label mentions interior repairs and interior/exterior use."
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف السطح وأصلح الأجزاء المفككة.",
+     "وزّع المعجون بسكين معجون على العيوب السطحية وفق السماكة المسموحة.",
+     "اتركه يجف ثم صنفره إن سمحت التعليمات وأزل الغبار قبل الأساس."
+    ],
+    "en": [
+     "Clean the surface and repair loose areas.",
+     "Spread the filler with a putty knife to the allowed thickness.",
+     "Allow to dry, sand if permitted, and remove dust before priming."
+    ]
+   },
+   "finish": null,
+   "labelCode": null,
+   "defaultVariantId": "am-04",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-04",
+     "assetId": 4,
+     "filename": "04-Luxses-Wall-Putty-Small.png",
+     "image": "products/04-Luxses-Wall-Putty-Small.png",
+     "visualSize": "small",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "صغير",
+      "en": "Small"
+     },
+     "box": {
+      "x": 0.142,
+      "y": 0.125,
+      "w": 0.716,
+      "h": 0.738
+     }
+    },
+    {
+     "id": "am-12",
+     "assetId": 12,
+     "filename": "12-Luxses-Wall-Putty-Medium.png",
+     "image": "products/12-Luxses-Wall-Putty-Medium.png",
+     "visualSize": "medium",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "وسط / جالون",
+      "en": "Medium / gallon"
+     },
+     "box": {
+      "x": 0.076,
+      "y": 0.128,
+      "w": 0.847,
+      "h": 0.791
+     }
+    }
+   ]
+  },
+  {
+   "id": "luxses-bond",
+   "slug": "luxses-bond",
+   "brand": "Luxses",
+   "categoryId": "wall-preparation",
+   "categoryIds": [
+    "wall-preparation",
+    "waterproofing"
+   ],
+   "subcategory": {
+    "ar": "مواد مساعدة لتجهيز الأسطح",
+    "en": "Surface preparation auxiliaries"
+   },
+   "name": {
+    "ar": "لوكسس بوند",
+    "en": "Luxses Bond"
+   },
+   "description": {
+    "ar": "مادة ربط ولاصق ومانع تسرب وإضافة للخرسانة بحسب الملصق، للاستخدام وفق النظام المعتمد من المصنع.",
+    "en": "Adhesive, sealant and concrete additive according to the label; use within the manufacturer-approved system."
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف السطح وجهّزه وفق نوع الاستخدام.",
+     "تحقق من المادة المراد لصقها أو الخلطة مع الشركة.",
+     "اتبع طريقة التطبيق ونسبة الخلط وزمن المعالجة المحددة في النشرة دون تخمين."
+    ],
+    "en": [
+     "Clean and prepare the surface for the intended use.",
+     "Confirm substrate or mix compatibility with the supplier.",
+     "Follow the manufacturer’s application method, mixing ratio, and curing instructions."
+    ]
+   },
+   "finish": null,
+   "labelCode": null,
+   "defaultVariantId": "am-06",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_label_adhesive_sealant_concrete_additive",
+   "variants": [
+    {
+     "id": "am-06",
+     "assetId": 6,
+     "filename": "06-Luxses-Bond.png",
+     "image": "products/06-Luxses-Bond.png",
+     "visualSize": "medium",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "وسط / جالون",
+      "en": "Medium / gallon"
+     },
+     "box": {
+      "x": 0.126,
+      "y": 0.101,
+      "w": 0.746,
+      "h": 0.823
+     }
+    }
+   ]
+  },
+  {
+   "id": "luxses-linseed-oil",
+   "slug": "luxses-linseed-oil",
+   "brand": "Luxses",
+   "categoryId": "wall-preparation",
+   "categoryIds": [
+    "wall-preparation"
+   ],
+   "familyId": "luxses-linseed-range",
+   "subcategory": {
+    "ar": "مواد مساعدة للدهان والتشطيب",
+    "en": "Painting & finishing auxiliaries"
+   },
+   "name": {
+    "ar": "لوكسس زيت الكتان مزدوج الغلي",
+    "en": "Luxses Double Boiled Linseed Oil"
+   },
+   "description": {
+    "ar": "زيت كتان مزدوج الغلي للاستعمالات الفنية المتوافقة في التشطيب وفق تعليمات المصنع.",
+    "en": "Double-boiled linseed oil for compatible finishing applications following manufacturer guidance."
+   },
+   "howToUse": {
+    "ar": [
+     "تأكد من أن الخشب أو المادة المراد معالجتها مناسبة للزيت.",
+     "اتبع تعليمات العبوة بخصوص التطبيق والكمية والتجفيف؛ لا تضف مذيباً دون موافقة الشركة.",
+     "لا تترك خرق الزيت متكدسة؛ اتبع نشرة السلامة وتعليمات التخلص من المخلفات الزيتية لتفادي الاشتعال الذاتي."
+    ],
+    "en": [
+     "Confirm the intended wood or material is suitable for the oil.",
+     "Follow the label for application, amount and drying; do not add solvent without manufacturer approval.",
+     "Do not leave oily rags piled together; follow the SDS and safe oily-waste disposal instructions to prevent spontaneous ignition."
+    ]
+   },
+   "finish": null,
+   "labelCode": null,
+   "defaultVariantId": "am-16",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "provisional_finishing_auxiliary_not_wall_filler",
+   "variants": [
+    {
+     "id": "am-16",
+     "assetId": 16,
+     "filename": "16-Luxses-Linseed-Oil-Small.png",
+     "image": "products/16-Luxses-Linseed-Oil-Small.png",
+     "visualSize": "small",
+     "packaging": "metal",
+     "quantity": 830,
+     "unit": "mL",
+     "quantityStatus": "confirmed_original_label",
+     "displayLabel": {
+      "ar": "830 مل",
+      "en": "830 mL"
+     },
+     "box": {
+      "x": 0.155,
+      "y": 0.053,
+      "w": 0.689,
+      "h": 0.902
+     }
+    }
+   ]
+  },
+  {
+   "id": "luxses-linseed-oil-reduced",
+   "slug": "luxses-linseed-oil-reduced",
+   "brand": "Luxses",
+   "categoryId": "wall-preparation",
+   "categoryIds": [
+    "wall-preparation"
+   ],
+   "familyId": "luxses-linseed-range",
+   "subcategory": {
+    "ar": "مواد مساعدة للدهان والتشطيب",
+    "en": "Painting & finishing auxiliaries"
+   },
+   "name": {
+    "ar": "لوكسس زيت الكتان مزدوج الغلي – 40% Reduced",
+    "en": "Luxses Double Boiled Linseed Oil – 40% Reduced"
+   },
+   "description": {
+    "ar": "زيت كتان مزدوج الغلي يحمل عبارة 40% Reduced ووزن 3.6 كغم على العبوة الأصلية.",
+    "en": "Double-boiled linseed oil labeled 40% Reduced, with a net weight of 3.6 kg on the original package."
+   },
+   "howToUse": {
+    "ar": [
+     "تأكد من أن الخشب أو المادة المراد معالجتها مناسبة للزيت.",
+     "اتبع تعليمات العبوة بخصوص التطبيق والكمية والتجفيف؛ لا تضف مذيباً دون موافقة الشركة.",
+     "لا تترك خرق الزيت متكدسة؛ اتبع نشرة السلامة وتعليمات التخلص من المخلفات الزيتية لتفادي الاشتعال الذاتي."
+    ],
+    "en": [
+     "Confirm the intended wood or material is suitable for the oil.",
+     "Follow the label for application, amount and drying; do not add solvent without manufacturer approval.",
+     "Do not leave oily rags piled together; follow the SDS and safe oily-waste disposal instructions to prevent spontaneous ignition."
+    ]
+   },
+   "finish": null,
+   "labelCode": null,
+   "defaultVariantId": "am-17",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "provisional_finishing_auxiliary_not_wall_filler",
+   "variants": [
+    {
+     "id": "am-17",
+     "assetId": 17,
+     "filename": "17-Luxses-Linseed-Oil-Large.png",
+     "image": "products/17-Luxses-Linseed-Oil-Large.png",
+     "visualSize": "large",
+     "packaging": "rectangular_metal",
+     "quantity": 3.6,
+     "unit": "kg",
+     "quantityStatus": "confirmed_original_label",
+     "displayLabel": {
+      "ar": "3.6 كغم",
+      "en": "3.6 kg"
+     },
+     "box": {
+      "x": 0.199,
+      "y": 0.01,
+      "w": 0.602,
+      "h": 0.978
+     }
+    }
+   ]
+  },
+  {
+   "id": "rt-metal-primer",
+   "slug": "rt-metal-primer",
+   "brand": "RT",
+   "categoryId": "metal-primers",
+   "categoryIds": [
+    "metal-primers"
+   ],
+   "name": {
+    "ar": "آر تي أساس حديد مضاد للصدأ",
+    "en": "RT Metal Primer Anti Rust"
+   },
+   "description": {
+    "ar": "دهان أساس للحديد والمعادن المناسبة قبل الدهان النهائي، مصمم للمساعدة على مقاومة الصدأ ضمن نظام طلاء متوافق.",
+    "en": "Anti-rust primer for suitable ferrous metals before a compatible finishing coat."
+   },
+   "howToUse": {
+    "ar": [
+     "أزل الصدأ السائب والزيوت والغبار وجهّز المعدن حسب النشرة.",
+     "طبّق الأساس بالطريقة المحددة على المعدن المتوافق.",
+     "اتركه يجف ثم استخدم الدهان النهائي المتوافق."
+    ],
+    "en": [
+     "Remove loose rust, grease and dust; prepare the metal per datasheet.",
+     "Apply the primer by the specified method on compatible metal.",
+     "Allow to dry before applying a compatible topcoat."
+    ]
+   },
+   "finish": null,
+   "labelCode": null,
+   "defaultVariantId": "am-03",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-03",
+     "assetId": 3,
+     "filename": "03-RT-Metal-Primer-0.5L.png",
+     "image": "products/03-RT-Metal-Primer-0.5L.png",
+     "visualSize": "small",
+     "packaging": "metal",
+     "quantity": 0.5,
+     "unit": "L",
+     "quantityStatus": "confirmed_original_label",
+     "displayLabel": {
+      "ar": "0.5 لتر",
+      "en": "0.5 L"
+     },
+     "box": {
+      "x": 0.185,
+      "y": 0.101,
+      "w": 0.625,
+      "h": 0.832
+     }
+    },
+    {
+     "id": "am-02",
+     "assetId": 2,
+     "filename": "02-RT-Metal-Primer-0.9L.png",
+     "image": "products/02-RT-Metal-Primer-0.9L.png",
+     "visualSize": "small",
+     "packaging": "metal",
+     "quantity": 0.9,
+     "unit": "L",
+     "quantityStatus": "confirmed_original_label",
+     "displayLabel": {
+      "ar": "0.9 لتر",
+      "en": "0.9 L"
+     },
+     "box": {
+      "x": 0.169,
+      "y": 0.078,
+      "w": 0.66,
+      "h": 0.86
+     }
+    },
+    {
+     "id": "am-05",
+     "assetId": 5,
+     "filename": "05-RT-Metal-Primer-3.6L.png",
+     "image": "products/05-RT-Metal-Primer-3.6L.png",
+     "visualSize": "medium",
+     "packaging": "metal",
+     "quantity": 3.6,
+     "unit": "L",
+     "quantityStatus": "confirmed_original_label",
+     "displayLabel": {
+      "ar": "3.6 لتر",
+      "en": "3.6 L"
+     },
+     "box": {
+      "x": 0.14,
+      "y": 0.095,
+      "w": 0.719,
+      "h": 0.813
+     }
+    }
+   ]
+  },
+  {
+   "id": "luxses-hardware",
+   "slug": "luxses-hardware",
+   "brand": "Luxses",
+   "categoryId": "waterproofing",
+   "categoryIds": [
+    "waterproofing"
+   ],
+   "name": {
+    "ar": "لوكسس هاردوير – معجون إصلاح وعزل",
+    "en": "Luxses Hardware – Roof Repair & Sealant"
+   },
+   "description": {
+    "ar": "معجون إصلاح للأسطح من مجموعة Hardware، تشير العبوات إلى استخدامه لإغلاق مناطق التسرب وإصلاح الأسطح.",
+    "en": "Hardware roof-repair compound for sealing and patching compatible areas, as indicated by the packaging."
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف منطقة الإصلاح وأزل المواد المفككة.",
+     "تحقق من توافق السطح وظروف الرطوبة مع تعليمات الشركة.",
+     "طبّق بالأداة والسماكة المحددتين في النشرة واترك المادة حتى تتصلب."
+    ],
+    "en": [
+     "Clean the repair area and remove loose material.",
+     "Confirm substrate suitability and moisture conditions with the manufacturer.",
+     "Apply using the tool and thickness specified by the datasheet and allow to cure."
+    ]
+   },
+   "finish": null,
+   "labelCode": null,
+   "defaultVariantId": "am-01",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-01",
+     "assetId": 1,
+     "filename": "01-Luxses-Hardware-Small.png",
+     "image": "products/01-Luxses-Hardware-Small.png",
+     "visualSize": "small",
+     "packaging": "plastic_black_lid",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "عبوة صغيرة بلاستيكية",
+      "en": "Small plastic pack"
+     },
+     "box": {
+      "x": 0.156,
+      "y": 0.089,
+      "w": 0.687,
+      "h": 0.859
+     }
+    },
+    {
+     "id": "am-23",
+     "assetId": 23,
+     "filename": "23-Luxses-Hardware-Yellow.png",
+     "image": "products/23-Luxses-Hardware-Yellow.png",
+     "visualSize": "metal",
+     "packaging": "yellow_metal",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "عبوة معدنية صفراء",
+      "en": "Yellow metal can"
+     },
+     "box": {
+      "x": 0.089,
+      "y": 0.039,
+      "w": 0.782,
+      "h": 0.929
+     }
+    },
+    {
+     "id": "am-28",
+     "assetId": 28,
+     "filename": "28-Luxses-Hardware-White.png",
+     "image": "products/28-Luxses-Hardware-White.png",
+     "visualSize": "metal",
+     "packaging": "white_metal",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "عبوة معدنية بيضاء",
+      "en": "White metal can"
+     },
+     "box": {
+      "x": 0.081,
+      "y": 0.076,
+      "w": 0.795,
+      "h": 0.873
+     }
+    }
+   ]
+  },
+  {
+   "id": "luxses-polycoat",
+   "slug": "luxses-polycoat",
+   "brand": "Luxses",
+   "categoryId": "waterproofing",
+   "categoryIds": [
+    "waterproofing"
+   ],
+   "name": {
+    "ar": "لوكسس بوليكوت – عازل بيتوميني",
+    "en": "Luxses Polycoat – Cold Applied Bitumen Emulsion"
+   },
+   "description": {
+    "ar": "مستحلب بيتوميني للتطبيق البارد، مخصص للمساعدة في مقاومة الرطوبة ضمن نظام عزل ملائم بحسب الملصق.",
+    "en": "Cold-applied bitumen emulsion for moisture protection as part of a suitable waterproofing system."
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف منطقة الإصلاح وأزل المواد المفككة.",
+     "تحقق من توافق السطح وظروف الرطوبة مع تعليمات الشركة.",
+     "طبّق بالأداة والسماكة المحددتين في النشرة واترك المادة حتى تتصلب."
+    ],
+    "en": [
+     "Clean the repair area and remove loose material.",
+     "Confirm substrate suitability and moisture conditions with the manufacturer.",
+     "Apply using the tool and thickness specified by the datasheet and allow to cure."
+    ]
+   },
+   "finish": null,
+   "labelCode": null,
+   "defaultVariantId": "am-15",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-15",
+     "assetId": 15,
+     "filename": "15-Luxses-Polycoat-Small.png",
+     "image": "products/15-Luxses-Polycoat-Small.png",
+     "visualSize": "small",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "صغير",
+      "en": "Small"
+     },
+     "box": {
+      "x": 0.075,
+      "y": 0.053,
+      "w": 0.851,
+      "h": 0.921
+     }
+    },
+    {
+     "id": "am-18",
+     "assetId": 18,
+     "filename": "18-Luxses-Polycoat-Medium.png",
+     "image": "products/18-Luxses-Polycoat-Medium.png",
+     "visualSize": "medium",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "وسط / جالون",
+      "en": "Medium / gallon"
+     },
+     "box": {
+      "x": 0.031,
+      "y": 0.045,
+      "w": 0.935,
+      "h": 0.924
+     }
+    },
+    {
+     "id": "am-19",
+     "assetId": 19,
+     "filename": "19-Luxses-Polycoat-Large-Wide.png",
+     "image": "products/19-Luxses-Polycoat-Large-Wide.png",
+     "visualSize": "large-wide",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "كبير عريض",
+      "en": "Large wide"
+     },
+     "box": {
+      "x": 0.055,
+      "y": 0.061,
+      "w": 0.89,
+      "h": 0.899
+     }
+    },
+    {
+     "id": "am-21",
+     "assetId": 21,
+     "filename": "21-Luxses-Polycoat-Large-Tall.png",
+     "image": "products/21-Luxses-Polycoat-Large-Tall.png",
+     "visualSize": "large-tall",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "كبير طويل",
+      "en": "Large tall"
+     },
+     "box": {
+      "x": 0.12,
+      "y": 0.042,
+      "w": 0.759,
+      "h": 0.919
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -2,6 +2,12 @@
 
 In priority order. Read `CLAUDE.md` and `PROJECT_STATUS.md` first. Current work: V10 on branch `redesign/homepage-v10` (local only). V9 is backed up as tag `backup/v9-midnight` and its branch; V8 is on `redesign/homepage-v8-luxury`.
 
+## Product collection follow-ups (Catalog 34 V2)
+- Ask Al Manar for the official capacity of every SKU (litres or kg). Then set `quantity`, `unit`, `quantityStatus: "confirmed_original_label"` in `Reference_Assets/Catalog_34_V2/catalog.json` (keep variant ids and filenames) and rerun `node scripts/import-catalog.mjs`.
+- Confirm with the company: the interior/exterior listing of three products, Super Bond 2000 under Decorative Materials, whether Hardware's plastic/yellow/white packs are the same formula, Polycoat wide vs tall, and the TDS/SDS for every product.
+- Review the catalog with the client (`/ar/products`, `/en/products`). Publishing to GitHub Pages needs the client's go-ahead.
+- Optional cleanup: remove the unused `components/catalog/*` and the fixture repository once the client approves.
+
 ## V10 follow-ups
 - Client review of V10 (`npm run build && npx next start`, then open /ar and /en). Compare with V9 by checking out the tag `backup/v9-midnight`.
 - Assets that would lift V10 the most:
