@@ -3,7 +3,8 @@
 In priority order. Read `CLAUDE.md` and `PROJECT_STATUS.md` first. Current work: V10 on branch `redesign/homepage-v10` (local only). V9 is backed up as tag `backup/v9-midnight` and its branch; V8 is on `redesign/homepage-v8-luxury`.
 
 ## Catalog experience follow-ups
-- Show the client the 3D paint lab house (room guide) and the full light room. The lab's colours are site swatches, not an official range; when the client supplies one, the lab uses it through `palette.ts`.
+- Show the client the walk-in house (room guide, "Enter the house") and try it on real phones (iPhone and a mid-range Android): speed, memory and touch painting.
+- Show the client the full light room. The lab's colours are site swatches, not an official range; when the client supplies one, the lab uses it through `palette.ts`.
 - The lab maps each part to one category (roof → waterproofing, door → gloss paints and linseed oils, and so on, in `house/lab.ts`). Confirm with the client that these pairings and the step-by-step stages read right.
 - The room's Luxses stand and the agent card's flags are new (2026-12-17): show them to the client. The stand uses the Luxses wordmark from the pack photo, the same rights caveat as the pack artwork.
 - Rebuild the PDFs whenever the catalog data changes: `npm run build && npx next start -p 3100`, then `node scripts/build-catalog-pdf.mjs`.

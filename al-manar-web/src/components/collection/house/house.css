@@ -1,5 +1,5 @@
 /* The paint lab: a 3D house on a turntable beside its panel (stacked on phones). */
-.hl { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-6); align-items: start; }
+.hl { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 5fr); gap: var(--space-6); align-items: start; }
 .hl__stage {
   position: sticky; top: calc(var(--header-h, 64px) + 1rem); aspect-ratio: 4 / 3.3; border-radius: var(--radius); overflow: hidden;
   background:
@@ -13,7 +13,8 @@
   position: absolute; inset-inline: 0; margin: 0; text-align: center; font-size: var(--step--2); color: var(--c-muted); pointer-events: none;
 }
 .hl__loading { top: 50%; translate: 0 -50%; letter-spacing: 0.08em; }
-.hl__hint { bottom: 0.8rem; opacity: 0.8; }
+.hl__hint { top: 0.9rem; opacity: 0.85; color: #f6efe4; text-shadow: 0 1px 8px rgb(0 0 0 / 0.7); }
+.hl[data-part]:not([data-part="house"]) .hl__hint { display: none; }
 .hl[data-ready="true"] .hl__hint { animation: hl-fade 6s 2s forwards; }
 @keyframes hl-fade { to { opacity: 0.35; } }
 .hl__caption {
@@ -69,7 +70,24 @@
 .hl__links .rg__more { margin-top: 0; }
 .hl__note { margin: var(--space-5) 0 0; font-size: var(--step--2); color: var(--c-muted); line-height: 1.7; }
 
+/* the way in, and the hour */
+.hl__door { position: absolute; inset-inline-start: 1.3rem; bottom: 1.2rem; max-width: min(19rem, 60%); transition: opacity 0.4s; text-shadow: 0 1px 12px rgb(0 0 0 / 0.6); }
+.hl__door p { margin: 0 0 0.7rem; color: #fff; font-size: clamp(1.1rem, 1.7vw, 1.5rem); line-height: 1.45; font-weight: 600; }
+.hl__door[data-small="true"] p { display: none; }
+.hl__enter { padding: 0.8rem 1.7rem; border: 0; border-radius: 999px; cursor: pointer; font: inherit; font-weight: 700; background: linear-gradient(135deg, #F6CF86, #E9A23B 55%, #c98a2e); color: #17120d; box-shadow: 0 10px 34px rgb(0 0 0 / 0.45); transition: transform 0.25s var(--ease-out), box-shadow 0.25s; }
+.hl__enter:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgb(233 162 59 / 0.5); }
+.hl__time { position: absolute; inset-inline-end: 1.2rem; bottom: 1.35rem; display: grid; gap: 0.35rem; justify-items: center; padding: 0.5rem 0.9rem 0.6rem; border-radius: 16px; background: rgb(14 12 10 / 0.62); backdrop-filter: blur(10px); color: #f6efe4; font-size: 0.78rem; transition: opacity 0.4s; }
+.hl__time input { appearance: none; direction: ltr; width: clamp(110px, 14vw, 190px); height: 22px; margin: 0; background: none; cursor: pointer; }
+.hl__time input::-webkit-slider-runnable-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, #f0c98a, #8ec3ee 30%, #f08a45 56%, #4a3f7c 74%, #131a3a); }
+.hl__time input::-moz-range-track { height: 6px; border-radius: 9px; background: linear-gradient(90deg, #f0c98a, #8ec3ee 30%, #f08a45 56%, #4a3f7c 74%, #131a3a); }
+.hl__time input::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; margin-top: -6px; border-radius: 50%; border: 2px solid #fff; background: #ffcf6e; box-shadow: 0 0 14px rgb(255 206 120 / 0.8); }
+.hl__flash { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at 50% 50%, #ffe7bd, #ffd08a 40%, #15110d 130%); }
+.hl[data-entering="true"] .hl__flash { opacity: 1; transition: opacity 0.7s 2.25s; }
+.hl[data-entering="true"] :is(.hl__door, .hl__time, .hl__hint) { opacity: 0; pointer-events: none; animation: none; }
+
 @media (max-width: 899px) {
+  .hl__door { inset-inline-start: 0.8rem; bottom: 0.8rem; max-width: 46%; } .hl__enter { padding: 0.7rem 1.15rem; font-size: 0.92rem; }
+  .hl__time { inset-inline-end: 0.7rem; bottom: 0.75rem; padding-inline: 0.7rem; } .hl__time input { width: 104px; }
   .hl { grid-template-columns: 1fr; gap: var(--space-4); }
   .hl__stage { position: relative; top: 0; aspect-ratio: 1 / 1; }
   .hl__caption { inset-inline: 0.6rem; top: 0.6rem; font-size: var(--step--2); }
@@ -79,4 +97,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .hl__caption, .hl__body { animation: none; }
+  .hl[data-entering="true"] .hl__flash { transition: none; }
 }

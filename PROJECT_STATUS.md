@@ -1,5 +1,19 @@
 # Project Status: Al Manar International
 
+## House: arrows on the product row, optional smart painting (2026-12-18)
+- The product and colour-family rows have an arrow at each end whenever they hold more than they show (`Strip` in `walk/WalkIn.tsx`).
+- "الدهان الذكي / Smart painting" is a toggle in the tools, off by default. When on, a stroke stays on the surface it began on and runs along its edges; when off, painting is free as before (client request).
+- Tests: 80 passed, 3 skipped, 1 failed in the full run. The failure was the homepage product popup test (not touched by this work); it then passed 12 of 12 repeats. The page moved during the click; worth a look if it comes back.
+- Published to GitHub Pages at the client's request, together with the walk-in house.
+
+## Walk-in house: paint real rooms by hand (2026-12-18)
+- The room guide's villa is rebuilt in Blender with relief stone, shutters, pergola, garden, roof tanks and lit windows, with light baked in Cycles (`build_house_exterior.py`). It has a time slider (morning to night) and an "Enter the house" button: the front door opens and the visitor goes in.
+- Inside is a full-screen walk through a furnished hall, living room and bedroom (`components/collection/house/walk/`, `build_house_interior.py`). Sky, sun and lamp light are baked separately and mixed live, so a colour can be seen at any hour.
+- Painting: drag the roller, brush or putty knife on any wall, ceiling, door or the stone wall, or fill the whole surface. Paint shines while wet, then dries to the product's sheen. "Watch the steps" plays the product's own how-to text. Undo, before/after split, a list of what was painted with a WhatsApp link, and a photo export.
+- Colour: `house/tone.ts` replaces three's neutral tone map, which darkened deep colours. Sampled walls are close to their swatches but not identical, because the room's light still shades them.
+- Rebuild the light: run both Blender scripts (`-- --samples 192` and `256`), then `node production/blender/scripts/pack_house_light.mjs`. The raw `.npy` bakes are not in git.
+- Tests: 81 passed, 3 skipped (new: the walk-in house). Viewed in desktop Chrome at phone, tablet, landscape and desktop sizes; 60 fps on the development PC. Not tried on a real phone, Safari or Firefox.
+
 ## Sharp hero pails; paint lab above the catalog (2026-12-18)
 - Hero: the five Luxses pails are much sharper. The labels were rebuilt at 4096×1024 from the same pack photos (artwork unchanged, `make_luxses_labels.py`) and saved at webp q92. The scene renders at 1.5× the screen's pixels (2× on dense screens) and drops down by itself if a device can't hold 30 fps. The label is read from a sharper mip level with full anisotropy. Neutral tone mapping keeps the printed colours and contrast (ACES flattened them). Small print such as "Applied Bitumen Emulsion" and the Arabic lines is now readable at 1920×1080. 61 fps on the GTX 1650 Ti.
 - Homepage: the room guide (3D house) now sits between the warehouse and the search-and-filter catalog.

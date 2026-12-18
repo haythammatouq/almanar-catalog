@@ -1,26 +1,32 @@
 import * as THREE from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { paintTone } from "./tone";
+import { asset } from "@/lib/asset";
+import { createMix, disposeLight, lit, loadLight, loadModel, setTime, type Patch } from "./light";
+import * as TEX from "./tex";
+import { createTool, type ToolKind } from "./walk/tools";
 
 /**
- * The paint lab: a modern villa on a turntable, built from code (no downloaded models). In the overview it
- * spins slowly and turns under a drag; every paintable part is a "surface group" (one shared material) the
- * visitor can click. go(part) flies the camera to that part (it then rides with the house, and a drag orbits a
- * little); go(null) returns to the whole house.
+ * The villa on its plot: a Blender model with baked light (light.ts) that turns under a drag and goes from
+ * morning to night with one slider. Every paintable part is a "surface group" (one shared material) the
+ * visitor can tap. go(part) flies the camera there (it rides with the house, and a drag orbits a little);
+ * go(null) returns to the whole house; enter() opens the front door and flies in (WalkIn.tsx takes over).
  *
- * Every surface group draws two finishes, A (now) and B (next), and a sweep that lays B over A across the
- * group like a roller pass (house-space axis, a slightly wavy edge). A finish is a colour, roughness,
- * metalness, how much of the crack pattern shows and how much rust. sweep(part, finish, ms) animates it while a
- * tool (roller, brush or knife) rides the edge. All finishes are illustrative.
+ * Every group draws two finishes, A (now) and B (next), and a sweep that lays B over A along one axis like a
+ * roller pass. sweep(part, finish, ms) animates it while the tool rides the edge. All finishes are illustrative.
  * The render loop runs only while running(true) and the tab is visible.
  */
 export type PartId = "inside" | "prep" | "feature" | "facade" | "roof" | "door" | "metal";
+/** The parts painted on this model; the rooms are painted by hand inside (walk/). */
+export type OutPart = Exclude<PartId, "inside" | "prep">;
 export type Finish = { color: string; rough: number; metal: number; crack: number; rust: number };
 export type Tool = "roller" | "brush" | "knife" | "none";
 export type HouseScene = {
-  go(part: PartId | null): void;
-  set(part: PartId, f: Finish): void;
-  sweep(part: PartId, f: Finish, ms: number, tool: Tool): Promise<void>;
+  go(part: OutPart | null): void;
+  set(part: OutPart, f: Finish): void;
+  sweep(part: OutPart, f: Finish, ms: number, tool: Tool): Promise<void>;
   stop(): void;
+  time(t: number): void;
+  enter(): Promise<void>;
   hover(x: number, y: number): PartId | null;
   pick(x: number, y: number): PartId | null;
   drag(dx: number, dy: number): void;
@@ -30,517 +36,292 @@ export type HouseScene = {
 };
 
 type U = { value: unknown };
-type Group = {
-  mat: THREE.MeshStandardMaterial;
-  u: Record<string, U>;
-  a: Finish;
-  axis: { o: THREE.Vector3; d: THREE.Vector3; len: number };
-  tool: { from: THREE.Vector3; to: THREE.Vector3; up: THREE.Vector3; face: THREE.Vector3 };
+type V3 = [number, number, number];
+type Group = { mat: THREE.MeshStandardMaterial; u: Record<string, U> };
+const ALL: OutPart[] = ["facade", "feature", "roof", "door", "metal"];
+
+/** Where the camera stands for each part, in the model's metres (the street side faces +z). */
+const VIEWS: Record<OutPart, { pos: V3; at: V3 }> = {
+  facade: { pos: [-9.5, 4.2, 15.5], at: [-0.6, 2.7, -0.5] },
+  roof: { pos: [-9.5, 14.5, 7.5], at: [-1.0, 6.2, -3.2] },
+  feature: { pos: [-3.6, 1.7, 4.3], at: [-1.2, 1.75, 0.2] },
+  door: { pos: [-0.75, 1.5, 3.3], at: [-1.35, 1.2, 0] },
+  metal: { pos: [-3.5, 1.3, 9.4], at: [-1.3, 0.55, 5.1] },
 };
-
-const ALL: PartId[] = ["inside", "prep", "feature", "facade", "roof", "door", "metal"];
-
-/** Where the camera stands for each part, in house space (the front of the house faces +z). */
-const VIEWS: Record<PartId, { pos: [number, number, number]; at: [number, number, number] }> = {
-  inside: { pos: [2.35, 1.75, 5.3], at: [1.7, 1.45, -1.4] },
-  prep: { pos: [2.85, 1.6, 2.6], at: [0.2, 1.45, -0.2] },
-  facade: { pos: [-8.6, 4.4, 12.6], at: [-0.8, 2.9, 0.4] },
-  roof: { pos: [-5.2, 11.4, 6.4], at: [-1.1, 6.1, -0.6] },
-  feature: { pos: [-0.6, 1.9, 8.6], at: [-1.0, 1.2, 3.4] },
-  door: { pos: [-0.7, 1.75, 4.4], at: [-1.75, 1.45, 2.3] },
-  metal: { pos: [1.6, 2.9, 9.4], at: [-0.8, 1.5, 4.2] },
+/** The line each sweep runs along (x0..x1), and the plane its tool moves on. */
+const SWEEP: Record<OutPart, { x: [number, number]; o: V3; v: V3; n: V3; y: [number, number]; big: number }> = {
+  facade: { x: [-7.4, 6.8], o: [0, 0, 0.32], v: [0, 1, 0], n: [0, 0, 1], y: [0.5, 3.0], big: 2.6 },
+  roof: { x: [-7.3, 6.7], o: [0, 6.67, 0], v: [0, 0, -1], n: [0, 1, 0], y: [1.6, 5.1], big: 2.6 },
+  feature: { x: [-2.8, 0.2], o: [0, 0, 0.41], v: [0, 1, 0], n: [0, 0, 1], y: [0.4, 2.9], big: 1.3 },
+  door: { x: [-1.9, -0.8], o: [0, 0, 0.2], v: [0, 1, 0], n: [0, 0, 1], y: [0.3, 2.0], big: 1 },
+  metal: { x: [-2.35, -0.35], o: [0, 0, 5.15], v: [0, 1, 0], n: [0, 0, 1], y: [-0.2, 1.0], big: 1.2 },
 };
-
+/** Everything that is not painted: colour, sheen, texture. */
+const LOOKS: Record<string, { c: string; r: number; m?: number; wood?: boolean; glow?: number; turf?: boolean; two?: boolean }> = {
+  slab: { c: "#e9e3d8", r: 0.8 }, room_glow: { c: "#cfb890", r: 1, glow: 1.15 }, frame_dark: { c: "#2b2825", r: 0.42, m: 0.5 }, brass: { c: "#c79a58", r: 0.25, m: 1 }, cedar: { c: "#a06c44", r: 0.55, wood: true },
+  grass: { c: "#ffffff", r: 1, turf: true, two: true }, pave: { c: "#d6cdbd", r: 0.88 }, gravel: { c: "#b9ae9c", r: 1 }, lamp: { c: "#ffe9c6", r: 0.8, glow: 3 }, curtain: { c: "#e4dac9", r: 0.95, glow: 0.5, two: true }, white: { c: "#efede7", r: 0.45 },
+  bark: { c: "#6b5a45", r: 0.95 }, leaf: { c: "#76845a", r: 0.6, two: true }, cypress: { c: "#40543a", r: 0.75, two: true }, lavender: { c: "#8574ad", r: 0.9, two: true }, pot: { c: "#bf9069", r: 0.75 }, fabric_cream: { c: "#e6ddcf", r: 0.95 },
+  plinth: { c: "#15110d", r: 0.3 }, gold: { c: "#d0a256", r: 0.25, m: 1 }, solar: { c: "#16233a", r: 0.08 }, mortar: { c: "#a39681", r: 1 }, blue: { c: "#3d6f93", r: 0.5 },
+};
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
-/* ------------------------------------------------------------ procedural textures */
-function canvasTex(size: number, draw: (g: CanvasRenderingContext2D, s: number) => void, srgb = false) {
-  const c = document.createElement("canvas");
-  c.width = c.height = size;
-  draw(c.getContext("2d")!, size);
-  const t = new THREE.CanvasTexture(c);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  if (srgb) t.colorSpace = THREE.SRGBColorSpace;
-  t.anisotropy = 4;
-  return t;
-}
-function rnd(seed: number) { let s = seed; return () => ((s = (s * 16807) % 2147483647) - 1) / 2147483646; }
+export async function createHouse(canvas: HTMLCanvasElement, opts: { initial: Record<PartId, Finish>; calm: boolean; time: number }): Promise<HouseScene> {
+  const { calm } = opts;
+  const narrow = matchMedia("(max-width: 899px), (pointer: coarse)").matches;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, narrow ? 1.75 : 2));
+  paintTone(renderer);
+  const trash: { dispose(): void }[] = [];
+  const keep = <T extends { dispose(): void }>(x: T) => { trash.push(x); return x; };
+  const tick = () => new Promise((r) => setTimeout(r, 0));
+  const [gltf, light] = await Promise.all([loadModel("exterior.glb"), loadLight("exterior", narrow, Math.min(8, renderer.capabilities.getMaxAnisotropy()))])
+    .catch((e) => { renderer.dispose(); throw e; });
 
-/** Branching hairline cracks (red channel = crack). */
-const crackTex = () => canvasTex(512, (g, s) => {
-  g.fillStyle = "#000"; g.fillRect(0, 0, s, s);
-  const r = rnd(7);
-  g.strokeStyle = "#fff"; g.lineCap = "round";
-  const walk = (x: number, y: number, a: number, n: number, w: number) => {
-    g.lineWidth = w; g.beginPath(); g.moveTo(x, y);
-    for (let i = 0; i < n; i++) {
-      a += (r() - 0.5) * 0.9; x += Math.cos(a) * 9; y += Math.sin(a) * 9; g.lineTo(x, y);
-      if (r() < 0.07 && w > 0.8) { g.stroke(); walk(x, y, a + (r() < 0.5 ? 0.9 : -0.9), n / 2.4, w * 0.6); g.beginPath(); g.moveTo(x, y); g.lineWidth = w; }
-    }
-    g.stroke();
-  };
-  for (let k = 0; k < 7; k++) walk(r() * s, r() * s, r() * Math.PI * 2, 26 + r() * 20, 2.2 + r() * 1.4);
-  // stains: soft blots
-  for (let k = 0; k < 14; k++) {
-    const x = r() * s, y = r() * s, rad = 20 + r() * 60;
-    const gr = g.createRadialGradient(x, y, 0, x, y, rad);
-    gr.addColorStop(0, "rgba(255,255,255,0.18)"); gr.addColorStop(1, "rgba(255,255,255,0)");
-    g.fillStyle = gr; g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
-  }
-});
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(34, 1, 0.1, 120), mix = createMix();
+  // the plot turns about its own middle
+  const table = new THREE.Group(), house = new THREE.Group();
+  house.position.set(0.3, 0.42, 1.7); table.add(house); house.add(gltf.scene); scene.add(table);
 
-/** Rust: orange-brown blotches with dark pits. */
-const rustTex = () => canvasTex(256, (g, s) => {
-  const r = rnd(3);
-  g.fillStyle = "#6b3a1f"; g.fillRect(0, 0, s, s);
-  for (let k = 0; k < 900; k++) {
-    const x = r() * s, y = r() * s, rad = 2 + r() * 14;
-    const c = r() < 0.5 ? `rgba(${150 + r() * 60},${70 + r() * 40},${20 + r() * 20},0.5)` : `rgba(${40 + r() * 30},${22 + r() * 14},${12},0.5)`;
-    g.fillStyle = c; g.beginPath(); g.arc(x, y, rad, 0, Math.PI * 2); g.fill();
-  }
-}, true);
+  /* --- textures */
+  const T = { wear: keep(TEX.wear()), plaster: keep(TEX.plaster()), rust: keep(TEX.rust()) }; await tick();
+  const grain = keep(TEX.grain()), turf = keep(TEX.turf()); await tick();
 
-/** Local limestone: ashlar blocks with mortar joints. */
-const stoneTex = () => canvasTex(512, (g, s) => {
-  const r = rnd(11);
-  g.fillStyle = "#b7a88f"; g.fillRect(0, 0, s, s);
-  const rows = 6, h = s / rows;
-  for (let j = 0; j < rows; j++) {
-    let x = j % 2 ? -h * 0.8 : 0;
-    while (x < s) {
-      const w = h * (1.3 + r() * 1.1);
-      const t = 205 + r() * 30;
-      g.fillStyle = `rgb(${t},${t - 10 - r() * 8},${t - 32 - r() * 10})`;
-      g.fillRect(x + 3, j * h + 3, w - 6, h - 6);
-      for (let k = 0; k < 40; k++) { g.fillStyle = `rgba(90,70,40,${r() * 0.08})`; g.fillRect(x + r() * w, j * h + r() * h, 2 + r() * 6, 2 + r() * 4); }
-      x += w;
-    }
-  }
-}, true);
-
-/** Wood grain for the door. */
-const woodTex = () => canvasTex(256, (g, s) => {
-  const r = rnd(5);
-  g.fillStyle = "#c9a37a"; g.fillRect(0, 0, s, s);
-  for (let k = 0; k < 120; k++) {
-    g.strokeStyle = `rgba(${90 + r() * 40},${55 + r() * 25},${30},${0.12 + r() * 0.2})`; g.lineWidth = 1 + r() * 2.5;
-    const x = r() * s; g.beginPath(); g.moveTo(x, 0); g.bezierCurveTo(x + (r() - 0.5) * 20, s / 3, x + (r() - 0.5) * 20, (2 * s) / 3, x + (r() - 0.5) * 10, s); g.stroke();
-  }
-}, true);
-
-/* ------------------------------------------------------------ the paintable material */
-function paintable(shared: { houseInv: U; crack: U; rust: U }, a: Finish, map: THREE.Texture | null, uvScale: [number, number]): { mat: THREE.MeshStandardMaterial; u: Record<string, U> } {
-  const u: Record<string, U> = {
-    uHouseInv: shared.houseInv, uCrack: shared.crack, uRust: shared.rust,
-    uACol: { value: new THREE.Color(a.color) }, uARough: { value: a.rough }, uAMetal: { value: a.metal }, uACrack: { value: a.crack }, uARust: { value: a.rust },
-    uBCol: { value: new THREE.Color(a.color) }, uBRough: { value: a.rough }, uBMetal: { value: a.metal }, uBCrack: { value: a.crack }, uBRust: { value: a.rust },
-    uP: { value: 0 }, uO: { value: new THREE.Vector3() }, uD: { value: new THREE.Vector3(1, 0, 0) }, uUv: { value: new THREE.Vector2(...uvScale) },
-  };
-  const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1, metalness: 0, map });
-  mat.onBeforeCompile = (sh) => {
-    Object.assign(sh.uniforms, u);
-    sh.vertexShader = sh.vertexShader
-      .replace("#include <common>", "#include <common>\nuniform mat4 uHouseInv; varying vec3 vHP; varying vec2 vPUv;")
-      .replace("#include <project_vertex>", "#include <project_vertex>\nvHP = (uHouseInv * modelMatrix * vec4(transformed, 1.0)).xyz; vPUv = uv;");
-    sh.fragmentShader = sh.fragmentShader
-      .replace("#include <common>", `#include <common>
-varying vec3 vHP; varying vec2 vPUv;
-uniform sampler2D uCrack; uniform sampler2D uRust; uniform vec2 uUv;
+  /* --- the painted parts */
+  const houseInv = { value: new THREE.Matrix4() };
+  const groups = {} as Record<OutPart, Group>;
+  const BUMP = "vec3 bump3(vec3 n, vec3 wn, vec3 t, float k) { vec3 U = abs(wn.y) > 0.7 ? vec3(1, 0, 0) : normalize(cross(vec3(0, 1, 0), wn)); vec3 V = cross(wn, U); vec2 d = (t.xy * 2.0 - 1.0) * k; return normalize(n + (viewMatrix * vec4(U * d.x + V * d.y, 0.0)).xyz); }";
+  const painted = (part: OutPart): Group => {
+    const f = opts.initial[part], s = SWEEP[part];
+    const u: Record<string, U> = {
+      uHouseInv: houseInv, uWear: { value: T.wear }, uRustT: { value: T.rust }, uRel: { value: T.plaster }, uGrain: { value: grain }, uP: { value: 0 }, uX: { value: new THREE.Vector2(s.x[0], 1 / (s.x[1] - s.x[0])) },
+    };
+    for (const k of ["A", "B"]) Object.assign(u, { [`u${k}Col`]: { value: new THREE.Color(f.color) }, [`u${k}Rough`]: { value: f.rough }, [`u${k}Metal`]: { value: f.metal }, [`u${k}Crack`]: { value: f.crack }, [`u${k}Rust`]: { value: f.rust } });
+    const mat = keep(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1 }));
+    lit(mat, light, mix, `house-${part}`, {
+      uniforms: u,
+      vertexPars: "uniform mat4 uHouseInv; varying vec3 vHP; varying vec2 vM; varying vec3 vWn;",
+      vertexMain: "vHP = (uHouseInv * modelMatrix * vec4(transformed, 1.0)).xyz; vM = uv; vWn = normalize(mat3(modelMatrix) * objectNormal);",
+      pars: /* glsl */ `varying vec3 vHP; varying vec2 vM; varying vec3 vWn;
+uniform sampler2D uWear; uniform sampler2D uRustT; uniform sampler2D uRel; uniform sampler2D uGrain; uniform float uP; uniform vec2 uX;
 uniform vec3 uACol; uniform float uARough; uniform float uAMetal; uniform float uACrack; uniform float uARust;
 uniform vec3 uBCol; uniform float uBRough; uniform float uBMetal; uniform float uBCrack; uniform float uBRust;
-uniform float uP; uniform vec3 uO; uniform vec3 uD;
-float pmM;`)
-      .replace("#include <color_fragment>", `#include <color_fragment>
-{
-  float t = dot(vHP - uO, uD);
-  float edge = t + sin(vHP.y * 9.0 + vHP.z * 4.0) * 0.012 + sin(vHP.y * 31.0) * 0.004;
-  float p = uP * 1.12 - 0.05;
-  pmM = smoothstep(edge - 0.012, edge + 0.012, p);
-  vec2 tuv = vPUv * uUv;
-  float crk = texture2D(uCrack, tuv).r;
-  vec3 rst = texture2D(uRust, tuv * 1.7).rgb;
-  vec3 cA = mix(uACol, rst, uARust) * (1.0 - crk * uACrack * 0.8);
-  vec3 cB = mix(uBCol, rst, uBRust) * (1.0 - crk * uBCrack * 0.8);
-  // the wet band just behind the edge is a little darker and shinier
-  float wet = smoothstep(0.0, 0.06, p - edge) * (1.0 - smoothstep(0.06, 0.2, p - edge)) * step(0.001, uP) * step(uP, 0.999);
-  diffuseColor.rgb *= mix(cA, cB, pmM) * (1.0 - wet * 0.12);
-}`)
-      .replace("#include <roughnessmap_fragment>", "#include <roughnessmap_fragment>\nroughnessFactor = mix(uARough, uBRough, pmM);")
-      .replace("#include <metalnessmap_fragment>", "#include <metalnessmap_fragment>\nmetalnessFactor = mix(uAMetal, uBMetal, pmM);");
+float pmM; float pmWet; ${BUMP}`,
+      color: /* glsl */ `{
+  float t = (vHP.x - uX.x) * uX.y;
+  float edge = clamp(t, 0.0, 1.0) + sin(vHP.y * 7.0 + vHP.z * 3.0) * 0.010 + sin(vHP.y * 29.0) * 0.003;
+  float p = uP * 1.16 - 0.08; pmM = smoothstep(edge - 0.010, edge + 0.010, p);
+  vec3 wr = texture2D(uWear, vM / 3.4).rgb; vec3 rst = texture2D(uRustT, vM * 1.3).rgb;
+  ${part === "door" ? "float gr = texture2D(uGrain, vM * vec2(1.3, 0.5)).r;" : "float gr = 1.0;"}
+  float st = mix(1.0, 0.82 + 0.18 * wr.b, 1.0); vec3 stain = mix(vec3(1.0), vec3(0.84, 0.76, 0.64), wr.g);
+  vec3 cA = mix(uACol, rst, uARust) * (1.0 - wr.r * uACrack * 0.75) * mix(vec3(1.0), stain * st, min(1.0, uACrack * 1.6)) * mix(1.0, gr, smoothstep(0.02, 0.1, uACrack));
+  vec3 cB = mix(uBCol, rst, uBRust) * (1.0 - wr.r * uBCrack * 0.75) * mix(vec3(1.0), stain * st, min(1.0, uBCrack * 1.6)) * mix(1.0, gr, smoothstep(0.02, 0.1, uBCrack));
+  pmWet = smoothstep(0.0, 0.05, p - edge) * (1.0 - smoothstep(0.08, 0.45, p - edge)) * step(0.001, uP) * step(uP, 0.999);
+  diffuseColor.rgb = mix(cA, cB, pmM) * (1.0 - pmWet * 0.12);
+}`,
+      rough: "roughnessFactor = mix(mix(uARough, uBRough, pmM), 0.2, pmWet * 0.7);",
+      metal: "metalnessFactor = mix(uAMetal, uBMetal, pmM);",
+      normal: part === "facade" || part === "roof" ? "normal = bump3(normal, vWn, texture2D(uRel, vM / 1.3).xyz, 0.16);" : part === "feature" ? "normal = bump3(normal, vWn, texture2D(uRel, vM / 0.45).xyz, 0.55);" : "",
+    });
+    return { mat, u };
   };
-  return { mat, u };
-}
+  ALL.forEach((p) => { groups[p] = painted(p); });
 
-function setFinish(u: Record<string, U>, k: "A" | "B", f: Finish) {
-  (u[`u${k}Col`].value as THREE.Color).set(f.color);
-  u[`u${k}Rough`].value = f.rough; u[`u${k}Metal`].value = f.metal; u[`u${k}Crack`].value = f.crack; u[`u${k}Rust`].value = f.rust;
-}
-
-/* ------------------------------------------------------------ the scene */
-export function createHouse(canvas: HTMLCanvasElement, opts: { initial: Record<PartId, Finish>; calm: boolean }): HouseScene {
-  const narrow = matchMedia("(max-width: 899px)").matches;
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, narrow ? 1.75 : 2));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
-
-  const scene = new THREE.Scene();
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environment = env;
-  scene.environmentIntensity = 0.55;
-
-  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 120);
-
-  // light: warm low sun, cool sky
-  scene.add(new THREE.HemisphereLight(0xdfe8f2, 0x3a2f24, 0.9));
-  const sun = new THREE.DirectionalLight(0xffe2b8, 2.6);
-  sun.position.set(-7, 12, 9);
-  sun.castShadow = true;
-  sun.shadow.mapSize.set(narrow ? 1024 : 2048, narrow ? 1024 : 2048);
-  Object.assign(sun.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 40 });
-  sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02;
-  scene.add(sun);
-
-  // turntable (spins) and the house on it
-  const table = new THREE.Group();
-  scene.add(table);
-  const house = new THREE.Group();
-  table.add(house);
-
-  const shared = { houseInv: { value: new THREE.Matrix4() } as U, crack: { value: crackTex() } as U, rust: { value: rustTex() } as U };
-  const textures: THREE.Texture[] = [shared.crack.value as THREE.Texture, shared.rust.value as THREE.Texture];
-  const stone = stoneTex(); const wood = woodTex(); textures.push(stone, wood);
-
-  const groups = {} as Record<PartId, Group>;
-  const meshesOf = {} as Record<PartId, THREE.Mesh[]>;
-  const make = (part: PartId, map: THREE.Texture | null, uv: [number, number]) => {
-    const { mat, u } = paintable(shared, opts.initial[part], map, uv);
-    groups[part] = { mat, u, a: { ...opts.initial[part] }, axis: { o: new THREE.Vector3(), d: new THREE.Vector3(1, 0, 0), len: 1 }, tool: { from: new THREE.Vector3(), to: new THREE.Vector3(), up: new THREE.Vector3(0, 1, 0), face: new THREE.Vector3(0, 0, 1) } };
-    meshesOf[part] = [];
+  /* --- everything else */
+  const deco = new Map<string, THREE.Material>();
+  const decoMat = (name: string) => {
+    const L = LOOKS[name] ?? LOOKS.slab, kind = L.turf ? "turf" : L.wood ? "wood" : L.glow ? "glow" : "plain";
+    const m = keep(new THREE.MeshStandardMaterial({ color: L.c, roughness: L.r, metalness: L.m ?? 0, side: L.two ? THREE.DoubleSide : THREE.FrontSide }));
+    const P: Patch = { vertexPars: "varying vec2 vM;", vertexMain: "vM = uv;", pars: "varying vec2 vM;" };
+    if (kind === "turf") { P.uniforms = { uTex: { value: turf } }; P.pars += "uniform sampler2D uTex;"; P.color = "diffuseColor.rgb = texture2D(uTex, vM / 1.7).rgb * (0.8 + 0.4 * texture2D(uTex, vM / 9.0).g);"; }
+    if (kind === "wood") { P.uniforms = { uTex: { value: grain } }; P.pars += "uniform sampler2D uTex;"; P.color = "diffuseColor.rgb *= texture2D(uTex, vM.yx * vec2(1.5, 0.6)).rgb;"; }
+    if (kind === "glow") { P.uniforms = { uG: { value: L.glow } }; P.pars += "uniform float uG;"; P.emissive = "totalEmissiveRadiance += diffuseColor.rgb * vec3(1.0, 0.78, 0.5) * uG * uLampsOn;"; }
+    return lit(m, light, mix, `house-d-${kind}`, P);
   };
-  ALL.forEach((p) => make(p, p === "feature" ? stone : p === "door" ? wood : null, p === "roof" ? [1.6, 1.6] : p === "feature" ? [1, 1] : [1.2, 1.2]));
+  // the pane: the room behind it by day, the sky on it at a slant
+  const glass = keep(new THREE.MeshStandardMaterial({ color: 0x24343c, roughness: 0.04, transparent: true, opacity: 0.34, depthWrite: false, envMapIntensity: 1.7 }));
+  const hits: THREE.Mesh[] = [];
+  gltf.scene.traverse((o) => {
+    const mesh = o as THREE.Mesh; if (!mesh.isMesh) return;
+    const name = (mesh.material as THREE.Material).name;
+    (mesh.material as THREE.Material).dispose();
+    hits.push(mesh);
+    if (name === "glass") { mesh.material = glass; mesh.userData.part = "inside"; return; }
+    if ((ALL as string[]).includes(name)) { mesh.material = groups[name as OutPart].mat; mesh.userData.part = name; return; }
+    if (!deco.has(name)) deco.set(name, decoMat(name));
+    mesh.material = deco.get(name)!;
+    if (name === "room_glow" || name === "curtain") mesh.userData.part = "inside";
+  });
+  const leaf = gltf.scene.getObjectByName("leaf")!;
+  // what the open door shows: a picture of the hall from its threshold
+  const hallTex = keep(await new THREE.TextureLoader().loadAsync(asset("/media/house/hall.webp"))); hallTex.colorSpace = THREE.SRGBColorSpace;
+  const hall = new THREE.Mesh(keep(new THREE.PlaneGeometry(1.02, 2.28)), keep(new THREE.MeshBasicMaterial({ map: hallTex, color: new THREE.Color().setScalar(1.25) })));
+  hall.position.set(-1.35, 1.13, -0.012); hall.visible = false; gltf.scene.add(hall);
 
-  const plain = (color: number, rough = 0.8, metal = 0) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal });
-  const M = {
-    slab: plain(0xe9e4da, 0.85), floor: plain(0x8a6a4c, 0.55), grass: plain(0x4f5a39, 1), path: plain(0xcfc4b2, 0.9),
-    glass: new THREE.MeshPhysicalMaterial({ color: 0x9fb4bf, roughness: 0.05, metalness: 0, transmission: 0, transparent: true, opacity: 0.55, envMapIntensity: 1.4 }),
-    sofa: plain(0xe3dccf, 0.95), cushion: plain(0xa3593d, 0.95), wood: plain(0x6b4b33, 0.6), brass: plain(0xc99a4e, 0.3, 1),
-    tank: plain(0xf2f0ea, 0.5), plinth: plain(0x15110d, 0.35), gold: plain(0xc99a4e, 0.25, 1), rug: plain(0xcfc4b2, 1), dark: plain(0x2a2622, 0.6),
-    leaf: plain(0x5f6b45, 0.7), pot: plain(0xb59b78, 0.7),
-  };
-  const ownMats = Object.values(M);
-
-  const geos: THREE.BufferGeometry[] = [];
-  const add = (geo: THREE.BufferGeometry, mat: THREE.Material, pos: [number, number, number], part?: PartId, parent: THREE.Object3D = house, rotY = 0) => {
-    geos.push(geo);
-    const m = new THREE.Mesh(geo, mat);
-    m.position.set(...pos); m.rotation.y = rotY;
-    m.castShadow = true; m.receiveShadow = true;
-    if (part) { m.userData.part = part; meshesOf[part].push(m); }
-    parent.add(m);
-    return m;
-  };
-  /** A box from two corners, in house space. */
-  const box = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, mat: THREE.Material, part?: PartId) =>
-    add(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), mat, [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2], part);
-  /** A wall in the x–y plane (z0..z1 thick) with rectangular openings, cut into boxes. */
-  const wallX = (x0: number, x1: number, y0: number, y1: number, z0: number, z1: number, holes: [number, number, number, number][], mat: THREE.Material, part?: PartId) => {
-    const xs = [...new Set([x0, x1, ...holes.flatMap(([a, b]) => [a, b])])].sort((a, b) => a - b);
-    for (let i = 0; i < xs.length - 1; i++) {
-      const [a, b] = [xs[i], xs[i + 1]];
-      const hs = holes.filter(([h0, h1]) => h0 <= a && h1 >= b).sort((p, q) => p[2] - q[2]);
-      let y = y0;
-      for (const [, , hy0, hy1] of hs) { if (hy0 > y) box(a, y, z0, b, hy0, z1, mat, part); y = hy1; }
-      if (y < y1) box(a, y, z0, b, y1, z1, mat, part);
-    }
-  };
-  /** A flat panel facing +z (or turned), used for paintable inner faces. */
-  const panel = (w: number, h: number, pos: [number, number, number], rotY: number, part: PartId) => {
-    const m = add(new THREE.PlaneGeometry(w, h), groups[part].mat, pos, part, house, rotY);
-    m.castShadow = false;
-    return m;
+  /* --- the sky behind it, and what the glass reflects */
+  const sky = { uTop: { value: new THREE.Color() }, uLow: { value: new THREE.Color() }, uGlow: { value: new THREE.Color() }, uGk: { value: 0 }, uNight: mix.uLampsOn, uAsp: { value: 1 } };
+  const back = new THREE.Mesh(keep(new THREE.PlaneGeometry(2, 2)), keep(new THREE.ShaderMaterial({
+    uniforms: sky, depthTest: false, depthWrite: false, vertexShader: "varying vec2 v; void main() { v = uv; gl_Position = vec4(position.xy, 1.0, 1.0); }",
+    fragmentShader: `varying vec2 v; uniform vec3 uTop; uniform vec3 uLow; uniform vec3 uGlow; uniform float uGk; uniform float uNight; uniform float uAsp;
+float h(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
+void main() { vec3 c = mix(uLow, uTop, smoothstep(0.28, 1.0, v.y)); vec2 p = (v - vec2(0.24, 0.5)) * vec2(uAsp, 1.0); c += uGlow * uGk * 0.45 * exp(-dot(p, p) * 5.0);
+ float fl = smoothstep(0.42, 0.0, v.y); c = mix(c, c * 0.34 + vec3(0.012, 0.009, 0.006), fl);
+ vec2 g = floor(v * vec2(uAsp, 1.0) * 230.0); c += step(0.9975, h(g)) * h(g + 3.0) * smoothstep(0.5, 0.8, v.y) * smoothstep(0.6, 1.0, uNight) * 0.7;
+ c += (h(gl_FragCoord.xy) - 0.5) / 255.0; gl_FragColor = vec4(c, 1.0);
+ #include <tonemapping_fragment>
+ #include <colorspace_fragment>
+}`,
+  })));
+  back.frustumCulled = false; back.renderOrder = -10; scene.add(back);
+  const pmrem = keep(new THREE.PMREMGenerator(renderer)), skyScene = new THREE.Scene();
+  skyScene.add(new THREE.Mesh(keep(new THREE.SphereGeometry(10, 24, 16)), keep(new THREE.ShaderMaterial({
+    side: THREE.BackSide, uniforms: sky, vertexShader: "varying vec3 d; void main() { d = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "varying vec3 d; uniform vec3 uTop; uniform vec3 uLow; uniform vec3 uGlow; uniform float uGk; void main() { vec3 n = normalize(d); vec3 c = mix(uLow, uTop, smoothstep(0.0, 0.8, n.y)); c += uGlow * uGk * 4.0 * pow(max(dot(n, normalize(vec3(-0.5, 0.5, 0.65))), 0.0), 40.0); c = mix(c * 0.2, c, smoothstep(-0.08, 0.06, n.y)); gl_FragColor = vec4(c, 1.0); }",
+  }))));
+  let env: THREE.WebGLRenderTarget | null = null, envDue = 0;
+  const capture = () => { const next = pmrem.fromScene(skyScene, 0, 0.1, 50); scene.environment = next.texture; env?.dispose(); env = next; };
+  const applyTime = (t: number) => {
+    const s = setTime(mix, t);
+    sky.uTop.value.copy(s.top); sky.uLow.value.copy(s.low); sky.uGlow.value.copy(s.glow); sky.uGk.value = s.glowK;
+    renderer.toneMappingExposure = 1 + 0.35 * mix.uLampsOn.value; envDue = performance.now() + 90;
   };
 
-  /* --- ground: a lacquer turntable with a gold rim, lawn, a path */
-  add(new THREE.CylinderGeometry(6.4, 6.5, 0.36, 96), M.plinth, [0, -0.18, 0], undefined, table);
-  const rim = add(new THREE.TorusGeometry(6.45, 0.035, 8, 160), M.gold, [0, 0, 0], undefined, table);
-  rim.rotation.x = Math.PI / 2;
-  const lawn = add(new THREE.CylinderGeometry(6.3, 6.3, 0.04, 96), M.grass, [0, 0.02, 0]);
-  lawn.castShadow = false;
-  box(-1.75, 0.04, 2.4, -0.45, 0.06, 4.7, M.path);
-
-  /* --- ground floor: a cutaway living room on the right (open to the front) */
-  const G = 3.0, T = 0.2;
-  const facade = groups.facade.mat;
-  box(-3.2, 0, -2.4, 3.2, G, -2.2, facade, "facade");                 // back
-  box(-3.2, 0, -2.2, -3.0, G, 2.4, facade, "facade");                  // left side
-  box(3.0, 0, -2.2, 3.2, G, 2.4, facade, "facade");                    // right side
-  box(0.0, 0, -2.2, T, G, 2.4, facade, "facade");                      // partition
-  // front wall of the left half: the door (x -1.6..-0.6) and a window (x -2.9..-2.0)
-  wallX(-3.2, 0.2, 0, G, 2.2, 2.4, [[-1.6, -0.6, 0, 2.25], [-2.9, -2.0, 1.0, 2.3], [-0.5, 0.2, 0, G]], facade, "facade");
-  // a strip of local stone beside the door (the decorative surface)
-  box(-0.5, 0, 2.2, 0.2, G, 2.45, groups.feature.mat, "feature");
-  // slab, floor
-  box(-3.3, G, -2.5, 3.3, G + 0.2, 2.5, M.slab);
-  box(T, 0.04, -2.2, 3.0, 0.08, 2.4, M.floor);
-  // the paintable inner faces
-  panel(2.8, G - 0.08, [1.6, G / 2 + 0.04, -2.19], 0, "inside");
-  panel(4.6, G - 0.08, [2.99, G / 2 + 0.04, 0.1], -Math.PI / 2, "inside");
-  panel(4.6, G - 0.08, [T + 0.01, G / 2 + 0.04, 0.1], Math.PI / 2, "prep");
-  // furniture
-  box(0.9, 0.08, -2.05, 2.6, 0.5, -1.25, M.sofa); box(0.9, 0.5, -2.1, 2.6, 0.95, -1.85, M.sofa);
-  box(0.75, 0.08, -2.1, 0.95, 0.7, -1.25, M.sofa); box(2.55, 0.08, -2.1, 2.75, 0.7, -1.25, M.sofa);
-  box(2.0, 0.5, -1.95, 2.45, 0.85, -1.75, M.cushion);
-  box(0.8, 0.081, -1.1, 2.7, 0.09, 0.6, M.rug);
-  add(new THREE.CylinderGeometry(0.42, 0.42, 0.06, 48), M.wood, [1.75, 0.42, -0.5]);
-  add(new THREE.CylinderGeometry(0.1, 0.14, 0.36, 24), M.wood, [1.75, 0.21, -0.5]);
-  add(new THREE.CylinderGeometry(0.015, 0.015, 1.5, 8), M.brass, [2.75, 0.83, -1.6]);
-  add(new THREE.CylinderGeometry(0.14, 0.2, 0.26, 32, 1, true), plain(0xfff1d8, 0.9), [2.75, 1.62, -1.6]);
-  const lamp = new THREE.PointLight(0xffd7a0, 2.2, 5, 1.6); lamp.position.set(2.75, 1.55, -1.6); house.add(lamp);
-  add(new THREE.CylinderGeometry(0.16, 0.12, 0.4, 24), M.pot, [0.55, 0.28, -1.9]);
-  add(new THREE.SphereGeometry(0.32, 16, 12), M.leaf, [0.55, 0.78, -1.9]);
-  box(1.25, 1.35, -2.18, 2.15, 2.0, -2.14, M.wood);                    // a frame
-  box(1.3, 1.4, -2.17, 2.1, 1.95, -2.135, plain(0xe8e0d0, 0.9));
-
-  /* --- door and windows (gloss on wood) */
-  const doorMat = groups.door.mat;
-  box(-1.55, 0.02, 2.27, -0.65, 2.2, 2.33, doorMat, "door");
-  add(new THREE.SphereGeometry(0.04, 12, 8), M.brass, [-0.78, 1.1, 2.36]);
-  const winFrame = (x0: number, x1: number, y0: number, y1: number, z: number) => {
-    const f = 0.07;
-    box(x0, y0, z, x1, y0 + f, z + 0.08, doorMat, "door"); box(x0, y1 - f, z, x1, y1, z + 0.08, doorMat, "door");
-    box(x0, y0, z, x0 + f, y1, z + 0.08, doorMat, "door"); box(x1 - f, y0, z, x1, y1, z + 0.08, doorMat, "door");
-    box((x0 + x1) / 2 - 0.025, y0, z, (x0 + x1) / 2 + 0.025, y1, z + 0.06, doorMat, "door");
-    box(x0, y0 - 0.06, z, x1, y0, z + 0.22, M.slab);
-    box(x0 + f, y0 + f, z + 0.03, x1 - f, y1 - f, z + 0.04, M.glass).castShadow = false;
-  };
-  winFrame(-2.9, -2.0, 1.0, 2.3, 2.24);
-
-  /* --- upper floor */
-  const U0 = G + 0.2, U1 = U0 + 2.7;
-  box(-3.2, U0, -2.4, 1.0, U1, -2.2, facade, "facade");
-  box(-3.2, U0, -2.2, -3.0, U1, 1.2, facade, "facade");
-  box(0.8, U0, -2.2, 1.0, U1, 1.2, facade, "facade");
-  wallX(-3.2, 1.0, U0, U1, 1.0, 1.2, [[-2.6, -0.4, U0 + 0.7, U0 + 2.2]], facade, "facade");
-  winFrame(-2.6, -0.4, U0 + 0.7, U0 + 2.2, 1.04);
-  box(-3.3, U1, -2.5, 1.1, U1 + 0.2, 1.3, M.slab);
-  // the roof surface and its parapet
-  const roof = add(new THREE.PlaneGeometry(4.2, 3.6), groups.roof.mat, [-1.1, U1 + 0.205, -0.6], "roof");
-  roof.rotation.x = -Math.PI / 2; roof.castShadow = false;
-  box(-3.3, U1 + 0.2, -2.5, 1.1, U1 + 0.5, -2.35, facade, "facade"); box(-3.3, U1 + 0.2, 1.15, 1.1, U1 + 0.5, 1.3, facade, "facade");
-  box(-3.3, U1 + 0.2, -2.35, -3.15, U1 + 0.5, 1.15, facade, "facade"); box(0.95, U1 + 0.2, -2.35, 1.1, U1 + 0.5, 1.15, facade, "facade");
-  // a water tank on legs, as on so many roofs here
-  const tank = add(new THREE.CylinderGeometry(0.42, 0.42, 0.9, 32), M.tank, [-2.4, U1 + 1.0, -1.6]); tank.rotation.z = Math.PI / 2;
-  for (const dx of [-0.25, 0.25]) box(-2.4 + dx - 0.03, U1 + 0.2, -1.63, -2.4 + dx + 0.03, U1 + 0.6, -1.57, M.dark);
-
-  /* --- balcony railing on the ground-floor roof, and the iron gate */
-  const metal = groups.metal.mat;
-  const rail = (x0: number, x1: number, z: number, y: number, h: number) => {
-    box(x0, y + h - 0.05, z - 0.03, x1, y + h, z + 0.03, metal, "metal");
-    box(x0, y + 0.08, z - 0.02, x1, y + 0.12, z + 0.02, metal, "metal");
-    for (let x = x0; x <= x1 + 1e-6; x += 0.13) box(x - 0.012, y + 0.08, z - 0.012, x + 0.012, y + h, z + 0.012, metal, "metal");
-  };
-  rail(1.15, 3.25, 2.42, G + 0.2, 1.0);
-  rail(-2.0, -0.2, 4.62, 0.04, 1.5);
-  for (const x of [-1.55, -0.65]) add(new THREE.TorusGeometry(0.16, 0.014, 8, 32), metal, [x, 1.0, 4.62], "metal");
-  // boundary wall and stone pillars
-  box(-4.1, 0, 4.5, -2.5, 1.0, 4.74, facade, "facade");
-  box(0.3, 0, 4.5, 4.1, 1.0, 4.74, facade, "facade");
-  box(-2.5, 0, 4.42, -2.0, 1.75, 4.82, groups.feature.mat, "feature");
-  box(-0.2, 0, 4.42, 0.3, 1.75, 4.82, groups.feature.mat, "feature");
-  box(-2.55, 1.75, 4.37, -1.95, 1.83, 4.87, M.slab); box(-0.25, 1.75, 4.37, 0.35, 1.83, 4.87, M.slab);
-
-  /* --- sweep axes and tool paths, in house space */
-  house.updateMatrixWorld(true);
-  const bounds = (part: PartId) => {
-    const b = new THREE.Box3();
-    for (const m of meshesOf[part]) b.expandByObject(m);
-    return b;
-  };
-  const setAxis = (part: PartId, axis: "x" | "z", reverse: boolean, tool: [THREE.Vector3, THREE.Vector3], face: THREE.Vector3) => {
-    const b = bounds(part); const g = groups[part];
-    const lo = b.min[axis], hi = b.max[axis], len = hi - lo;
-    const o = new THREE.Vector3(); o[axis] = reverse ? hi : lo;
-    const d = new THREE.Vector3(); d[axis] = (reverse ? -1 : 1) / len;
-    g.axis = { o, d, len };
-    (g.u.uO.value as THREE.Vector3).copy(o); (g.u.uD.value as THREE.Vector3).copy(d);
-    g.tool.from.copy(tool[0]); g.tool.to.copy(tool[1]); g.tool.face.copy(face);
-  };
-  const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
-  // sweeps run right to left as seen by the visitor, with the tool along the wall the camera looks at
-  setAxis("inside", "x", true, [V(2.95, 1.5, -2.05), V(0.25, 1.5, -2.05)], V(0, 0, 1));
-  setAxis("prep", "z", true, [V(0.35, 1.5, 2.3), V(0.35, 1.5, -2.1)], V(1, 0, 0));
-  setAxis("facade", "x", false, [V(-3.3, 2.0, 2.55), V(0.2, 2.0, 2.55)], V(0, 0, 1));
-  setAxis("roof", "x", false, [V(-3.1, U1 + 0.32, -0.6), V(0.9, U1 + 0.32, -0.6)], V(0, 1, 0));
-  setAxis("feature", "x", false, [V(-2.5, 1.0, 4.95), V(0.3, 1.0, 4.95)], V(0, 0, 1));
-  setAxis("door", "x", false, [V(-2.9, 1.5, 2.5), V(-0.65, 1.5, 2.5)], V(0, 0, 1));
-  setAxis("metal", "x", false, [V(-2.0, 0.9, 4.78), V(3.25, 0.9, 4.78)], V(0, 0, 1));
-
-  /* --- tools */
-  const toolMat = plain(0xffffff, 0.6);
-  const handleMat = plain(0x2a2622, 0.5);
-  const mk = (geo: THREE.BufferGeometry, mat: THREE.Material, pos: [number, number, number], parent: THREE.Object3D, rot?: [number, number, number]) => {
-    geos.push(geo); const m = new THREE.Mesh(geo, mat); m.position.set(...pos); if (rot) m.rotation.set(...rot); m.castShadow = true; parent.add(m); return m;
-  };
-  const tools: Record<Exclude<Tool, "none">, THREE.Group> = { roller: new THREE.Group(), brush: new THREE.Group(), knife: new THREE.Group() };
-  mk(new THREE.CylinderGeometry(0.07, 0.07, 0.42, 24), toolMat, [0, 0, 0], tools.roller, [0, 0, Math.PI / 2]);
-  mk(new THREE.CylinderGeometry(0.012, 0.012, 0.5, 8), M.brass, [0.22, -0.25, 0.02], tools.roller);
-  mk(new THREE.CylinderGeometry(0.025, 0.025, 0.5, 12), handleMat, [0.22, -0.7, 0.06], tools.roller);
-  mk(new THREE.BoxGeometry(0.16, 0.12, 0.04), toolMat, [0, 0, 0], tools.brush);
-  mk(new THREE.BoxGeometry(0.18, 0.08, 0.06), M.brass, [0, -0.1, 0], tools.brush);
-  mk(new THREE.CylinderGeometry(0.022, 0.03, 0.34, 12), M.wood, [0, -0.3, 0.02], tools.brush);
-  mk(new THREE.BoxGeometry(0.26, 0.16, 0.01), plain(0xd9dde0, 0.25, 1), [0, 0, 0], tools.knife);
-  mk(new THREE.BoxGeometry(0.06, 0.24, 0.05), handleMat, [0, -0.2, 0.03], tools.knife);
-  for (const t of Object.values(tools)) { t.visible = false; house.add(t); }
-  const wetMat = toolMat;
+  /* --- the tool that rides each sweep */
+  const tool = keep(createTool()); house.add(tool.group);
+  const planes = Object.fromEntries(ALL.map((p) => { const s = SWEEP[p]; return [p, { o: new THREE.Vector3(...s.o), u: new THREE.Vector3(1, 0, 0), v: new THREE.Vector3(...s.v), n: new THREE.Vector3(...s.n) }]; })) as Record<OutPart, { o: THREE.Vector3; u: THREE.Vector3; v: THREE.Vector3; n: THREE.Vector3 }>;
 
   /* --- state */
-  let w = 1, h = 1;
-  let spin = 0.55, spinV = 0;
-  let mode: PartId | null = null;
-  let orbit = 0, orbitT = 0, lift = 0;
-  const cam = { pos: new THREE.Vector3(), at: new THREE.Vector3(), from: { pos: new THREE.Vector3(), at: new THREE.Vector3() }, t: 1, dur: 1400 };
+  let w = 1, h = 1, spin = 0.42, spinV = 0, mode: OutPart | null = null, orbit = 0, orbitT = 0, lift = 0, liftT = 0, lastY = 0;
+  const cam = { at: new THREE.Vector3(), from: { pos: new THREE.Vector3(), at: new THREE.Vector3() }, t: 1 };
+  const V = (p: V3) => new THREE.Vector3(...p), UP = new THREE.Vector3(0, 1, 0);
   const overview = () => {
-    const far = (narrow ? 16.5 : 15.5) / Math.min(1, camera.aspect / 1.25);
-    return { pos: V(0, 6.6 + lift * 3, far), at: V(0, 2.4, 0) };
+    const far = 28.5 / Math.min(1, camera.aspect / 1.2), a = 0.27 + lift;
+    return { pos: new THREE.Vector3(0, 2.4 + Math.sin(a) * far, Math.cos(a) * far), at: new THREE.Vector3(0, 2.5, 0) };
   };
   const target = () => {
     if (!mode) return overview();
-    const v = VIEWS[mode];
-    const at = V(...v.at); const pos = V(...v.pos).sub(at).applyAxisAngle(V(0, 1, 0), orbit).add(at);
-    if (camera.aspect < 1.25) pos.sub(at).multiplyScalar(Math.min(1.7, 1.3 / camera.aspect)).add(at);  // square or portrait: step back to keep the part in frame
-    house.updateMatrixWorld(true);
-    return { pos: pos.applyMatrix4(house.matrixWorld), at: at.applyMatrix4(house.matrixWorld) };
+    const at = V(VIEWS[mode].at), pos = V(VIEWS[mode].pos).sub(at).applyAxisAngle(UP, orbit);
+    if (camera.aspect < 1.2) pos.multiplyScalar(Math.min(1.6, 1.2 / camera.aspect));       // square or portrait: step back to keep the part in frame
+    return { pos: pos.add(at).applyMatrix4(house.matrixWorld), at: at.applyMatrix4(house.matrixWorld) };
   };
   const startFlight = () => { cam.from.pos.copy(camera.position); cam.from.at.copy(cam.at); cam.t = 0; };
+  let entry: { path: THREE.CatmullRomCurve3; from: THREE.Vector3; t: number; done: () => void } | null = null;
 
-  let sweepJob: { part: PartId; b: Finish; t0: number; ms: number; tool: Tool; done: () => void } | null = null;
+  const setFinish = (u: Record<string, U>, k: "A" | "B", f: Finish) => {
+    (u[`u${k}Col`].value as THREE.Color).set(f.color);
+    u[`u${k}Rough`].value = f.rough; u[`u${k}Metal`].value = f.metal; u[`u${k}Crack`].value = f.crack; u[`u${k}Rust`].value = f.rust;
+  };
+  let job: { part: OutPart; b: Finish; t0: number; ms: number; tool: Tool; done: () => void } | null = null;
   const finishSweep = () => {
-    if (!sweepJob) return;
-    const g = groups[sweepJob.part];
-    setFinish(g.u, "A", sweepJob.b); g.a = { ...sweepJob.b }; g.u.uP.value = 0;
-    for (const t of Object.values(tools)) t.visible = false;
-    const done = sweepJob.done; sweepJob = null; done();
+    if (!job) return;
+    const { u } = groups[job.part], done = job.done;
+    setFinish(u, "A", job.b); u.uP.value = 0; tool.hide(); job = null; done();
   };
 
   /* --- loop */
-  let raf = 0, on = false, last = performance.now();
-  const ray = new THREE.Raycaster();
-  const hoverGlow = new THREE.Color(0xc99a4e);
-  let hovered: PartId | null = null;
-
+  let raf = 0, on = false, last = performance.now(), slow = 0;
   const frame = (now: number) => {
     raf = on ? requestAnimationFrame(frame) : 0;
-    const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    if (!mode) {
-      if (!opts.calm) spin += (0.12 + spinV) * dt;
-      spinV *= Math.pow(0.04, dt);
-      if (Math.abs(spinV) < 0.002) spinV = 0;
-      if (opts.calm) { spin += spinV * dt; }
-    } else {
-      orbit += (orbitT - orbit) * Math.min(1, dt * 6);
-    }
-    table.rotation.y = spin;
-    table.updateMatrixWorld(true);
-    (shared.houseInv.value as THREE.Matrix4).copy(house.matrixWorld).invert();
+    const raw = now - last, dt = Math.min(0.05, raw / 1000); last = now;
+    // slow device: step the resolution down
+    if (on && raw > 34 && raw < 400) { if (++slow > 45 && renderer.getPixelRatio() > 1) { slow = 0; renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() - 0.25)); renderer.setSize(w, h, false); } } else slow = Math.max(0, slow - 1);
+    if (!mode && !entry) { if (!calm) spin += (0.07 + spinV) * dt; else spin += spinV * dt; spinV *= Math.pow(0.04, dt); if (Math.abs(spinV) < 0.002) spinV = 0; }
+    orbit += (orbitT - orbit) * Math.min(1, dt * 6); lift += (liftT - lift) * Math.min(1, dt * 6);
+    table.rotation.y = spin; table.updateMatrixWorld(true);
+    houseInv.value.copy(gltf.scene.matrixWorld).invert();
 
-    const tg = target();
-    if (cam.t < 1) {
-      cam.t = Math.min(1, cam.t + (dt * 1000) / (opts.calm ? 1 : cam.dur));
-      const e = ease(cam.t);
-      camera.position.lerpVectors(cam.from.pos, tg.pos, e);
-      cam.at.lerpVectors(cam.from.at, tg.at, e);
-    } else { camera.position.copy(tg.pos); cam.at.copy(tg.at); }
+    if (entry) {
+      entry.t = Math.min(1, entry.t + (dt * 1000) / (calm ? 1 : 2900));
+      const e = ease(entry.t), door = THREE.MathUtils.smoothstep(entry.t, 0.42, 0.74);
+      leaf.rotation.y = door * 1.5; hall.visible = door > 0;
+      entry.path.getPointAt(e, camera.position); camera.position.applyMatrix4(house.matrixWorld);
+      cam.at.lerpVectors(entry.from, V([-1.35, 1.45, -1]).applyMatrix4(house.matrixWorld), Math.min(1, e * 1.6));
+      if (entry.t >= 1) { const d = entry.done; entry = null; d(); }
+    } else {
+      const tg = target();
+      if (cam.t < 1) {
+        cam.t = Math.min(1, cam.t + (dt * 1000) / (calm ? 1 : 1500)); const e = ease(cam.t);
+        camera.position.lerpVectors(cam.from.pos, tg.pos, e); cam.at.lerpVectors(cam.from.at, tg.at, e);
+        camera.position.y = Math.max(camera.position.y, 0.6);
+      } else { camera.position.copy(tg.pos); cam.at.copy(tg.at); }
+    }
     camera.lookAt(cam.at);
 
-    if (sweepJob) {
-      const g = groups[sweepJob.part];
-      const k = Math.min(1, (now - sweepJob.t0) / sweepJob.ms);
-      const p = opts.calm ? 1 : k;
-      g.u.uP.value = p;
-      if (sweepJob.tool !== "none") {
-        const tool = tools[sweepJob.tool];
-        tool.visible = !opts.calm;
-        const edge = p * 1.12 - 0.05;
-        tool.position.lerpVectors(g.tool.from, g.tool.to, Math.max(0, Math.min(1, edge)));
-        tool.position.addScaledVector(g.tool.face, 0.09);
-        if (g.tool.face.y > 0.5) { tool.rotation.set(-Math.PI / 2, 0, 0); tool.position.z += Math.sin(now / 160) * 0.5; }
-        else { tool.position.y += Math.sin(now / 170) * 0.55; tool.rotation.set(0, Math.atan2(g.tool.face.x, g.tool.face.z), sweepJob.tool === "roller" ? 0 : -0.3); }
+    if (job) {
+      const s = SWEEP[job.part], k = Math.min(1, (now - job.t0) / job.ms), p = calm ? 1 : k;
+      groups[job.part].u.uP.value = p;
+      if (job.tool !== "none" && !calm) {
+        const x = s.x[0] + (s.x[1] - s.x[0]) * THREE.MathUtils.clamp(p * 1.16 - 0.08, 0, 1), mid = (s.y[0] + s.y[1]) / 2, y = mid + Math.sin(now / 210) * (s.y[1] - s.y[0]) * 0.5;
+        const pl = planes[job.part];
+        if (job.part === "roof") pl.o.y = x > -5 && x < 2.7 ? 6.67 : 3.53;      // the side roofs are a floor lower
+        tool.place(job.tool as ToolKind, job.b.color, pl, x, y, 0, y - lastY, true, null, s.big); lastY = y;
       }
       if (k >= 1) finishSweep();
     }
+    if (envDue && now >= envDue) { envDue = 0; capture(); }
     renderer.render(scene, camera);
   };
 
-  const ndc = (x: number, y: number) => new THREE.Vector2((x / w) * 2 - 1, -(y / h) * 2 + 1);
+  const ray = new THREE.Raycaster(), nd = new THREE.Vector2(), glowC = new THREE.Color(0xc99a4e);
   const partAt = (x: number, y: number): PartId | null => {
-    ray.setFromCamera(ndc(x, y), camera);
-    const hit = ray.intersectObjects(house.children, false).find((i) => i.object.visible);
-    return (hit?.object.userData.part as PartId | undefined) ?? null;
+    nd.set((x / w) * 2 - 1, -(y / h) * 2 + 1); ray.setFromCamera(nd, camera);
+    return (ray.intersectObjects(hits, false)[0]?.object.userData.part as PartId | undefined) ?? null;
   };
+  let hovered: OutPart | null = null;
   const glow = (p: PartId | null) => {
-    if (hovered === p) return;
+    const q = p && p in groups ? (p as OutPart) : null;
+    if (hovered === q) return;
     if (hovered) groups[hovered].mat.emissive.setRGB(0, 0, 0);
-    hovered = p;
-    if (p) groups[p].mat.emissive.copy(hoverGlow).multiplyScalar(0.22);
+    hovered = q; if (q) groups[q].mat.emissive.copy(glowC).multiplyScalar(0.16);
   };
+  // a finger or pointer over 200k triangles: look at most every 60 ms
+  let hoverAt = 0, hoverWas: PartId | null = null;
 
   const api: HouseScene = {
-    go(part) {
-      glow(null);
-      mode = part; orbit = orbitT = 0;
-      startFlight();
-    },
-    set(part, f) { const g = groups[part]; setFinish(g.u, "A", f); setFinish(g.u, "B", f); g.a = { ...f }; g.u.uP.value = 0; },
-    sweep(part, f, ms, tool) {
+    go(part) { glow(null); mode = part; orbitT = orbit = 0; leaf.rotation.y = 0; hall.visible = false; startFlight(); },
+    set(part, f) { const { u } = groups[part]; setFinish(u, "A", f); setFinish(u, "B", f); u.uP.value = 0; },
+    sweep(part, f, ms, t) {
       finishSweep();
-      return new Promise<void>((resolve) => {
-        const g = groups[part];
-        setFinish(g.u, "B", f);
-        if (tool !== "none") (wetMat.color as THREE.Color).set(f.color);
-        sweepJob = { part, b: f, t0: performance.now(), ms: opts.calm ? 1 : ms, tool, done: resolve };
-      });
+      return new Promise<void>((done) => { setFinish(groups[part].u, "B", f); job = { part, b: f, t0: performance.now(), ms: calm ? 1 : ms * (part === "facade" || part === "roof" ? 1.35 : 1), tool: t, done }; });
     },
     stop() { finishSweep(); },
-    hover(x, y) { if (mode) { glow(null); return null; } const p = partAt(x, y); glow(p); return p; },
-    pick(x, y) { return partAt(x, y); },
+    time: applyTime,
+    enter() {
+      finishSweep(); glow(null); mode = null;
+      return new Promise((done) => {
+        house.updateMatrixWorld(true);
+        const from = camera.position.clone().applyMatrix4(house.matrixWorld.clone().invert()), side = Math.sign(from.x || 1), pts = [from];
+        // from behind the house, come round it first; then over the gate, up the path and through the door
+        if (from.z < 4) pts.push(new THREE.Vector3(side * 15, 5, Math.min(from.z + 8, 3)), new THREE.Vector3(side * 9, 4, 11));
+        pts.push(V([-1.35, 2.5, 8.4]), V([-1.35, 1.9, 4.4]), V([-1.35, 1.6, 1.6]), V([-1.35, 1.58, 0.35]));
+        entry = { path: new THREE.CatmullRomCurve3(pts, false, "centripetal"), from: cam.at.clone(), t: 0, done };
+        if (!on) { entry = null; done(); }
+      });
+    },
+    hover(x, y) { if (mode || entry) { glow(null); return null; } const now = performance.now(); if (now - hoverAt < 60) return hoverWas; hoverAt = now; hoverWas = partAt(x, y); glow(hoverWas); return hoverWas; },
+    pick: partAt,
     drag(dx, dy) {
-      if (!mode) { spin += dx * 0.008; spinV = dx * 0.4; lift = Math.max(-0.3, Math.min(0.6, lift + dy * 0.004)); }
-      else { orbitT = Math.max(-0.7, Math.min(0.7, orbitT + dx * 0.005)); }
+      if (entry) return;
+      if (!mode) { spin += dx * 0.007; spinV = dx * 0.35; liftT = THREE.MathUtils.clamp(liftT + dy * 0.003, -0.2, 0.75); }
+      else orbitT = THREE.MathUtils.clamp(orbitT - dx * 0.005, -0.6, 0.6);
     },
-    running(v) {
-      if (v === on) return;
-      on = v;
-      if (on) { last = performance.now(); raf = requestAnimationFrame(frame); }
-      else cancelAnimationFrame(raf);
-    },
+    running(v) { if (v === on) return; on = v; if (on) { last = performance.now(); raf = requestAnimationFrame(frame); } else cancelAnimationFrame(raf); },
     resize() {
-      const r = canvas.getBoundingClientRect();
-      w = Math.max(1, r.width); h = Math.max(1, r.height);
-      renderer.setSize(w, h, false);
-      camera.aspect = w / h;
-      camera.fov = camera.aspect < 1 ? 46 : 38;
-      camera.updateProjectionMatrix();
+      const r = canvas.getBoundingClientRect(); w = Math.max(1, r.width); h = Math.max(1, r.height);
+      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); sky.uAsp.value = camera.aspect;
       if (!on) frame(performance.now());
     },
     dispose() {
-      on = false; cancelAnimationFrame(raf);
-      geos.forEach((g) => g.dispose());
-      ownMats.forEach((m) => m.dispose());
-      Object.values(groups).forEach((g) => g.mat.dispose());
-      [toolMat, handleMat].forEach((m) => m.dispose());
-      textures.forEach((t) => t.dispose());
-      env.dispose(); pmrem.dispose(); renderer.dispose();
+      on = false; cancelAnimationFrame(raf); env?.dispose(); disposeLight(light);
+      gltf.scene.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).geometry.dispose(); });
+      trash.forEach((t) => t.dispose()); renderer.dispose();
     },
   };
 
-  // first frame: overview
+  applyTime(opts.time); capture(); envDue = 0;
+  for (const t of [light.uLmSky, light.uLmSun, light.uLmLamps]) { renderer.initTexture(t.value!); await tick(); }
+  const r0 = canvas.getBoundingClientRect(); camera.aspect = Math.max(1, r0.width) / Math.max(1, r0.height);
+  const ov = overview(); camera.position.copy(ov.pos); cam.at.copy(ov.at); camera.lookAt(cam.at); camera.updateMatrixWorld(true);
+  await renderer.compileAsync(scene, camera);
   api.resize();
-  const ov = overview();
-  camera.position.copy(ov.pos); cam.at.copy(ov.at);
   return api;
 }

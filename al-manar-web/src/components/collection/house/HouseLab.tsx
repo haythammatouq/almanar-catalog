@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { collection as C } from "@/content/collection";
 import { colorById, type PaletteColor } from "@/content/palette";
@@ -8,9 +8,19 @@ import { getCategory, type CollectionProduct } from "@/data/collection";
 import { useQuery } from "@/lib/query-state";
 import { PackFigure } from "../PackFigure";
 import { modalHost, openProduct } from "../product-modal";
-import type { HouseScene, PartId } from "./houseScene";
+import dynamic from "next/dynamic";
+import { asset } from "@/lib/asset";
+import type { HouseScene, OutPart, PartId } from "./houseScene";
+import type { SpotId } from "./walk/walkScene";
+import type { GroupId } from "./walk/products";
 import { DEFAULT_COLOUR, START, plan, productsFor, result, roughOf, takesColour } from "./lab";
 import "./house.css";
+
+const WalkIn = dynamic(() => import("./walk/WalkIn").then((m) => m.WalkIn), { ssr: false });
+const W = C.walk;
+/** Painted by hand inside the house, not on the model. */
+const isInside = (p: PartId): p is "inside" | "prep" => p === "inside" || p === "prep";
+const EVENING = 0.66;
 
 export const PARTS: { id: PartId; category: string }[] = [
   { id: "inside", category: "interior-paints" },
@@ -26,7 +36,9 @@ const SWATCHES = ["whites-02", "neutrals-04", "sand-03", "gold-05", "earth-06", 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
- * The paint lab (room guide, 3D): a house on a turntable. The parts list and a tap on the model choose a part;
+ * The paint lab (room guide, 3D): a villa on its plot, from morning to night. "Enter the house" opens its door
+ * into the walk-in rooms (walk/WalkIn.tsx), where the visitor paints by hand; the inside parts lead there too.
+ * The parts list and a tap on the model choose a part;
  * the camera flies there and the chosen product is shown applied, step by step, with the product's own
  * instructions as captions. A new product or colour is applied straight away. Mounted only with WebGL; the
  * room guide keeps its drawn house otherwise. Reduced motion: no spin, no flights, each stage appears at once.
@@ -35,12 +47,15 @@ export function HouseLab({ locale: l, base, onLeave }: { locale: Locale; base: s
   const canvas = useRef<HTMLCanvasElement>(null);
   const scene = useRef<HouseScene | null>(null);
   const [ready, setReady] = useState(false);
-  const [part, setPart] = useState<PartId | null>(null);
+  const [part, setPart] = useState<OutPart | null>(null);
+  const [time, setTime] = useState(EVENING);
+  const [inside, setInside] = useState<{ start: SpotId; group: GroupId } | null>(null), [entering, setEntering] = useState(false);
+  const busy = useRef(false);
   const [slug, setSlug] = useState<Record<string, string>>({});
   const [colour, setColour] = useState<Record<string, string>>({});
   const [step, setStep] = useState(-1);
   const [playing, setPlaying] = useState(false);
-  const token = useRef(0);
+  const token = useRef(0), hold = useRef(false), wakeRef = useRef(() => {});
   const chooseRef = useRef<(p: PartId | null) => void>(() => {});
   const [, setQuery] = useQuery();
 
@@ -57,13 +72,15 @@ export function HouseLab({ locale: l, base, onLeave }: { locale: Locale; base: s
     if (!el) return;
     let s: HouseScene | null = null, io: IntersectionObserver | null = null, ro: ResizeObserver | null = null, dead = false;
     const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const vis = () => s?.running(document.visibilityState === "visible" && on);
+    const vis = () => s?.running(document.visibilityState === "visible" && on && !hold.current);
+    wakeRef.current = vis;
     let on = false;
     // build the house only when the visitor comes near it, and in an idle moment, so the page starts light
     const build = async () => {
       const { createHouse } = await import("./houseScene");
       if (dead || s) return;
-      try { s = createHouse(el, { initial: START, calm }); } catch { onLeave?.(); return; }
+      try { s = await createHouse(el, { initial: START, calm, time: EVENING }); } catch (e) { console.error(e); if (!dead) onLeave?.(); return; }
+      if (dead) { s.dispose(); return; }
       scene.current = s;
       setReady(true);
       ro = new ResizeObserver(() => s?.resize());
@@ -110,7 +127,7 @@ export function HouseLab({ locale: l, base, onLeave }: { locale: Locale; base: s
   });
 
   /* --- the demonstration: the product's own steps, each shown on the surface */
-  const play = async (p: PartId, prod: CollectionProduct, colourHex: string, from: "start" | "now") => {
+  const play = async (p: OutPart, prod: CollectionProduct, colourHex: string, from: "start" | "now") => {
     const s = scene.current;
     if (!s) return;
     const my = ++token.current;
@@ -136,7 +153,27 @@ export function HouseLab({ locale: l, base, onLeave }: { locale: Locale; base: s
     if (token.current === my) { setPlaying(false); }
   };
 
+  /** The door opens, the camera goes through it, and the rooms take over the whole screen. */
+  const enter = async (start: SpotId, group: GroupId) => {
+    if (busy.current || !scene.current) return;
+    busy.current = true; token.current++;
+    setPart(null); setStep(-1); setPlaying(false); setEntering(true);
+    canvas.current?.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    // what the rooms need first is on its way while the door opens
+    for (const f of ["interior.glb", "interior.json"]) void fetch(asset(`/media/house/${f}`)).catch(() => {});
+    void import("./walk/walkScene");
+    await scene.current.enter();
+    hold.current = true; wakeRef.current();
+    setInside({ start, group });
+  };
+  const leave = useCallback(() => {
+    setInside(null); setEntering(false); busy.current = false; hold.current = false; scene.current?.go(null); wakeRef.current();
+    document.querySelector<HTMLElement>(".hl__enter")?.focus({ preventScroll: true });
+  }, []);
+
   const choose = (p: PartId | null) => {
+    if (busy.current) return;
+    if (p && isInside(p)) { void enter(p === "prep" ? "hall_mid" : "living_a", p === "prep" ? "putty" : "walls"); return; }
     token.current++;
     scene.current?.stop();
     setPart(p); setStep(-1); setPlaying(false);
@@ -167,10 +204,24 @@ export function HouseLab({ locale: l, base, onLeave }: { locale: Locale; base: s
   const cat = part ? getCategory(PARTS.find((x) => x.id === part)!.category) : undefined;
 
   return (
-    <div className="hl" data-part={part ?? "house"} data-ready={ready}>
+    <div className="hl" data-part={part ?? "house"} data-ready={ready} data-entering={entering}>
+      {inside && <WalkIn locale={l} start={inside.start} group={inside.group} onClose={leave} />}
       <div className="hl__stage">
         <canvas ref={canvas} className="hl__canvas" role="img" aria-label={C.guide.lab.label[l]} />
         {!ready && <p className="hl__loading">{C.guide.lab.loading[l]}</p>}
+        {ready && (
+          <div className="hl__door" data-small={!!part}>
+            <p>{W.title[l]}</p>
+            <button type="button" className="hl__enter" onClick={() => void enter("hall_in", "walls")}>{W.enter[l]}</button>
+          </div>
+        )}
+        {ready && (
+          <label className="hl__time">
+            <span>{W.times[time < 0.15 ? "morning" : time < 0.45 ? "noon" : time < 0.74 ? "sunset" : "night"][l]}</span>
+            <input type="range" min={0} max={1} step={0.01} value={time} aria-label={W.time[l]} onChange={(e) => { setTime(+e.target.value); scene.current?.time(+e.target.value); }} />
+          </label>
+        )}
+        <div className="hl__flash" aria-hidden="true" />
         <p className="hl__hint" aria-hidden="true">{part ? C.guide.lab.hintPart[l] : C.guide.lab.hint[l]}</p>
         {part && step >= 0 && steps[step] && (
           <p className="hl__caption" key={`${part}-${step}`} aria-live="polite">
@@ -187,7 +238,7 @@ export function HouseLab({ locale: l, base, onLeave }: { locale: Locale; base: s
           ))}
         </ul>
 
-        {!part && <p className="hl__lead">{C.guide.lab.intro[l]}</p>}
+        {!part && <p className="hl__lead">{W.lead[l]}</p>}
 
         {part && product && (
           <div className="hl__body" key={part}>

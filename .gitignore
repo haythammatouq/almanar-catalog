@@ -29,3 +29,7 @@ production/blender/renders/v7_seq/
 production/blender/renders/v7_keys/
 production/blender/scenes/am_v7_test.blend
 al-manar-web/test-results-dev/
+
+# House light bakes (raw, 25 MB each; regenerate with build_house_*.py) and Python caches
+production/blender/renders/v10/house_bake/
+__pycache__/
