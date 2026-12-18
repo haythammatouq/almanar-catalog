@@ -49,7 +49,8 @@ export function Motion() {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: hero, start: "top top", end: desk ? "+=120%" : "bottom top",
-            pin: desk, scrub: true, onUpdate: (s) => send(s.progress),
+            pin: desk, pinSpacer: hero.closest<HTMLElement>("[data-hero-pin]") ?? undefined,
+            scrub: true, onUpdate: (s) => send(s.progress),
           },
         });
         // Only elements without CSS entrance animations are tweened, always with explicit start values:
@@ -123,27 +124,49 @@ export function Motion() {
 
     // A refresh puts the scroll back where it was. If the visitor has just followed a link to a section (the
     // menu, early in the load), that would stop them short: take them on to the section afterwards.
-    // The jump stays pending until the section is reached or the visitor scrolls by themselves; every refresh
-    // (ours on load, and ScrollTrigger's own) takes them on to it.
-    let pending: string | null = null;
-    const target = () => (pending ? document.getElementById(pending) : null);
-    // the browser's own jump can be dropped while the page is busy starting up: always go there ourselves too
-    const onHash = () => { pending = decodeURIComponent(location.hash.slice(1)) || null; resume(); };
+    // Jumps to a section (the menu, the hero buttons, a link straight to one). The browser's own smooth scroll
+    // can be cut short while the page starts (a ScrollTrigger refresh or pin writes the scroll position), so the
+    // page carries the jump itself: it goes on until the section is reached, the visitor scrolls by themselves,
+    // or 8 s have passed (a single refresh writes the scroll several times, so tries are not counted).
+    let pending: string | null = decodeURIComponent(location.hash.slice(1)) || null;
+    let since = performance.now(), again = 0;
+    const target = () => (pending && performance.now() - since < 8000 ? document.getElementById(pending) : null);
+    const resume = () => { if (target()) requestAnimationFrame(() => target()?.scrollIntoView()); };
+    const retry = () => { clearTimeout(again); again = window.setTimeout(resume, 120); };
+    const reached = (t: HTMLElement) => {
+      const pad = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      const bottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      return Math.abs(t.getBoundingClientRect().top - pad) < 40 || bottom;
+    };
+    const onEnd = () => { const t = target(); if (!t) return; if (reached(t)) pending = null; else retry(); };
     const own = () => { pending = null; };
-    const resume = () => { const t = target(); if (t) requestAnimationFrame(() => target()?.scrollIntoView()); };
-    const arrived = () => { const t = target(); if (t && Math.abs(t.getBoundingClientRect().top) < window.innerHeight / 2) pending = null; };
+    const onClick = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest<HTMLAnchorElement>('a[href^="#"]');
+      const id = a ? decodeURIComponent(a.getAttribute("href")!.slice(1)) : "";
+      if (!id || !document.getElementById(id)) return;
+      e.preventDefault();
+      history.pushState(history.state, "", `#${encodeURIComponent(id)}`);
+      pending = id; since = performance.now();
+      resume();
+    };
+    const onHash = () => { pending = decodeURIComponent(location.hash.slice(1)) || null; since = performance.now(); resume(); };
     const refresh = () => ScrollTrigger.refresh();
     const mine = ["wheel", "touchstart", "keydown"] as const;
+    document.addEventListener("click", onClick);
     window.addEventListener("hashchange", onHash);
-    window.addEventListener("scrollend", arrived);
+    window.addEventListener("scrollend", onEnd);
     for (const e of mine) window.addEventListener(e, own, { passive: true });
     ScrollTrigger.addEventListener("refresh", resume);
+    resume();   // the pins above now exist: finish a jump made before they did
     document.fonts?.ready.then(refresh);
     window.addEventListener("load", refresh);
     return () => {
       window.removeEventListener("load", refresh);
+      clearTimeout(again);
+      document.removeEventListener("click", onClick);
       window.removeEventListener("hashchange", onHash);
-      window.removeEventListener("scrollend", arrived);
+      window.removeEventListener("scrollend", onEnd);
       for (const e of mine) window.removeEventListener(e, own);
       ScrollTrigger.removeEventListener("refresh", resume);
       mm.revert();

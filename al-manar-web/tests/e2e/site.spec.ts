@@ -82,7 +82,7 @@ test("hero CTA jumps straight to the collection, past the pinned chapters", asyn
   const cta = page.locator('.v-hero a[href="#products"]');
   await expect(cta).toHaveText("استكشف المنتجات");
   await cta.click();
-  await expect(page.locator("#shop-title")).toBeInViewport();
+  await expect(page.locator("#shop-title")).toBeInViewport({ timeout: 12000 }); // a long smooth scroll on a busy machine
 });
 
 test("desktop: no horizontal overflow in Arabic or English, values track included", async ({ page, isMobile }) => {

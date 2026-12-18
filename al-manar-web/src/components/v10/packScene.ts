@@ -42,8 +42,8 @@ const PLACES = [
 
 /** Per-theme stage: dark is a lamp in a black room, light is the same lamp in a sunlit one. */
 const LOOK = {
-  dark: { bg: "#0B0A09", floor: "#16130f", sky: "#f3ede3", ground: "#0b0a09", hemi: 0.06, env: 0.28, key: 42, rim: 3.2, exposure: 1.05 },
-  light: { bg: "#F3EEE6", floor: "#E2D8CA", sky: "#fff8ee", ground: "#d8cfc2", hemi: 1.1, env: 0.6, key: 22, rim: 1.4, exposure: 1.0 },
+  dark: { bg: "#0B0A09", floor: "#16130f", sky: "#f3ede3", ground: "#0b0a09", hemi: 0.06, env: 0.28, key: 42, rim: 3.2, exposure: 0.9 },
+  light: { bg: "#F3EEE6", floor: "#E2D8CA", sky: "#fff8ee", ground: "#d8cfc2", hemi: 1.1, env: 0.6, key: 22, rim: 1.4, exposure: 0.86 },
 } as const;
 
 const ease = (t: number) => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
@@ -51,9 +51,15 @@ const LID_Y = 0.39;
 
 export function createPackScene(canvas: HTMLCanvasElement, opts: Opts): PackScene {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  // Sharp print: render above the screen's own pixels (1.5x on ordinary screens, 2x on dense ones), and step
+  // down by itself, quickly, if the device cannot hold the frame rate (see frame()).
+  const dpr = window.devicePixelRatio || 1;
+  const minRatio = Math.min(dpr, 1);
+  let ratio = Math.min(2, Math.max(1.5, dpr));
+  renderer.setPixelRatio(ratio);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  // neutral keeps the pack colours and the print's contrast as printed (ACES flattened and shifted them)
+  renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.05;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -150,7 +156,8 @@ export function createPackScene(canvas: HTMLCanvasElement, opts: Opts): PackScen
   const labelTex = (url: string) => new Promise<THREE.Texture>((res, rej) => loader.load(url, (t) => {
     t.flipY = false; // glTF texture convention: the first row is the label's top
     t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    t.minFilter = THREE.LinearMipmapLinearFilter;
     res(t);
   }, undefined, rej));
 
@@ -171,7 +178,16 @@ export function createPackScene(canvas: HTMLCanvasElement, opts: Opts): PackScen
         m.castShadow = true;
         m.receiveShadow = true;
         const mat = (m.material as THREE.MeshPhysicalMaterial).clone();
-        if (m.name === "Label") { mat.map = labels[i]; mat.needsUpdate = true; }
+        if (m.name === "Label") {
+          mat.map = labels[i];
+          // read the label from a sharper mip level than the GPU would pick: small print stays crisp
+          mat.onBeforeCompile = (sh) => {
+            sh.fragmentShader = sh.fragmentShader.replace("#include <map_fragment>",
+              THREE.ShaderChunk.map_fragment.replace("texture2D( map, vMapUv )", "texture2D( map, vMapUv, -0.75 )"));
+          };
+          mat.customProgramCacheKey = () => "label-sharp";
+          mat.needsUpdate = true;
+        }
         else if (m.name !== "Bail" && m.name !== "Paint" && "color" in mat) mat.color.copy(plastic);
         m.material = mat;
       });
@@ -214,11 +230,24 @@ export function createPackScene(canvas: HTMLCanvasElement, opts: Opts): PackScen
   }
 
   let fit = 4.2;
+  const slow: number[] = [];
+  let strikes = 0;
   function frame() {
     raf = 0;
     if (disposed || !visible || document.hidden) return;
     const now = performance.now();
-    const dt = Math.min((now - last) / 1000, 0.05);
+    const raw = now - last;
+    const dt = Math.min(raw / 1000, 0.05);
+    // from 2 s after the pails arrive (start-up work elsewhere on the page is over): every 12 frames, if two
+    // windows in a row average under 30 fps (slow frames count fully), step the resolution down
+    if (ratio > minRatio && ready && elapsed - readyAt > 2) {
+      slow.push(raw);
+      if (slow.length === 12) {
+        strikes = slow.reduce((a, b) => a + b, 0) / 12 > 34 ? strikes + 1 : 0;
+        if (strikes === 2) { strikes = 0; ratio = Math.max(minRatio, ratio - 0.5); renderer.setPixelRatio(ratio); resize(); }
+        slow.length = 0;
+      }
+    }
     last = now; elapsed += dt;
     const t = elapsed;
     const k = 1 - Math.pow(0.0015, dt);       // frame-rate independent smoothing

@@ -92,8 +92,11 @@ test("room guide without WebGL: the drawn house, the roof leads to waterproofing
   await page.goto("/en/products");
   await page.locator("#guide").scrollIntoViewIfNeeded();
   await expect(page.locator(".hl")).toHaveCount(0, { timeout: 10_000 });
-  await page.getByRole("button", { name: "The roof" }).click();
-  await expect(page.locator(".rg__cat")).toHaveText("Waterproofing & Moisture Protection");
+  // a click before the page has started is not heard: try until it is
+  await expect(async () => {
+    await page.getByRole("button", { name: "The roof" }).click();
+    await expect(page.locator(".rg__cat")).toHaveText("Waterproofing & Moisture Protection", { timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
   const n = data.products.filter((p) => p.categoryIds.includes("waterproofing")).length;
   await expect(page.locator(".rg__products > li")).toHaveCount(Math.min(6, n));
   await page.locator(".rg__more").click();

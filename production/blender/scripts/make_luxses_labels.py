@@ -13,7 +13,7 @@ narrow the pail to the photo's proportions) and the lid colour.
 
 Run: blender -b --factory-startup -P production/blender/scripts/make_luxses_labels.py
 In:  al-manar-web/public/media/products/<file>.png (catalog masters, never modified)
-Out: al-manar-web/public/media/v10/lux/<id>.png (2048 x 512) and al-manar-web/src/data/hero-pyramid.json
+Out: al-manar-web/public/media/v10/lux/<id>.png (4096 x 1024) and al-manar-web/src/data/hero-pyramid.json
 """
 import json
 import math
@@ -37,7 +37,7 @@ PACKS = [
     ("am-20", "20-Luxses-Vinyl-Silk-Large.png"),
     ("am-21", "21-Luxses-Polycoat-Large-Tall.png"),
 ]
-W, H = 2048, 512
+W, H = 4096, 1024   # twice the texels of the 2048 cut: the print stays sharp up close and on 2x screens
 PHI_MAX = math.radians(72)
 BLEND = math.radians(10)
 MODEL_H, MODEL_D = 0.316, 0.334   # the hero GLB's label band (height, diameter)

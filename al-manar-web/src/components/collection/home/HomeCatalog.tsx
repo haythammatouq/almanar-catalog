@@ -75,10 +75,10 @@ export function HomeCatalog({ locale: l }: { locale: Locale }) {
         <Warehouse bays={warehouseBays(l)} stops={sizeStops(l)} copy={wareCopy(l)} />
       </section>
 
+      <RoomGuide locale={l} base={base} />
+
       {/* its own box, so the sticky search bar stops at the end of the catalog */}
       <div className="cx-home-browse"><CollectionBrowser locale={l} plates={false} /></div>
-
-      <RoomGuide locale={l} base={base} />
       <p className="wrap cx-notice">{C.notice[l]}</p>
     </div>
   );

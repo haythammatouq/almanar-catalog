@@ -29,7 +29,7 @@ export function Warehouse({ bays, stops, copy }: { bays: WareBay[]; stops: WareS
   const scene = useRef<WarehouseScene | null>(null);
   const trigger = useRef<ScrollTrigger | null>(null);
   const router = useRouter();
-  const [state, setState] = useState<"off" | "loading" | "ready">("off");
+  const [state, setState] = useState<"off" | "loading" | "ready">("loading"); // in the HTML from the start, so its height never makes the page jump
   const [bay, setBay] = useState(0);
   const [hover, setHover] = useState<{ p: WarePack; x: number; y: number; flip: boolean } | null>(null);
   const [brand, setBrand] = useState<string | null>(null);
@@ -38,11 +38,10 @@ export function Warehouse({ bays, stops, copy }: { bays: WareBay[]; stops: WareS
   const fmt = (n: number) => new Intl.NumberFormat(copy.locale === "ar" ? "ar-JO" : "en-US").format(n);
 
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // no throwaway WebGL context: it starts the GPU process early and can freeze the page start
-    if (!("WebGLRenderingContext" in window)) return;
-    const on = requestAnimationFrame(() => setState("loading"));
-    return () => cancelAnimationFrame(on);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "WebGLRenderingContext" in window) return;
+    const off = requestAnimationFrame(() => setState("off"));   // reduced motion (already hidden by CSS) or no WebGL
+    return () => cancelAnimationFrame(off);
   }, []);
 
   const mounted = state !== "off";
