@@ -1,22 +1,11 @@
 import type { L10n } from "@/i18n/config";
-import { about, headlines } from "./company";
+import { about } from "./company";
 
 /**
  * V10 "Light reveals colour" homepage copy. Facts come only from company.ts (client-supplied, spec §13).
  * Headlines are the spec §5 creative proposals: editable, not registered slogans.
  */
 export const v10 = {
-  hero: {
-    kicker: { ar: "منذ 1990 · عمّان", en: "Since 1990 · Amman" } satisfies L10n,
-    lines: [
-      { ar: "أكثر من لون…", en: "Beyond Color." },
-      { ar: "جودة تصنع الفرق.", en: "Built on Trust." },
-    ] satisfies L10n[],
-    support: headlines.supporting,
-    products: { ar: "استكشف المنتجات", en: "Explore the products" } satisfies L10n,
-    story: { ar: "اكتشف قصتنا", en: "Discover our story" } satisfies L10n,
-    scroll: { ar: "مرّر للأسفل", en: "Scroll" } satisfies L10n,
-  },
   chapters: {
     origin: {
       label: { ar: "قصتنا", en: "Our story" } satisfies L10n,

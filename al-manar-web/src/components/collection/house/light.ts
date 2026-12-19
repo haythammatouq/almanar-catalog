@@ -100,10 +100,11 @@ export function lit(mat: THREE.MeshStandardMaterial, set: LightSet, mix: Mix, ke
 const SOURCES = ["sky", "sun", "lamps"] as const;
 /** The three light maps of an atlas; phones take the half-size files. */
 export async function loadLight(name: "shell" | "props" | "exterior", small: boolean, anisotropy: number): Promise<LightSet> {
-  const loader = new THREE.TextureLoader();
+  // decoded off the main thread: an <img> is decoded inside the upload and stops the page for that long
+  const loader = new THREE.ImageBitmapLoader().setOptions({ imageOrientation: "none", premultiplyAlpha: "none", colorSpaceConversion: "none" });
   const [ranges, ...tex] = await Promise.all([
     fetch(asset("/media/house/light.json")).then((r) => r.json() as Promise<Record<string, number>>),
-    ...SOURCES.map((s) => loader.loadAsync(asset(`/media/house/lm_${name}_${s}${small ? "_s" : ""}.webp`))),
+    ...SOURCES.map((s) => loader.loadAsync(asset(`/media/house/lm_${name}_${s}${small ? "_s" : ""}.webp`)).then((bmp) => { const t = new THREE.Texture(bmp); t.needsUpdate = true; return t; })),
   ]);
   for (const t of tex) { t.colorSpace = THREE.SRGBColorSpace; t.flipY = false; t.anisotropy = anisotropy; }
   return {

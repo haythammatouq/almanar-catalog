@@ -27,27 +27,38 @@ function relief(c: HTMLCanvasElement, strength: number) {
   const { width: w, height: h } = c;
   const src = c.getContext("2d")!.getImageData(0, 0, w, h).data;
   const out = new Uint8Array(w * h * 4);
-  const at = (x: number, y: number) => src[(((y + h) % h) * w + ((x + w) % w)) * 4] / 255;
+  const k = strength / 255;
   for (let y = 0; y < h; y++) {
+    const row = y * w, up = ((y + h - 1) % h) * w, down = ((y + 1) % h) * w;
     for (let x = 0; x < w; x++) {
-      const dx = (at(x - 1, y) - at(x + 1, y)) * strength, dy = (at(x, y + 1) - at(x, y - 1)) * strength;
-      const l = 1 / Math.hypot(dx, dy, 1), i = (y * w + x) * 4;
-      out[i] = (dx * l * 0.5 + 0.5) * 255; out[i + 1] = (dy * l * 0.5 + 0.5) * 255; out[i + 2] = (l * 0.5 + 0.5) * 255; out[i + 3] = at(x, y) * 255;
+      const dx = (src[(row + (x ? x - 1 : w - 1)) * 4] - src[(row + (x + 1 < w ? x + 1 : 0)) * 4]) * k;
+      const dy = (src[(down + x) * 4] - src[(up + x) * 4]) * k;
+      const l = 127.5 / Math.sqrt(dx * dx + dy * dy + 1), i = (row + x) * 4;
+      out[i] = dx * l + 127.5; out[i + 1] = dy * l + 127.5; out[i + 2] = l + 127.5; out[i + 3] = src[i];
     }
   }
   return tile(new THREE.DataTexture(out, w, h, THREE.RGBAFormat), false);
 }
+/** One soft round blob, white or black, drawn once and stamped (a new gradient per blob was slow). */
+const blob = (white: boolean) => canvas(128, 128, (g) => {
+  const c = white ? "255,255,255" : "0,0,0", gr = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  gr.addColorStop(0, `rgba(${c},1)`); gr.addColorStop(1, `rgba(${c},0)`);
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+});
+let blobs: [HTMLCanvasElement, HTMLCanvasElement] | null = null;
 /** Soft tiling blobs, the base of plaster and roller nap. */
 function speckle(g: G, w: number, h: number, n: number, r0: number, r1: number, a: number, seed: number) {
-  const r = rng(seed);
+  const r = rng(seed), [black, white] = (blobs ??= [blob(false), blob(true)]);
+  g.globalAlpha = a;
   for (let k = 0; k < n; k++) {
     const x = r() * w, y = r() * h, rad = r0 + r() * (r1 - r0), up = r() < 0.5;
-    for (const ox of [0, x < rad ? w : x > w - rad ? -w : 0]) for (const oy of [0, y < rad ? h : y > h - rad ? -h : 0]) {
-      const gr = g.createRadialGradient(x + ox, y + oy, 0, x + ox, y + oy, rad);
-      gr.addColorStop(0, up ? `rgba(255,255,255,${a})` : `rgba(0,0,0,${a})`); gr.addColorStop(1, up ? "rgba(255,255,255,0)" : "rgba(0,0,0,0)");
-      g.fillStyle = gr; g.fillRect(x + ox - rad, y + oy - rad, rad * 2, rad * 2);
-    }
+    const sx = x < rad ? w : x > w - rad ? -w : 0, sy = y < rad ? h : y > h - rad ? -h : 0, d = rad * 2, img = up ? white : black;
+    g.drawImage(img, x - rad, y - rad, d, d);
+    if (sx) g.drawImage(img, x + sx - rad, y - rad, d, d);
+    if (sy) g.drawImage(img, x - rad, y + sy - rad, d, d);
+    if (sx && sy) g.drawImage(img, x + sx - rad, y + sy - rad, d, d);
   }
+  g.globalAlpha = 1;
 }
 
 /** Old plaster: broad unevenness with a fine grain. */

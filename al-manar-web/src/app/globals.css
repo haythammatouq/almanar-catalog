@@ -77,7 +77,6 @@ html[dir="ltr"] .lux-link::after { --start-side: left; }
 .site-header::before {
   content: ""; position: absolute; inset: 0;
   background: color-mix(in oklab, var(--c-bg) 86%, transparent);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
   border-bottom: 1px solid transparent; transition: border-color var(--dur-base) ease;
 }
 .site-header.is-lifted::before { border-bottom-color: var(--c-line); }
@@ -234,14 +233,21 @@ html[lang="en"] .site-footer h2 { letter-spacing: 0.16em; text-transform: upperc
 .form-status { padding: var(--space-4); border-inline-start: 3px solid var(--c-gold); background: var(--c-surface); }
 @media (max-width: 700px) { .form { grid-template-columns: 1fr; } }
 
+/* over the homepage's first page the header is the same light paper, in both themes */
+.site-header.is-paper {
+  --c-bg: #f7f5f1; --c-bg-2: #ece7dd; --c-surface: #fff; --c-heading: #14264d; --c-text: #3d4860; --c-muted: #56617a; --c-border: #d9d2c5;
+  --c-gold: #94610f; --c-gold-line: #c08f3c; --c-gold-soft: rgb(185 133 47 / 0.12); --c-line: #dfd9cd;
+}
+.site-header::before { transition: background-color 0.3s ease, border-color var(--dur-base) ease; }
+
 /* ------------------------------------------------------------ V10 header additions: scroll-progress hairline */
-.site-header::after {
-  content: ""; position: absolute; inset-inline: 0; bottom: -1px; height: 1px; background: var(--c-gold);
-  transform: scaleX(var(--page-progress, 0)); transform-origin: var(--progress-origin, right);
+.site-header__progress {
+  position: absolute; inset-inline: 0; bottom: -1px; height: 1px; background: var(--c-gold);
+  transform: scaleX(0); transform-origin: var(--progress-origin, right);
   box-shadow: 0 0 10px var(--c-gold);
 }
 html[dir="ltr"] .site-header { --progress-origin: left; }
-.site-header::before { background: color-mix(in oklab, var(--c-bg) 72%, transparent); }
+.site-header::before { background: color-mix(in oklab, var(--c-bg) 96%, transparent); }
 .primary-nav a { font-size: var(--step--1); }
 /* V10 footer: an oversized, lit wordmark line */
 .site-footer { background: var(--c-bg); }
@@ -249,7 +255,7 @@ html[dir="ltr"] .site-header { --progress-origin: left; }
   margin: var(--space-6) 0 0; direction: ltr; text-align: center; white-space: nowrap; overflow: hidden;
   font-family: var(--font-latin); font-size: clamp(3.5rem, 14.5vw, 17rem); line-height: 0.9; letter-spacing: -0.02em;
   color: transparent; -webkit-text-stroke: 1px rgb(243 237 227 / 0.16);
-  background: radial-gradient(40% 120% at var(--mx, 50%) 50%, rgb(255 231 194 / 0.55), transparent 70%);
+  background: radial-gradient(40% 120% at 50% 50%, rgb(255 231 194 / 0.55), transparent 70%);
   -webkit-background-clip: text; background-clip: text; user-select: none;
 }
 

@@ -1,31 +1,22 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 /**
- * Fine pointers only, motion allowed: a soft lamp follows the cursor across the page (CSS reads --mx/--my
- * on <html>), and .v-magnet buttons lean a few pixels towards it. Nothing here carries content.
+ * Fine pointers only, motion allowed: a soft lamp follows the cursor. It is one fixed element moved with a
+ * transform. Nothing is written on <html>: an inherited variable there makes the browser restyle the whole
+ * page on every pointer move.
  */
 export function PointerLight() {
+  const lamp = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    if (!matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
-    const root = document.documentElement;
-    root.classList.add("has-pointer");
+    const el = lamp.current;
+    if (!el || !matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
     let raf = 0, x = 0, y = 0;
-    const tick = () => {
-      raf = 0;
-      root.style.setProperty("--mx", `${x}px`);
-      root.style.setProperty("--my", `${y}px`);
-      for (const el of document.querySelectorAll<HTMLElement>(".v-magnet")) {
-        const r = el.getBoundingClientRect();
-        const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
-        const d = Math.hypot(dx, dy), reach = 140;
-        el.style.translate = d < reach ? `${(dx * (1 - d / reach) * 0.25).toFixed(1)}px ${(dy * (1 - d / reach) * 0.25).toFixed(1)}px` : "";
-      }
-    };
+    const tick = () => { raf = 0; el.style.opacity = "1"; el.style.transform = `translate3d(${x}px, ${y}px, 0)`; };
     const move = (e: PointerEvent) => { x = e.clientX; y = e.clientY; if (!raf) raf = requestAnimationFrame(tick); };
     window.addEventListener("pointermove", move, { passive: true });
-    return () => { window.removeEventListener("pointermove", move); cancelAnimationFrame(raf); root.classList.remove("has-pointer"); };
+    return () => { window.removeEventListener("pointermove", move); cancelAnimationFrame(raf); };
   }, []);
-  return null;
+  return <div ref={lamp} className="v-lamp" aria-hidden="true" />;
 }

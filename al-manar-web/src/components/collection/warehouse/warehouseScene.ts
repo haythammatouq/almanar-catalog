@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { adaptiveDpr } from "@/lib/adaptive-dpr";
 
 /**
  * The Al Manar warehouse, two ways of seeing the same packs:
@@ -64,7 +65,7 @@ function plan(packs: WarePack[], maxLen: number, maxRows: number) {
 
 export function createWarehouse(canvas: HTMLCanvasElement, bays: WareBay[], font: string, onReady: () => void): WarehouseScene {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.1;
@@ -207,7 +208,7 @@ export function createWarehouse(canvas: HTMLCanvasElement, bays: WareBay[], font
   ceiling.position.set(0, 3.6, -length / 2 + 2);
   disposables.push(floor.geometry, floorMat, guide.geometry, guideMat, ceiling.geometry, ceilMat);
 
-  let pending = 0;
+  let pending = 0, warm = false, gone = false;
   const aisleReady: Promise<void>[] = [];
   bays.forEach((bay, i) => {
     const side = i % 2 === 0 ? 1 : -1; // +1 right, -1 left as you walk in
@@ -235,7 +236,20 @@ export function createWarehouse(canvas: HTMLCanvasElement, bays: WareBay[], font
     wash.position.set(side * (AISLE_W / 2), 1.4, zc);
   });
   pending = aisleReady.length;
-  Promise.all(aisleReady).then(() => onReady());
+  Promise.all(aisleReady).then(async () => {
+    // pack pictures go to the graphics card one per frame, and shaders compile in the background: the first
+    // frame used to do all of it at once and froze the page
+    for (const m of aislePacks) {
+      const t = (m.material as THREE.MeshBasicMaterial).map;
+      if (t) { renderer.initTexture(t); await new Promise((r) => requestAnimationFrame(r)); }
+      if (gone) return;
+    }
+    await renderer.compileAsync(scene, camera).catch(() => {});
+    if (gone) return;
+    warm = true;
+    if (on && !raf) raf = requestAnimationFrame(frame);
+    onReady();
+  });
 
   // ---- the stage (rebuilt for every filter)
   const stage = new THREE.Group();
@@ -301,8 +315,10 @@ export function createWarehouse(canvas: HTMLCanvasElement, bays: WareBay[], font
   const ray = new THREE.Raycaster();
   const v2 = new THREE.Vector2();
   let raf = 0, on = false;
-  const frame = () => {
+  const sharp = adaptiveDpr(() => renderer.getPixelRatio(), (r) => { renderer.setPixelRatio(r); });
+  const frame = (now: number) => {
     raf = 0;
+    sharp.tick(now);
     progress += (target - progress) * 0.09;
     px += (tx - px) * 0.06; py += (ty - py) * 0.06;
     place();
@@ -342,7 +358,7 @@ export function createWarehouse(canvas: HTMLCanvasElement, bays: WareBay[], font
   };
   resize();
   place(true);
-  if (!pending) onReady();
+  if (!pending) { warm = true; onReady(); }
 
   return {
     setProgress(p) { target = Math.min(1, Math.max(0, p)); },
@@ -367,10 +383,11 @@ export function createWarehouse(canvas: HTMLCanvasElement, bays: WareBay[], font
     bayProgress(i) { return Math.min(1, Math.max(0, (Z0 - (centre(i) + LEAD)) / (Z0 - END))); },
     running(v) {
       on = v && document.visibilityState === "visible";
-      if (on && !raf) raf = requestAnimationFrame(frame);
+      if (on && warm && !raf) raf = requestAnimationFrame(frame);
     },
     resize,
     dispose() {
+      gone = true;
       on = false;
       cancelAnimationFrame(raf);
       stageOwned.forEach((d) => d.dispose());

@@ -241,7 +241,7 @@ html[dir="ltr"] .cx-brand__rule { --fade-end: right; }
 }
 @keyframes cx-card { from { opacity: 0; transform: translateY(14px); } }
 .pk-card:hover { border-color: var(--c-gold-line); box-shadow: var(--shadow-panel); }
-.pk-card__stage { aspect-ratio: 1 / 1.02; border-bottom: 1px solid var(--c-line); }
+.pk-card__stage { content-visibility: auto; aspect-ratio: 1 / 1.02; border-bottom: 1px solid var(--c-line); }
 .pk-card:hover .pk-stage__light { opacity: 1; transform: scale(1.08); }
 .pk-card:hover .pk-fig.is-on { transform: translateY(-2%); }
 .pk-card__brand {

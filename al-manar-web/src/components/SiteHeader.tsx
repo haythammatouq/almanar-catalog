@@ -38,6 +38,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const onHome = pathname === `/${locale}` || pathname === `/${locale}/`;
   const [open, setOpen] = useState(false);
   const [lifted, setLifted] = useState(false);
+  const [paper, setPaper] = useState(true);   // over the homepage's first page, which is light in both themes
   const [current, setCurrent] = useState<string>("top");
   const toggleRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -48,6 +49,8 @@ export function SiteHeader({ locale }: { locale: Locale }) {
       raf = 0;
       setLifted(window.scrollY > 16);
       if (onHome) {
+        const first = document.getElementById("top");
+        setPaper(!!first && first.getBoundingClientRect().bottom > 68);
         const mid = window.innerHeight * 0.35;
         let id = "top";
         for (const [, a] of anchors) {
@@ -80,7 +83,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const otherHref = asset(onHome ? `/${other}` : swapLocale(pathname, other));
 
   return (
-    <header className={`site-header${lifted ? " is-lifted" : ""}`}>
+    <header className={`site-header${lifted ? " is-lifted" : ""}${onHome && paper && !open ? " is-paper" : ""}`}>
       <div className="site-header__bar">
         <Wordmark locale={locale} />
         <nav className="primary-nav" aria-label={ui.nav.main[locale]}>
@@ -105,6 +108,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
           </button>
         </div>
       </div>
+      <i className="site-header__progress" data-progress aria-hidden="true" />
 
       <div id="mobile-menu" className="sheet" data-open={open} hidden={!open} role="dialog" aria-modal="true" aria-label={ui.nav.menu[locale]}>
         <div className="sheet__top">

@@ -18,7 +18,7 @@ import { drip, snapshot, type Snapshot } from "./fx/transitions";
 const SIZES: SizeClass[] = ["small", "medium", "large"];
 const list = (v: string | null) => (v ? v.split(",").filter(Boolean) : []);
 const toggle = (arr: string[], id: string) => (arr.includes(id) ? arr.filter((x) => x !== id) : [...arr, id]);
-const tintTo = (color: string | null) => document.querySelector<HTMLElement>(".cx")?.style.setProperty("--tint", color ?? "var(--c-gold)");
+const tintTo = (color: string | null) => document.querySelector<HTMLElement>(".cx-ambient")?.style.setProperty("--tint", color ?? "var(--c-gold)");
 const fmt = (n: number, l: Locale) => new Intl.NumberFormat(l === "ar" ? "ar-JO" : "en-US").format(n);
 
 /**
@@ -159,6 +159,7 @@ export function CollectionBrowser({ locale: l, plates = true }: { locale: Locale
   return (
     <>
       {/* brand plates */}
+      <i className="cx-ambient" aria-hidden="true" />
       {plates && <section className="cx-brands wrap" aria-labelledby="cx-brands-title">
         <h2 id="cx-brands-title" className="cx-kicker">{C.brandsTitle[l]}</h2>
         <ul className="cx-brands__list" role="list" style={{ "--n": brands.length } as React.CSSProperties}>
@@ -242,7 +243,7 @@ export function CollectionBrowser({ locale: l, plates = true }: { locale: Locale
           </div>
 
           {groups.length ? groups.map((g) => (
-            <section key={g.id} className="cx-brand" aria-labelledby={`cx-b-${g.id}`} data-color={g.color} style={{ "--brush-color": `color-mix(in oklab, ${g.color} 70%, white)` } as React.CSSProperties}>
+            <section key={g.id} className="cx-brand" aria-labelledby={`cx-b-${g.id}`} data-color={g.color} style={{ "--tint": g.color, "--brush-color": `color-mix(in oklab, ${g.color} 70%, white)` } as React.CSSProperties}>
               <header className="cx-brand__head">
                 <BrushTitle id={`cx-b-${g.id}`} lang="en">{g.name}</BrushTitle>
                 <span className="cx-brand__rule" aria-hidden="true" />

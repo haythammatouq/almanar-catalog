@@ -12,7 +12,6 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * the only scroll controller; there is no smooth-scroll engine). Scenes are declared in markup with data
  * attributes, so the page stays server-rendered and fully readable without JS or with reduced motion:
  *
- *   [data-hero]          pinned on desktop; progress is sent as window event "am:hero" (0..1)
  *   [data-reveal]        rises and fades in once; children of [data-stagger] go one after another
  *   [data-sweep]         a light band sweeps across the text (CSS var --sweep), scrubbed
  *   [data-words]         its .w words light up while it crosses the viewport, scrubbed
@@ -23,45 +22,26 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
  * Everything is reverted on unmount. With reduced motion nothing is created (no pin spacers).
  */
 export function Motion() {
-
   useGSAP(() => {
     const root = document.documentElement;
     const rtl = root.dir === "rtl";
     const mm = gsap.matchMedia();
 
-    // page progress for the header hairline (runs with reduced motion too: it is a state, not an animation)
+    // page progress for the header hairline (runs with reduced motion too: it is a state, not an animation).
+    // Written on the hairline itself: a variable on <html> would restyle the whole page on every scroll step.
+    const bar = document.querySelector<HTMLElement>("[data-progress]");
     ScrollTrigger.create({
       start: 0, end: "max",
-      onUpdate: (s) => root.style.setProperty("--page-progress", s.progress.toFixed(4)),
+      onUpdate: (s) => { if (bar) bar.style.transform = `scaleX(${s.progress.toFixed(4)})`; },
     });
+
+    // endless CSS animations rest while they are off screen
+    const rest = new IntersectionObserver((es) => es.forEach((e) => e.target.toggleAttribute("data-away", !e.isIntersecting)));
+    document.querySelectorAll(".v-room, .v-marquee").forEach((el) => rest.observe(el));
 
     mm.add({ motion: "(prefers-reduced-motion: no-preference)", desk: "(min-width: 900px)" }, (ctx) => {
       const { motion, desk } = ctx.conditions as { motion: boolean; desk: boolean };
-      if (!motion) {
-        window.dispatchEvent(new CustomEvent("am:hero", { detail: 0 }));
-        return;
-      }
-
-      // ---- hero
-      const hero = document.querySelector<HTMLElement>("[data-hero]");
-      if (hero) {
-        const send = (p: number) => window.dispatchEvent(new CustomEvent("am:hero", { detail: p }));
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: hero, start: "top top", end: desk ? "+=120%" : "bottom top",
-            pin: desk, pinSpacer: hero.closest<HTMLElement>("[data-hero-pin]") ?? undefined,
-            scrub: true, onUpdate: (s) => send(s.progress),
-          },
-        });
-        // Only elements without CSS entrance animations are tweened, always with explicit start values:
-        // GSAP must never sample a CSS keyframe mid-flight (it would freeze that frame as the start state).
-        const content = hero.querySelector(".v-hero__content");
-        tl.fromTo(hero.querySelector(".v-hero__title .v-line:nth-child(1)"), { xPercent: 0 }, { xPercent: rtl ? 12 : -12, ease: "none" }, 0)
-          .fromTo(hero.querySelector(".v-hero__title .v-line:nth-child(2)"), { xPercent: 0 }, { xPercent: rtl ? -8 : 8, ease: "none" }, 0)
-          .fromTo(content, { y: 0, autoAlpha: 1 }, { y: -90, ease: "none", duration: 1 }, 0)
-          .fromTo(content, { autoAlpha: 1 }, { autoAlpha: 0, ease: "none", duration: 0.45 }, 0.55)
-          .fromTo(hero.querySelector(".v-hero__foot-wrap"), { autoAlpha: 1 }, { autoAlpha: 0, ease: "none", duration: 0.25 }, 0);
-      }
+      if (!motion) return;
 
       // ---- reveals
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
@@ -162,6 +142,7 @@ export function Motion() {
     document.fonts?.ready.then(refresh);
     window.addEventListener("load", refresh);
     return () => {
+      rest.disconnect();
       window.removeEventListener("load", refresh);
       clearTimeout(again);
       document.removeEventListener("click", onClick);

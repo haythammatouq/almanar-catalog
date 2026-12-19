@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { adaptiveDpr } from "@/lib/adaptive-dpr";
 import { clamp } from "@/lib/motion-math";
 import cam from "./officeCam.json";
 
@@ -81,7 +82,7 @@ type Pool = { mesh: THREE.Mesh; mat: THREE.MeshPhysicalMaterial; vol: number; se
 
 export function createPourScene(canvas: HTMLCanvasElement, opts: Opts): PourScene {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;        // keeps paint hue and saturation true
   renderer.toneMappingExposure = 1.0;
@@ -193,11 +194,15 @@ export function createPourScene(canvas: HTMLCanvasElement, opts: Opts): PourScen
     lipLocal = new THREE.Vector3(box.max.x - 0.004, box.max.y - 0.006, 0);
     rig.scale.setScalar(PAIL_SCALE);
     rig.add(gltf.scene);
-    ready = true;
     addPool(color, VMAX);
     if (opts.still) { shown = progress = 0.8; flowing = 1; fill = 0.45; }
-    opts.onReady();
-    kick();
+    // shaders compile in the background first; compiling them in the first frame froze the page
+    void renderer.compileAsync(scene, camera).catch(() => {}).then(() => {
+      if (disposed) return;
+      ready = true;
+      opts.onReady();
+      kick();
+    });
   }, undefined, (e) => { if (!disposed) opts.onError(e); });
 
   function resize() {
@@ -292,10 +297,12 @@ export function createPourScene(canvas: HTMLCanvasElement, opts: Opts): PourScen
     g.computeVertexNormals();
   }
 
+  const sharp = adaptiveDpr(() => renderer.getPixelRatio(), (r) => renderer.setPixelRatio(r));
   function frame() {
     raf = 0;
     if (disposed || !visible || document.hidden || !ready) return;
     const now = performance.now();
+    if (!opts.still) sharp.tick(now);
     const dt = opts.still ? 0 : Math.min((now - last) / 1000, 0.05);
     last = now; elapsed += dt;
     const t = elapsed;

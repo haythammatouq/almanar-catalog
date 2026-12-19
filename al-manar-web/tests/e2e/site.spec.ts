@@ -6,15 +6,15 @@ const skipSplash = async (page: Page) => {
   await page.addInitScript(() => sessionStorage.setItem("am-splash", "1"));
 };
 
-test("root redirects to Arabic RTL with the V10 headline and the pack stage", async ({ page }) => {
+test("root redirects to Arabic RTL with the first banner", async ({ page }) => {
   await skipSplash(page);
   await page.goto("/");
   await expect(page).toHaveURL(/\/ar$/);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
-  await expect(page.locator("h1")).toContainText("أكثر من لون…");
-  await expect(page.locator("h1")).toContainText("جودة تصنع الفرق.");
-  await expect(page.locator(".v-stage .hero__fallback")).toBeAttached();
-  await expect(page.locator(".v-stage__canvas")).toBeAttached();
+  await expect(page.locator("h1")).toContainText("لون يعبّر عنك…");
+  await expect(page.locator("h1")).toContainText("وجودة تدوم");
+  await expect(page.locator(".hb__slide[data-on] .hb__art > img")).toHaveJSProperty("complete", true);
+  await expect(page.locator(".first canvas")).toHaveCount(0);   // the first page needs no 3D
   await expect(page.locator("#am-studio, .studio__toggle")).toHaveCount(0); // design controls are never public
 });
 
@@ -54,7 +54,8 @@ test.describe("without JavaScript", () => {
     for (const id of ["story", "craft", "values", "light", "products", "contact"]) await expect(page.locator(`#${id} h2`).first()).toBeVisible();
     await expect(page.getByText("من هنا بدأت المسيرة.")).toBeVisible();
     await expect(page.getByText("الالتزام بمعايير الجودة في مختلف مراحل التصنيع.")).toBeVisible();
-    await expect(page.locator(".hero__fallback")).toBeVisible();
+    await expect(page.locator(".hb__slide--living img")).toBeVisible();
+    await expect(page.locator(".first__cat")).toHaveCount(7);
     await expect(page.locator(".v-craft__frame")).toBeVisible();   // the office still stands in for the live pour
     await expect(page.locator("#light .deck__chip").first()).toBeVisible();
   });
@@ -79,8 +80,8 @@ test("navigation anchors reach each section", async ({ page, isMobile }) => {
 test("hero CTA jumps straight to the collection, past the pinned chapters", async ({ page }) => {
   await skipSplash(page);
   await page.goto("/ar");
-  const cta = page.locator('.v-hero a[href="#products"]');
-  await expect(cta).toHaveText("استكشف المنتجات");
+  const cta = page.locator('.hb__slide[data-on] a[href="#products"]');
+  await expect(cta).toHaveText("اكتشف مجموعتنا");
   await cta.click();
   await expect(page.locator("#shop-title")).toBeInViewport({ timeout: 12000 }); // a long smooth scroll on a busy machine
 });
@@ -142,7 +143,7 @@ test("language switch flips to English LTR", async ({ page, isMobile }) => {
   }
   await expect(page).toHaveURL(/\/en$/);
   await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
-  await expect(page.locator("h1")).toContainText("Beyond Color.");
+  await expect(page.locator("h1")).toContainText("A colour that speaks for you");
 });
 
 test("the whole catalog is in the homepage: the largest pack per brand, every product, the warehouse, no link away", async ({ page }) => {
@@ -232,13 +233,14 @@ test("mobile: menu opens and closes with Escape, and nothing overflows", async (
 
 test.describe("reduced motion", () => {
   test.use({ reducedMotion: "reduce" });
-  test("no splash, no pinning, no WebGL: the static pack and every chapter are shown at rest", async ({ page }) => {
+  test("no splash, no pinning: banners stay still and every chapter is shown at rest", async ({ page }) => {
     await page.goto("/ar");
     await expect(page.locator(".splash")).toBeHidden();
     await expect(page.locator("html")).not.toHaveAttribute("data-splash", /.*/);
-    await expect(page.locator(".hero__fallback")).toHaveCSS("opacity", "1");
-    await expect(page.locator(".v-stage")).toHaveAttribute("data-live", "false");
-    await expect(page.locator("h1")).toBeVisible();
+    await expect(page.locator(".hb__tab em[data-run], .hb__pause")).toHaveCount(0);   // no clock, nothing to pause
+    await page.getByRole("button", { name: "معاجين", exact: true }).click();
+    await expect(page.locator(".hb__slide--putty")).toHaveAttribute("data-on", "true", { timeout: 1000 });
+    await expect(page.locator(".hb__slide[data-on] h2")).toBeVisible();
     await page.waitForLoadState("load");
     await expect(page.locator(".pin-spacer")).toHaveCount(0);
     for (const el of await page.locator("[data-reveal]").all()) await expect(el).toHaveCSS("opacity", "1");

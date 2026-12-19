@@ -2,6 +2,11 @@
 
 In priority order. Read `CLAUDE.md` and `PROJECT_STATUS.md` first. Current work: V10 on branch `redesign/homepage-v10` (local only). V9 is backed up as tag `backup/v9-midnight` and its branch; V8 is on `redesign/homepage-v8-luxury`.
 
+## First page (2026-12-19), local only: publishing needs the client's go-ahead
+- Show the owner the banners. Confirm the strip wording from their example ("جودة موثوقة", "حلول متكاملة", "دعم فني") and the category names.
+- The banner colours are illustrative; use the official range when it is supplied.
+- Try the new page on real phones. `public/media/v10/lux-pyramid.webp` is no longer used and can be deleted.
+
 ## Catalog experience follow-ups
 - Show the client the walk-in house (room guide, "Enter the house") and try it on real phones (iPhone and a mid-range Android): speed, memory and touch painting.
 - Show the client the full light room. The lab's colours are site swatches, not an official range; when the client supplies one, the lab uses it through `palette.ts`.

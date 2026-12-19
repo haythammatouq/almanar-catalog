@@ -58,7 +58,7 @@ export function Pour({ locale, children }: { locale: Locale; children: ReactNode
         });
         unsub = subscribePaint(() => scene.current?.setColor(getPaint().hex));
       }).catch(() => setLive(false)));
-    }, { rootMargin: "250% 0px" });   // start early: the pail should be live before the visitor arrives
+    }, { rootMargin: "100% 0px" });   // one screen ahead: live before the visitor arrives, and never part of the page load
     io.observe(cv);
     return () => { cancelled = true; stopWaiting(); io.disconnect(); unsub(); scene.current?.dispose(); scene.current = null; };
   }, []);

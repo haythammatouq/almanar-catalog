@@ -1,46 +1,69 @@
-import { brand } from "@/config/brand";
 import type { Locale } from "@/i18n/config";
-import { v10 } from "@/content/v10";
-import { HeroStage } from "./HeroStage";
+import { hero as H } from "@/content/hero";
+import { findPack, getCategory, packImage } from "@/data/collection";
+import { asset } from "@/lib/asset";
+import { HeroBanners } from "../hero/HeroBanners";
+import { HeroGo } from "../hero/HeroGo";
+import "../hero/hero.css";
 
-const H = v10.hero;
+const ICONS = {
+  since: "M12 3v3M12 18v3M3 12h3M18 12h3M12 8v4l2.5 2.5M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z",
+  quality: "m8.5 12 2.5 2.5 4.5-5M12 3l7.5 3v5.5c0 4.5-3 7.8-7.5 9.5-4.5-1.7-7.5-5-7.5-9.500V6L12 3Z",
+  complete: "M4 4h16v5H4zM12 9v3h-1.500v9h3v-9H12M20 6.500h1.5",
+  support: "M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v6H5.500A1.5 1.5 0 0 1 4 17.500V13ZM20 13h-3v6h1.500a1.5 1.5 0 0 0 1.5-1.500V13ZM18.5 19c0 1.5-2 2.5-5 2.5",
+} as const;
 
 /**
- * V10 hero. The headline is one <h1> whose lines are masked spans (CSS entrance, no JS needed).
- * The light beam and the floor pool are CSS; the pack is the live WebGL stage or its static image.
+ * The first page, after the company owner's example (2026-12-19): independent banners, a shelf with a real pack for
+ * every category of the catalog, three spaces to find a colour for, and the company's four promises. It is drawn on
+ * light paper in both themes, as in the example. Nothing here needs WebGL.
  */
-export function Hero({ locale }: { locale: Locale }) {
+export function Hero({ locale: l }: { locale: Locale }) {
   return (
-    // the pin's spacer is in the markup, so pinning never moves the hero in the DOM (a click made just then was lost)
-    <div className="v-hero-pin" data-hero-pin>
-      <section id="top" className="v-hero" data-hero data-wa-hide aria-labelledby="hero-title">
-        <span className="v-hero__beam" aria-hidden="true" />
-        <HeroStage locale={locale} />
-        <div className="wrap v-hero__content">
-          <p className="v-hero__kicker"><span className="v-dot" aria-hidden="true" />{H.kicker[locale]}</p>
-          <h1 id="hero-title" className="v-hero__title">
-            {H.lines.map((line, i) => (
-              <span className="v-line" key={i}>
-                <span style={{ animationDelay: `calc(${0.25 + i * 0.12}s + var(--intro-delay, 0s))` }}>{line[locale]}</span>
-              </span>
-            ))}
-          </h1>
-          <p className="v-hero__support">{H.support[locale]}</p>
-          <div className="v-hero__actions">
-            <a className="btn btn--solid v-magnet" href="#products">
-              {H.products[locale]}
-              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" /></svg>
-            </a>
-            <a className="lux-link" href="#story">{H.story[locale]}</a>
-          </div>
-        </div>
-        <div className="v-hero__foot-wrap"><div className="wrap v-hero__foot" aria-hidden="true">
-          <span lang="en" className="v-latin">{brand.shortName.en}</span>
-          <span className="v-hero__cue"><i />{H.scroll[locale]}</span>
-          <span lang="en" className="v-latin">EST. {brand.established}</span>
-        </div></div>
-      </section>
-    </div>
+    <section id="top" className="first" data-wa-hide aria-labelledby="hero-title">
+      <HeroBanners locale={l} />
+
+      <nav className="first__shelf" aria-labelledby="first-shelf">
+        <h2 id="first-shelf" className="visually-hidden">{H.shelf[l]}</h2>
+        <ul role="list">
+          {H.shelfPacks.map(([cat, id]) => {
+            const { v } = findPack(id)!;
+            const c = getCategory(cat)!;
+            return (
+              <li key={cat}>
+                <HeroGo to={{ text: c.name, category: cat }} locale={l} className="first__cat">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized WebP copies */}
+                  <img src={packImage(v).small} width={480} height={480} alt="" loading="lazy" decoding="async" />
+                  <span>{c.name[l]}</span>
+                </HeroGo>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <div className="first__spaces">
+        <h2 className="first__h">{H.spacesTitle[l]}</h2>
+        <ul role="list">
+          {H.spaces.map((s) => (
+            <li key={s.id}>
+              <HeroGo to={{ text: s.title, section: s.section, category: s.category }} locale={l} className="first__space">
+                {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized WebP copies */}
+                <img src={asset(`/media/banners/space-${s.id}.webp`)} width={900} height={600} alt="" loading="lazy" decoding="async" />
+                <span><strong>{s.title[l]}</strong><small>{s.note[l]}</small></span>
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+              </HeroGo>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <ul className="first__promises" role="list">
+        {H.promises.map((p) => (
+          <li key={p.id}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[p.id]} /></svg>{p.text[l]}</li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

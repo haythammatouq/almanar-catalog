@@ -14,8 +14,8 @@ import { sizeStops, warehouseBays } from "../warehouse/bays";
 
 /**
  * The whole catalog inside the homepage (chapter 07), in this order: our brands (their number and the
- * 25 kg pail of each), the catalog tools, the 3D warehouse with its brand filter and size scale, the
- * search-and-filter catalog, and the room guide. Every product opens in the popup on this page; nothing
+ * 25 kg pail of each), the catalog tools, the 3D warehouse with its brand filter and size scale, then the
+ * search-and-filter catalog right after it, and the room guide (the 3D house) last. Every product opens in the popup on this page; nothing
  * here leads to another page except the PDF download.
  */
 export function HomeCatalog({ locale: l }: { locale: Locale }) {
@@ -75,11 +75,11 @@ export function HomeCatalog({ locale: l }: { locale: Locale }) {
         <Warehouse bays={warehouseBays(l)} stops={sizeStops(l)} copy={wareCopy(l)} />
       </section>
 
-      <RoomGuide locale={l} base={base} />
-
       {/* its own box, so the sticky search bar stops at the end of the catalog */}
-      <div className="cx-home-browse"><CollectionBrowser locale={l} plates={false} /></div>
+      <div id="browse" className="cx-home-browse"><CollectionBrowser locale={l} plates={false} /></div>
       <p className="wrap cx-notice">{C.notice[l]}</p>
+
+      <RoomGuide locale={l} base={base} />
     </div>
   );
 }

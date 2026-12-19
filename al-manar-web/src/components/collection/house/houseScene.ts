@@ -83,8 +83,10 @@ export async function createHouse(canvas: HTMLCanvasElement, opts: { initial: Re
   house.position.set(0.3, 0.42, 1.7); table.add(house); house.add(gltf.scene); scene.add(table);
 
   /* --- textures */
-  const T = { wear: keep(TEX.wear()), plaster: keep(TEX.plaster()), rust: keep(TEX.rust()) }; await tick();
-  const grain = keep(TEX.grain()), turf = keep(TEX.turf()); await tick();
+  // one per step, so the page can scroll between them
+  const step = async <X,>(make: () => X) => { const x = make(); await tick(); return x; };
+  const T = { wear: await step(() => keep(TEX.wear())), plaster: await step(() => keep(TEX.plaster())), rust: await step(() => keep(TEX.rust())) };
+  const grain = await step(() => keep(TEX.grain())), turf = await step(() => keep(TEX.turf()));
 
   /* --- the painted parts */
   const houseInv = { value: new THREE.Matrix4() };
@@ -317,7 +319,7 @@ void main() { vec3 c = mix(uLow, uTop, smoothstep(0.28, 1.0, v.y)); vec2 p = (v 
     },
   };
 
-  applyTime(opts.time); capture(); envDue = 0;
+  applyTime(opts.time); capture(); envDue = 0; await tick();
   for (const t of [light.uLmSky, light.uLmSun, light.uLmLamps]) { renderer.initTexture(t.value!); await tick(); }
   const r0 = canvas.getBoundingClientRect(); camera.aspect = Math.max(1, r0.width) / Math.max(1, r0.height);
   const ov = overview(); camera.position.copy(ov.pos); cam.at.copy(ov.at); camera.lookAt(cam.at); camera.updateMatrixWorld(true);

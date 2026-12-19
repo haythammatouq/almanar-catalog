@@ -1,5 +1,13 @@
 # Project Status: Al Manar International
 
+## Banner first page, white lid, catalog after the aisle, faster page (2026-12-19)
+- The 3D pail hero is replaced, after the company owner's example, by five independent banners (`components/hero/`, text in `content/hero.ts`): interiors (six dots repaint the room), exteriors (day/night), putties (drag before/after), waterproofing, and Luxses (each pail opens its product). A paint-roller sweep changes the picture. Below: a real pack for each of the seven categories, three spaces, and the owner's four promises. Light paper in both themes; no WebGL.
+- Pictures are our own renders: `production/blender/scripts/build_banners.py` (`-- bedroom` for the decorative card), then `node scripts/build-banners.mjs`. The full-size PNGs are not in git.
+- Pack 22 (Luxses Vinyl Matt 700): the beige lid in the photo is now pure white; the label is untouched (`scripts/whiten-pack.mjs`, run it again after a re-import). The earlier photo is in git history. PDFs rebuilt.
+- Homepage order: 3D aisle, classic catalog, 3D house.
+- Speed: the stalls came from restyling the whole page on every frame (scroll progress and pointer variables on `<html>`, the brand tint fading on the whole catalog). Those now touch one element each. The 3D scenes start later and in steps, and endless animations rest off screen. Same test, processor slowed 4x on desktop: catalog section blocked 13.3 s -> 0.7 s, warehouse 9.6 s -> 0, scrolling 6-17 fps -> 25-59 fps. Phone size, 6x: about 6 fps -> 15-55 fps; weakest is the 3D house while it is being built.
+- Tests: full run 82 passed, 4 skipped, 8 failed; all 8 were test code (old hero text, loose selectors). After fixing the tests, both affected files pass (53 passed, 3 skipped). Not tried on a real phone, Safari or Firefox.
+
 ## House: arrows on the product row, optional smart painting (2026-12-18)
 - The product and colour-family rows have an arrow at each end whenever they hold more than they show (`Strip` in `walk/WalkIn.tsx`).
 - "الدهان الذكي / Smart painting" is a toggle in the tools, off by default. When on, a stroke stays on the surface it began on and runs along its edges; when off, painting is free as before (client request).
