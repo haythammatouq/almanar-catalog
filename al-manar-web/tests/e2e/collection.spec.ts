@@ -79,7 +79,8 @@ test("lineup is a keyboard radio group; an unknown ?v falls back to the default 
   await expect(page).toHaveURL(/\?v=am-/);
 });
 
-test("every product page render; no internal estimates or notes are published", async ({ page }) => {
+test("every product page renders; no internal estimates or notes are published", async ({ page }) => {
+  test.slow(); // 70 pages
   for (const lang of ["ar", "en"]) for (const p of data.products) {
     const res = await page.request.get(`/${lang}/products/${p.slug}`);
     expect(res.status(), `${lang}/${p.slug}`).toBe(200);
@@ -143,6 +144,9 @@ test("one name per product on every size; client sizes, every pack sized; the pr
   const poly = data.products.find((p) => p.slug === "luxses-polycoat")!;
   expect(poly.variants.map((v) => `${v.quantity} ${v.unit}`)).toEqual(["7 kg", "10 kg", "25 kg"]);
   expect(data.products.some((p) => p.slug === "luxses-polycoat-cold-petroleum")).toBe(false);
+  // Luxses Polo + Tshento: the client confirmed 5 kg over the printed 4 Kg
+  expect([size("am-47").quantity, size("am-47").unit]).toEqual([5, "kg"]);
+  expect(JSON.stringify(data)).not.toMatch(/لوكسي?س/); // the client's spelling is لوكسيز
   // Super Bond 2000: the label's 4.5 L, not the message's 3.6 L
   expect([size("am-09").quantity, size("am-09").unit, size("am-09").quantityStatus]).toEqual([4.5, "L", "confirmed_original_label"]);
   await page.goto("/ar/products/luxses-polycoat?v=am-15");

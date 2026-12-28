@@ -4,7 +4,7 @@ In priority order. Read `CLAUDE.md` and `PROJECT_STATUS.md` first. Current work:
 
 ## New products of 2026-12-29: ask the client
 - Sizes of SISAR Decorative Paint, SISAR Fabiano and Luxses Fabiano (am-48, am-49, am-50); put them in a `size-updates-*.json` file.
-- The larger Luxses Polo + Tshento pail: its label prints 4 Kg, the supplier's message says 5 kg. The site shows 4 kg.
+- The larger Luxses Polo + Tshento pail: the client confirmed 5 kg (2026-12-29), but the label in the picture prints 4 Kg. Ask for a photo of a 5 kg pail.
 - Confirm that the three flake tubs are Antika and the bronze tub is Polo + Tshento, and get the full colour lists.
 - Confirm the new category "الغراء واللواصق / Glues & Adhesives", and the general usage steps (or send the TDS).
 - KM artwork: the same rights confirmation as before is needed before publishing.
@@ -86,7 +86,7 @@ In priority order. Read `CLAUDE.md` and `PROJECT_STATUS.md` first. Current work:
 - The client confirmed the KM Paints / Vinyl Silk pack design is theirs and approved public use (2026-12-16).
 - GitHub `main` is a clean snapshot without `Reference_Assets/` (never published). `.github/workflows/pages.yml` rebuilds and deploys on each push (`al-manar-web/scripts/build-pages.mjs`: static export under `/almanar-catalog`).
 - To publish an update, commit locally, then run from the repo root (Git Bash):
-  `export GIT_INDEX_FILE=.git/publish-index; git read-tree HEAD; git rm -r -q --cached Reference_Assets; T=$(git write-tree); unset GIT_INDEX_FILE; rm .git/publish-index; git fetch github; C=$(git commit-tree $T -p github/main -m "Update site"); git push github $C:refs/heads/main`
+  `export GIT_INDEX_FILE=.git/publish-index; git read-tree HEAD; git rm -r -q --cached Reference_Assets production/client-uploads/2026-12-29; T=$(git write-tree); unset GIT_INDEX_FILE; rm .git/publish-index; git fetch github; C=$(git commit-tree $T -p github/main -m "Update site"); git push github $C:refs/heads/main`
 - The preview is `noindex`. Products: production shows no products until real ones are added (fixtures are dev-only).
 
 ## From 2026-12-17

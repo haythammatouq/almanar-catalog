@@ -171,7 +171,8 @@ export function packImage(v: Pack) {
 /** Text searched for a product, in both languages. */
 export function searchText(p: CollectionProduct) {
   return [
-    p.name.ar, p.name.en, p.brand, p.description.ar, p.description.en, ...p.features.ar, ...p.features.en, ...p.uses.ar, ...p.uses.en, p.labelCode, p.finish,
+    // earlier Arabic spellings of Luxses still find it
+    p.name.ar, p.name.en, p.brand, p.brand === "Luxses" ? "لوكسيز لوكسيس لوكسس" : "", p.description.ar, p.description.en, ...p.features.ar, ...p.features.en, ...p.uses.ar, ...p.uses.en, p.labelCode, p.finish,
     ...p.categoryIds.flatMap((id) => { const c = getCategory(id); return c ? [c.name.ar, c.name.en] : []; }),
     ...p.variants.flatMap((v) => [
       v.displayLabel.ar, v.displayLabel.en, isConfirmed(v) ? `${v.quantity} ${v.unit}` : "",

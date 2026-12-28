@@ -4,7 +4,7 @@
   "luxses-vinyl-matt-washable": {
    "reason": "Supplier names am-08 a kerb emulsion (أطاريف) in black and yellow, not a washable wall paint.",
    "description": {
-    "ar": "دهان إملشن مائي للأطاريف من لوكسيس، متوفر باللونين الأسود والأصفر.",
+    "ar": "دهان إملشن مائي للأطاريف من لوكسيز، متوفر باللونين الأسود والأصفر.",
     "en": "Luxses water-based emulsion for kerbs, available in black and yellow."
    },
    "howToUse": {
@@ -22,7 +22,7 @@
   "luxses-hardware-hot-black": {
    "reason": "Split from luxses-hardware (am-28, am-23).",
    "description": {
-    "ar": "زفتة سوداء ساخنة من لوكسيس للعزل المائي.",
+    "ar": "زفتة سوداء ساخنة من لوكسيز للعزل المائي.",
     "en": "Luxses hot black bitumen for waterproofing."
    },
    "howToUse": {
@@ -33,7 +33,7 @@
   "luxses-hardware-cold-black-petroleum": {
    "reason": "Split from luxses-hardware (am-01).",
    "description": {
-    "ar": "زفتة سوداء نفطية باردة من لوكسيس.",
+    "ar": "زفتة سوداء نفطية باردة من لوكسيز.",
     "en": "Luxses cold black petroleum-based bitumen."
    },
    "howToUse": {
@@ -44,7 +44,7 @@
   "luxses-polycoat-water-based-white": {
    "reason": "Split from luxses-polycoat (am-21).",
    "description": {
-    "ar": "زفتة بيضاء مائية من لوكسيس للعزل المائي.",
+    "ar": "زفتة بيضاء مائية من لوكسيز للعزل المائي.",
     "en": "Luxses white water-based bitumen for waterproofing."
    },
    "howToUse": {
@@ -55,7 +55,7 @@
   "luxses-polycoat-cold-petroleum": {
    "reason": "Split from luxses-polycoat (am-18).",
    "description": {
-    "ar": "زفتة نفطية باردة من لوكسيس.",
+    "ar": "زفتة نفطية باردة من لوكسيز.",
     "en": "Luxses cold petroleum-based bitumen."
    },
    "howToUse": {
@@ -66,7 +66,7 @@
   "luxses-vinyl-matt-700": {
    "reason": "Both labels (5 kg tin and drum) read Interior – Exterior; the client's rule is that the pack wins. One name for both sizes.",
    "name": {
-    "ar": "لوكسيس إملشن فينيل مطفي 700",
+    "ar": "لوكسيز إملشن فينيل مطفي 700",
     "en": "Luxses Vinyl Matt Emulsion 700"
    },
    "categoryIds": [
@@ -81,7 +81,7 @@
   "luxses-polycoat": {
    "reason": "One product for the three Polycoat sizes the client listed (7, 10, 25 kg); the supplier calls it زفتة.",
    "name": {
-    "ar": "زفتة لوكسيس بوليكوت – مستحلب بيتوميني بارد",
+    "ar": "زفتة لوكسيز بوليكوت – مستحلب بيتوميني بارد",
     "en": "Luxses Polycoat – Cold Applied Bitumen Emulsion"
    }
   },

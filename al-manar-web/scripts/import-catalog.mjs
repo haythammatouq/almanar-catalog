@@ -52,12 +52,12 @@ unifyNames();
  * One name per product, the same on every one of its sizes:
  * - a copy fix may set the name (and categories) for a product whose sizes the supplier named differently;
  * - otherwise, when the named sizes share one name, the unnamed sizes of that product take it too;
- * - Arabic spelling follows the supplier and the labels: لوكسيس (not لوكسس), إكشل (not إيغشل), فاينل (not فينيل).
+ * - Arabic spelling follows the supplier and the labels: لوكسيز (client, 2026-12-29; not لوكسيس or لوكسس), إكشل (not إيغشل), فاينل (not فينيل).
  * Two different names left inside one product stop the import.
  */
 function unifyNames() {
   const order = new Map(raw.categories.map((c) => [c.id, c.sortOrder]));
-  const ar = (t) => t.replace(/لوكسس(?=\s|$)/g, "لوكسيس").replace(/إيغشل/g, "إكشل").replace(/فينيل/g, "فاينل");
+  const ar = (t) => t.replace(/لوكسي?س(?![ا-ي])/g, "لوكسيز").replace(/إيغشل/g, "إكشل").replace(/فينيل/g, "فاينل");
   for (const p of raw.products) {
     const fix = fixes[p.id];
     if (fix?.name) for (const v of p.variants) v.name = fix.name;

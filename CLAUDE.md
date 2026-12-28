@@ -14,6 +14,7 @@
 - The bucket image in `Reference_Assets/Products/Hero_Product/` shows KM Paints / Vinyl Silk / "Al Manar Paint" branding whose relation to the company is **unconfirmed**. V7 (2026-12-15): the client asked to keep the original pack design, so the 3D pack carries a faithful unwrap of that artwork (`production/blender/scripts/make_reference_label.py`). Never redesign or alter it. This is approved for internal preview only: confirm ownership/rights before any public use or deploy. 2026-12-17: the client added **KM** as a catalog brand (Vinyl Matt and Vinyl Silk, `src/data/collection/additions-2026-12-17-km.json`; sizes not given yet; three more KM products came with `additions-2026-12-29.json`). The hero is now five banners after the owner's example (2026-12-19, `src/components/hero/`, `src/content/hero.ts`, `build_banners.py`).
 - Location: only the client's Google Maps link `https://maps.app.goo.gl/W1KRC7Ve4XWTT5L48` and the coordinates resolved from it (in `brand.ts`). The old Al-Rajeeb address and map search were rejected.
 - Logo, colours and fonts are centralised in `al-manar-web/src/config/brand.ts` and `src/styles/tokens.css`; the real logo must drop in there without redesign.
+- The Arabic spelling of Luxses is **لوكسيز** (client, 2026-12-29), never لوكسيس.
 - Product fixtures are dev-only (`status: "fixture"`), never rendered in production builds or sitemaps.
 
 ## Engineering rules

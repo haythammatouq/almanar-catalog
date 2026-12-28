@@ -1,5 +1,5 @@
 {
- "source": "Client on WhatsApp, 2026-12-29: 17 phone photos and three screenshots of the supplier's chat naming the packs. Each caption follows its photo. Supplier captions: Italian Antika KM, several colours; Polo + Tshento KM, several colours; 1 kg; Eggshell emulsion KM 20 kg; Luxses wood glue 4 kg and 1 kg; SISAR wall putty 20 kg; Lakers wall putty 25 kg; Luxses Polo + Tshento 1 kg and '5 kg'. The larger Luxses Polo + Tshento pail is printed 4 Kg, so 4 kg is shown (the printed label wins, as with Super Bond 2000). The three flake tubs are taken as Antika (one product, three colours) and the bronze tub as Polo + Tshento. SISAR Decorative Paints, SISAR Fabiano and Luxses Fabiano have no caption: names come from the labels, sizes are not given yet.",
+ "source": "Client on WhatsApp, 2026-12-29: 17 phone photos and three screenshots of the supplier's chat naming the packs. Each caption follows its photo. Supplier captions: Italian Antika KM, several colours; Polo + Tshento KM, several colours; 1 kg; Eggshell emulsion KM 20 kg; Luxses wood glue 4 kg and 1 kg; SISAR wall putty 20 kg; Lakers wall putty 25 kg; Luxses Polo + Tshento 1 kg and '5 kg'. The larger Luxses Polo + Tshento pail is printed 4 Kg, but the client confirmed 5 kg in chat (2026-12-29), so 5 kg is shown. The three flake tubs are taken as Antika (one product, three colours) and the bronze tub as Polo + Tshento. SISAR Decorative Paints, SISAR Fabiano and Luxses Fabiano have no caption: names come from the labels, sizes are not given yet.",
  "categories": [
   {
    "id": "adhesives",
@@ -169,7 +169,7 @@
     "adhesives"
    ],
    "name": {
-    "ar": "لوكسيس غراء خشب",
+    "ar": "لوكسيز غراء خشب",
     "en": "Luxses Wood Glue"
    },
    "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
@@ -283,7 +283,7 @@
     "decorative-materials"
    ],
    "name": {
-    "ar": "لوكسيس بولو + تشنتو",
+    "ar": "لوكسيز بولو + تشنتو",
     "en": "Luxses Polo + Tshento"
    },
    "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
@@ -312,13 +312,13 @@
      "image": "products/47-Luxses-Polo-Tshento-Medium.png",
      "visualSize": "medium",
      "packaging": "plastic",
-     "quantity": 4,
+     "quantity": 5,
      "unit": "kg",
      "displayLabel": {
-      "ar": "4 كغم",
-      "en": "4 kg"
+      "ar": "5 كغم",
+      "en": "5 kg"
      },
-     "quantityStatus": "confirmed_original_label"
+     "quantityStatus": "confirmed_whatsapp"
     }
    ]
   },
@@ -397,7 +397,7 @@
     "decorative-materials"
    ],
    "name": {
-    "ar": "لوكسيس فابيانو",
+    "ar": "لوكسيز فابيانو",
     "en": "Luxses Fabiano"
    },
    "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
