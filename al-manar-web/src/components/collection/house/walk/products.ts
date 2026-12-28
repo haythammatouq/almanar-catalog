@@ -16,7 +16,13 @@ export const GROUPS: { id: GroupId; part: PartId; kinds: Brush["kinds"]; tool: T
   { id: "stone", part: "feature", kinds: ["stone"], tool: "brush", spot: "living_c" },
 ];
 export const groupOf = (id: GroupId) => GROUPS.find((g) => g.id === id)!;
-export const listOf = (id: GroupId) => productsFor(groupOf(id).part);
+/** Decorative paints go on the walls; the stone keeps the stone materials. */
+const forStone = (p: CollectionProduct) => p.slug.includes("super-bond");
+export const listOf = (id: GroupId) => {
+  const list = productsFor(groupOf(id).part);
+  if (id === "stone") return list.filter(forStone);
+  return id === "walls" ? [...list, ...productsFor("feature").filter((p) => !forStone(p) && !list.includes(p))] : list;
+};
 export const productBySlug = (slug: string): CollectionProduct | undefined => products.find((p) => p.slug === slug);
 
 const oil = (slug: string) => slug.includes("linseed");

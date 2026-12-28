@@ -23,6 +23,7 @@ const raw = JSON.parse(fs.readFileSync(src, "utf8"));
 // Brands and products the client added after the bundle (additions-*.json, same product format), in date order.
 for (const f of fs.readdirSync(path.join(root, "src/data/collection")).filter((n) => /^additions-.*\.json$/.test(n)).sort()) {
   const add = JSON.parse(fs.readFileSync(path.join(root, "src/data/collection", f), "utf8"));
+  for (const c of add.categories ?? []) if (!raw.categories.some((x) => x.id === c.id)) raw.categories.push(c);
   for (const b of add.brands ?? []) if (!raw.brands.includes(b)) raw.brands.push(b);
   for (const p of add.products) {
     if (raw.products.some((x) => x.id === p.id)) throw new Error(`Addition: ${p.id} already exists`);
@@ -166,7 +167,7 @@ for (const p of raw.products) {
       if (!fs.existsSync(dst)) await sharp(file).resize(w, w, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).webp({ quality: 84, alphaQuality: 90 }).toFile(dst);
     }
     variants.push({
-      ...pick(v, ["id", "assetId", "filename", "image", "visualSize", "packaging", "quantity", "unit", "quantityStatus", "displayLabel", "name", "colors", "colorsNote"]),
+      ...pick(v, ["id", "assetId", "filename", "image", "visualSize", "packaging", "quantity", "unit", "quantityStatus", "displayLabel", "name", "colors", "colorsNote", "shade"]),
       box: await box(file),
     });
   }

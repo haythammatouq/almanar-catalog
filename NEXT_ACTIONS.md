@@ -2,7 +2,14 @@
 
 In priority order. Read `CLAUDE.md` and `PROJECT_STATUS.md` first. Current work: V10 on branch `redesign/homepage-v10` (local only). V9 is backed up as tag `backup/v9-midnight` and its branch; V8 is on `redesign/homepage-v8-luxury`.
 
-## First page (2026-12-19), local only: publishing needs the client's go-ahead
+## New products of 2026-12-29: ask the client
+- Sizes of SISAR Decorative Paint, SISAR Fabiano and Luxses Fabiano (am-48, am-49, am-50); put them in a `size-updates-*.json` file.
+- The larger Luxses Polo + Tshento pail: its label prints 4 Kg, the supplier's message says 5 kg. The site shows 4 kg.
+- Confirm that the three flake tubs are Antika and the bronze tub is Polo + Tshento, and get the full colour lists.
+- Confirm the new category "الغراء واللواصق / Glues & Adhesives", and the general usage steps (or send the TDS).
+- KM artwork: the same rights confirmation as before is needed before publishing.
+
+## First page (published 2026-12-19)
 - Show the owner the banners. Confirm the strip wording from their example ("جودة موثوقة", "حلول متكاملة", "دعم فني") and the category names.
 - The banner colours are illustrative; use the official range when it is supplied.
 - Try the new page on real phones. `public/media/v10/lux-pyramid.webp` is no longer used and can be deleted.

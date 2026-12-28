@@ -1,5 +1,5 @@
 import type { Locale } from "@/i18n/config";
-import { allPacks, brands, isConfirmed, packImage, packLabel, packName, packScale, products } from "@/data/collection";
+import { allPacks, brands, isConfirmed, packImage, packLabel, packName, packScale, products, sizeLabel } from "@/data/collection";
 import type { WareBay } from "./warehouseScene";
 
 /** The warehouse bays: one per brand, every pack of the brand, smallest first. */
@@ -27,7 +27,7 @@ export function sizeStops(l: Locale): WareStop[] {
     if (!isConfirmed(x.v)) continue;
     const key = `${x.v.quantity} ${x.v.unit}`;
     const q = x.v.unit === "mL" ? x.v.quantity! / 1000 : x.v.quantity!;
-    if (!m.has(key)) m.set(key, { q, unit: x.v.unit!, label: packLabel(x.v, l), ids: [] });
+    if (!m.has(key)) m.set(key, { q, unit: x.v.unit!, label: sizeLabel(x.v, l), ids: [] });
     m.get(key)!.ids.push(x.v.id);
   }
   return [...m.entries()].sort(([, a], [, z]) => a.q - z.q || a.unit.localeCompare(z.unit)).map(([key, s]) => ({ key, label: s.label, ids: s.ids }));

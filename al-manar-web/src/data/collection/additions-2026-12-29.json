@@ -1,0 +1,425 @@
+{
+ "source": "Client on WhatsApp, 2026-12-29: 17 phone photos and three screenshots of the supplier's chat naming the packs. Each caption follows its photo. Supplier captions: Italian Antika KM, several colours; Polo + Tshento KM, several colours; 1 kg; Eggshell emulsion KM 20 kg; Luxses wood glue 4 kg and 1 kg; SISAR wall putty 20 kg; Lakers wall putty 25 kg; Luxses Polo + Tshento 1 kg and '5 kg'. The larger Luxses Polo + Tshento pail is printed 4 Kg, so 4 kg is shown (the printed label wins, as with Super Bond 2000). The three flake tubs are taken as Antika (one product, three colours) and the bronze tub as Polo + Tshento. SISAR Decorative Paints, SISAR Fabiano and Luxses Fabiano have no caption: names come from the labels, sizes are not given yet.",
+ "categories": [
+  {
+   "id": "adhesives",
+   "name": {
+    "ar": "الغراء واللواصق",
+    "en": "Glues & Adhesives"
+   },
+   "sortOrder": 8
+  }
+ ],
+ "brands": [],
+ "products": [
+  {
+   "id": "km-eggshell-700",
+   "slug": "km-eggshell-700",
+   "brand": "KM",
+   "categoryId": "interior-paints",
+   "categoryIds": [
+    "interior-paints",
+    "exterior-paints"
+   ],
+   "name": {
+    "ar": "كي إم إملشن إكشل",
+    "en": "KM Eggshell Emulsion"
+   },
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "finish": "eggshell",
+   "labelCode": "White 700",
+   "defaultVariantId": "am-37",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-37",
+     "assetId": 37,
+     "filename": "37-KM-Eggshell-Large.png",
+     "image": "products/37-KM-Eggshell-Large.png",
+     "visualSize": "large",
+     "packaging": "plastic",
+     "quantity": 20,
+     "unit": "kg",
+     "displayLabel": {
+      "ar": "20 كغم",
+      "en": "20 kg"
+     },
+     "quantityStatus": "confirmed_whatsapp"
+    }
+   ]
+  },
+  {
+   "id": "km-antika-italian",
+   "slug": "km-antika-italian",
+   "brand": "KM",
+   "categoryId": "decorative-materials",
+   "categoryIds": [
+    "decorative-materials"
+   ],
+   "name": {
+    "ar": "كي إم أنتيكا إيطالي",
+    "en": "KM Italian Antika"
+   },
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "defaultVariantId": "am-38",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-38",
+     "assetId": 38,
+     "filename": "38-KM-Antika-Green.png",
+     "image": "products/38-KM-Antika-Green.png",
+     "visualSize": "small",
+     "packaging": "plastic_tub",
+     "quantity": 1,
+     "unit": "kg",
+     "displayLabel": {
+      "ar": "1 كغم",
+      "en": "1 kg"
+     },
+     "quantityStatus": "confirmed_original_label",
+     "shade": {
+      "ar": "أخضر",
+      "en": "Green"
+     },
+     "colorsNote": "multiple"
+    },
+    {
+     "id": "am-39",
+     "assetId": 39,
+     "filename": "39-KM-Antika-Red.png",
+     "image": "products/39-KM-Antika-Red.png",
+     "visualSize": "small",
+     "packaging": "plastic_tub",
+     "quantity": 1,
+     "unit": "kg",
+     "displayLabel": {
+      "ar": "1 كغم",
+      "en": "1 kg"
+     },
+     "quantityStatus": "confirmed_original_label",
+     "shade": {
+      "ar": "أحمر",
+      "en": "Red"
+     },
+     "colorsNote": "multiple"
+    },
+    {
+     "id": "am-40",
+     "assetId": 40,
+     "filename": "40-KM-Antika-Blue.png",
+     "image": "products/40-KM-Antika-Blue.png",
+     "visualSize": "small",
+     "packaging": "plastic_tub",
+     "quantity": 1,
+     "unit": "kg",
+     "displayLabel": {
+      "ar": "1 كغم",
+      "en": "1 kg"
+     },
+     "quantityStatus": "confirmed_original_label",
+     "shade": {
+      "ar": "أزرق",
+      "en": "Blue"
+     },
+     "colorsNote": "multiple"
+    }
+   ]
+  },
+  {
+   "id": "km-polo-tshento",
+   "slug": "km-polo-tshento",
+   "brand": "KM",
+   "categoryId": "decorative-materials",
+   "categoryIds": [
+    "decorative-materials"
+   ],
+   "name": {
+    "ar": "كي إم بولو + تشنتو",
+    "en": "KM Polo + Tshento"
+   },
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "defaultVariantId": "am-41",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-41",
+     "assetId": 41,
+     "filename": "41-KM-Polo-Tshento.png",
+     "image": "products/41-KM-Polo-Tshento.png",
+     "visualSize": "small",
+     "packaging": "plastic_tub",
+     "quantity": 1,
+     "unit": "kg",
+     "displayLabel": {
+      "ar": "1 كغم",
+      "en": "1 kg"
+     },
+     "quantityStatus": "confirmed_whatsapp",
+     "colorsNote": "multiple"
+    }
+   ]
+  },
+  {
+   "id": "luxses-wood-glue",
+   "slug": "luxses-wood-glue",
+   "brand": "Luxses",
+   "categoryId": "adhesives",
+   "categoryIds": [
+    "adhesives"
+   ],
+   "name": {
+    "ar": "لوكسيس غراء خشب",
+    "en": "Luxses Wood Glue"
+   },
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "defaultVariantId": "am-42",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-42",
+     "assetId": 42,
+     "filename": "42-Luxses-Wood-Glue-Small.png",
+     "image": "products/42-Luxses-Wood-Glue-Small.png",
+     "visualSize": "small",
+     "packaging": "plastic",
+     "quantity": 1,
+     "unit": "kg",
+     "displayLabel": {
+      "ar": "1 كغم",
+      "en": "1 kg"
+     },
+     "quantityStatus": "confirmed_whatsapp"
+    },
+    {
+     "id": "am-43",
+     "assetId": 43,
+     "filename": "43-Luxses-Wood-Glue-Medium.png",
+     "image": "products/43-Luxses-Wood-Glue-Medium.png",
+     "visualSize": "medium",
+     "packaging": "plastic",
+     "quantity": 4,
+     "unit": "kg",
+     "displayLabel": {
+      "ar": "4 كغم",
+      "en": "4 kg"
+     },
+     "quantityStatus": "confirmed_whatsapp"
+    }
+   ]
+  },
+  {
+   "id": "sisar-wall-putty",
+   "slug": "sisar-wall-putty",
+   "brand": "SISAR",
+   "categoryId": "wall-preparation",
+   "categoryIds": [
+    "wall-preparation"
+   ],
+   "name": {
+    "ar": "سيزار معجونة جدران",
+    "en": "SISAR Acrylic Wall Putty"
+   },
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "defaultVariantId": "am-44",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-44",
+     "assetId": 44,
+     "filename": "44-Sisar-Wall-Putty-Large.png",
+     "image": "products/44-Sisar-Wall-Putty-Large.png",
+     "visualSize": "large",
+     "packaging": "plastic",
+     "quantity": 20,
+     "unit": "kg",
+     "displayLabel": {
+      "ar": "20 كغم",
+      "en": "20 kg"
+     },
+     "quantityStatus": "confirmed_whatsapp"
+    }
+   ]
+  },
+  {
+   "id": "lakers-wall-putty",
+   "slug": "lakers-wall-putty",
+   "brand": "Lakers",
+   "categoryId": "wall-preparation",
+   "categoryIds": [
+    "wall-preparation"
+   ],
+   "name": {
+    "ar": "ليكرز معجونة جدران",
+    "en": "Lakers Acrylic Wall Putty"
+   },
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "defaultVariantId": "am-45",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-45",
+     "assetId": 45,
+     "filename": "45-Lakers-Wall-Putty-Large.png",
+     "image": "products/45-Lakers-Wall-Putty-Large.png",
+     "visualSize": "large",
+     "packaging": "plastic",
+     "quantity": 25,
+     "unit": "kg",
+     "displayLabel": {
+      "ar": "25 كغم",
+      "en": "25 kg"
+     },
+     "quantityStatus": "confirmed_whatsapp"
+    }
+   ]
+  },
+  {
+   "id": "luxses-polo-tshento",
+   "slug": "luxses-polo-tshento",
+   "brand": "Luxses",
+   "categoryId": "decorative-materials",
+   "categoryIds": [
+    "decorative-materials"
+   ],
+   "name": {
+    "ar": "لوكسيس بولو + تشنتو",
+    "en": "Luxses Polo + Tshento"
+   },
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "defaultVariantId": "am-46",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-46",
+     "assetId": 46,
+     "filename": "46-Luxses-Polo-Tshento-Small.png",
+     "image": "products/46-Luxses-Polo-Tshento-Small.png",
+     "visualSize": "small",
+     "packaging": "plastic",
+     "quantity": 1,
+     "unit": "kg",
+     "displayLabel": {
+      "ar": "1 كغم",
+      "en": "1 kg"
+     },
+     "quantityStatus": "confirmed_original_label"
+    },
+    {
+     "id": "am-47",
+     "assetId": 47,
+     "filename": "47-Luxses-Polo-Tshento-Medium.png",
+     "image": "products/47-Luxses-Polo-Tshento-Medium.png",
+     "visualSize": "medium",
+     "packaging": "plastic",
+     "quantity": 4,
+     "unit": "kg",
+     "displayLabel": {
+      "ar": "4 كغم",
+      "en": "4 kg"
+     },
+     "quantityStatus": "confirmed_original_label"
+    }
+   ]
+  },
+  {
+   "id": "sisar-decorative",
+   "slug": "sisar-decorative",
+   "brand": "SISAR",
+   "categoryId": "decorative-materials",
+   "categoryIds": [
+    "decorative-materials"
+   ],
+   "name": {
+    "ar": "سيزار دهان ديكوري",
+    "en": "SISAR Decorative Paint"
+   },
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "defaultVariantId": "am-48",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-48",
+     "assetId": 48,
+     "filename": "48-Sisar-Decorative.png",
+     "image": "products/48-Sisar-Decorative.png",
+     "visualSize": "small",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "displayLabel": {
+      "ar": "عبوة صغيرة",
+      "en": "Small pack"
+     },
+     "quantityStatus": "needs_supplier_confirmation"
+    }
+   ]
+  },
+  {
+   "id": "sisar-fabiano",
+   "slug": "sisar-fabiano",
+   "brand": "SISAR",
+   "categoryId": "decorative-materials",
+   "categoryIds": [
+    "decorative-materials"
+   ],
+   "name": {
+    "ar": "سيزار فابيانو",
+    "en": "SISAR Fabiano"
+   },
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "defaultVariantId": "am-49",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-49",
+     "assetId": 49,
+     "filename": "49-Sisar-Fabiano.png",
+     "image": "products/49-Sisar-Fabiano.png",
+     "visualSize": "small",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "displayLabel": {
+      "ar": "عبوة صغيرة",
+      "en": "Small pack"
+     },
+     "quantityStatus": "needs_supplier_confirmation"
+    }
+   ]
+  },
+  {
+   "id": "luxses-fabiano",
+   "slug": "luxses-fabiano",
+   "brand": "Luxses",
+   "categoryId": "decorative-materials",
+   "categoryIds": [
+    "decorative-materials"
+   ],
+   "name": {
+    "ar": "لوكسيس فابيانو",
+    "en": "Luxses Fabiano"
+   },
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "defaultVariantId": "am-50",
+   "classificationStatus": "based_on_existing_label_review",
+   "variants": [
+    {
+     "id": "am-50",
+     "assetId": 50,
+     "filename": "50-Luxses-Fabiano.png",
+     "image": "products/50-Luxses-Fabiano.png",
+     "visualSize": "small",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "displayLabel": {
+      "ar": "عبوة صغيرة",
+      "en": "Small pack"
+     },
+     "quantityStatus": "needs_supplier_confirmation"
+    }
+   ]
+  }
+ ]
+}

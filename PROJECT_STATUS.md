@@ -1,5 +1,12 @@
 # Project Status: Al Manar International
 
+## Ten new products, 14 packs (2026-12-29)
+- Added from the client's phone photos and the supplier's captions: KM Eggshell 20 kg, KM Italian Antika 1 kg (green, red, blue), KM Polo + Tshento 1 kg, Luxses Wood Glue 1 and 4 kg, SISAR Wall Putty 20 kg, Lakers Wall Putty 25 kg, Luxses Polo + Tshento 1 and 4 kg, SISAR Decorative, SISAR Fabiano, Luxses Fabiano (last three: no size yet). The catalog is now 35 products, 50 packs, 7 brands, 8 categories (new: Glues & Adhesives). Data: `additions-2026-12-29.json`, `profiles-2026-12-29.json`.
+- Pictures: the labels were unrolled from the photos with a fitted camera, cleaned, and put on Blender models of the same packs, so they match the older studio pictures; the clear KM tubs are the photos themselves, cut out and squared. Steps in `production/blender/scripts/prep_pack_photos.mjs`. Completed rather than photographed: the right end of the Lakers label (from the company's older Lakers shot), the KM oval on the tubs (from the KM Vinyl Silk shot), the small print of the 1 kg glue (from the 4 kg label), the lids, and the far label edges.
+- Packs that differ by colour are named by size and colour ("1 kg · Green"). The first page's category row has eight tiles. In the walk-in house the decorative paints go on the walls; the stone wall keeps the stone material.
+- Checks: type check, build, 20 unit and 92 browser tests pass (4 skipped); pages viewed in Arabic and English, desktop and phone size. Lint reports 9 errors, all in the vendored Draco decoder (`public/media/draco`), none in our code. PDFs rebuilt (22 pages). Not tried on a real phone.
+- Not published.
+
 ## Banner first page, white lid, catalog after the aisle, faster page (2026-12-19)
 - The 3D pail hero is replaced, after the company owner's example, by five independent banners (`components/hero/`, text in `content/hero.ts`): interiors (six dots repaint the room), exteriors (day/night), putties (drag before/after), waterproofing, and Luxses (each pail opens its product). A paint-roller sweep changes the picture. Below: a real pack for each of the seven categories, three spaces, and the owner's four promises. Light paper in both themes; no WebGL.
 - Pictures are our own renders: `production/blender/scripts/build_banners.py` (`-- bedroom` for the decorative card), then `node scripts/build-banners.mjs`. The full-size PNGs are not in git.
@@ -7,6 +14,7 @@
 - Homepage order: 3D aisle, classic catalog, 3D house.
 - Speed: the stalls came from restyling the whole page on every frame (scroll progress and pointer variables on `<html>`, the brand tint fading on the whole catalog). Those now touch one element each. The 3D scenes start later and in steps, and endless animations rest off screen. Same test, processor slowed 4x on desktop: catalog section blocked 13.3 s -> 0.7 s, warehouse 9.6 s -> 0, scrolling 6-17 fps -> 25-59 fps. Phone size, 6x: about 6 fps -> 15-55 fps; weakest is the 3D house while it is being built.
 - Tests: full run 82 passed, 4 skipped, 8 failed; all 8 were test code (old hero text, loose selectors). After fixing the tests, both affected files pass (53 passed, 3 skipped). Not tried on a real phone, Safari or Firefox.
+- Published to GitHub Pages at the client's request (snapshot `c461cfa`, 2026-12-19).
 
 ## House: arrows on the product row, optional smart painting (2026-12-18)
 - The product and colour-family rows have an arrow at each end whenever they hold more than they show (`Strip` in `walk/WalkIn.tsx`).

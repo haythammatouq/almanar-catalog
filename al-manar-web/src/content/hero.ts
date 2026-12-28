@@ -101,7 +101,7 @@ export const hero = {
   /** one real pack stands for each catalog category */
   shelfPacks: [
     ["interior-paints", "am-22"], ["exterior-paints", "am-08"], ["wall-preparation", "am-12"], ["waterproofing", "am-19"],
-    ["decorative-materials", "am-09"], ["gloss-paints", "am-10"], ["metal-primers", "am-05"],
+    ["decorative-materials", "am-47"], ["gloss-paints", "am-10"], ["metal-primers", "am-05"], ["adhesives", "am-42"],
   ] as [string, string][],
 
   spacesTitle: { ar: "اكتشف اللون المناسب لمساحتك", en: "Find the colour for your space" },

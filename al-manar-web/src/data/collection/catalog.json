@@ -1,13 +1,13 @@
 {
  "schemaVersion": "2.0.0",
  "brandColors": {
-  "Lakers": "#4c92d1",
-  "Luxses": "#cbae07",
+  "Lakers": "#d39b31",
+  "Luxses": "#cbaf08",
   "OPTEMA PLAST": "#a61f4e",
   "RT": "#1ea0eb",
   "SISAR": "#114bb0",
   "STEEL": "#131069",
-  "KM": "#d05e1a"
+  "KM": "#cb743d"
  },
  "contentNotice": {
   "ar": "أوصاف أولية مبنية على ملصقات العبوات الأصلية وإرشادات عامة. لا تُغني عن نشرات المصنع. الأحجام التقديرية الداخلية ليست أحجاماً مؤكدة ولا تظهر للعميل.",
@@ -69,6 +69,14 @@
     "en": "Waterproofing & Moisture Protection"
    },
    "sortOrder": 7
+  },
+  {
+   "id": "adhesives",
+   "name": {
+    "ar": "الغراء واللواصق",
+    "en": "Glues & Adhesives"
+   },
+   "sortOrder": 8
   }
  ],
  "brands": [
@@ -3074,6 +3082,1123 @@
       "y": 0.039,
       "w": 0.821,
       "h": 0.918
+     }
+    }
+   ]
+  },
+  {
+   "id": "km-eggshell-700",
+   "slug": "km-eggshell-700",
+   "brand": "KM",
+   "categoryId": "interior-paints",
+   "categoryIds": [
+    "interior-paints",
+    "exterior-paints"
+   ],
+   "name": {
+    "ar": "كي إم إملشن إكشل",
+    "en": "KM Eggshell Emulsion"
+   },
+   "finish": "eggshell",
+   "labelCode": "White 700",
+   "defaultVariantId": "am-37",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "description": {
+    "ar": "كي إم إكشل أبيض 700 بلمعة خفيفة هادئة، للداخل والخارج، في عبوة 20 كغم.",
+    "en": "KM Eggshell, White 700: a soft, quiet sheen for inside and out, in a 20 kg pail."
+   },
+   "about": {
+    "ar": [
+     "كي إم إكشل يعطي الجدار لمعة قشرة البيض: أنعم من المطفي وأهدأ من الحريري، فيبدو اللون دافئاً دون انعكاس مزعج.",
+     "يذكر الملصق: أبيض 700، المنار للدهانات، داخلي وخارجي، ومقاوم للعفن. عبوة 20 كغم مناسبة للشقق والمكاتب والمساحات الواسعة."
+    ],
+    "en": [
+     "KM Eggshell gives a wall the sheen of an eggshell: smoother than matt and calmer than silk, so colour looks warm without glare.",
+     "The label reads White 700, Al Manar Paint, interior and exterior, anti-fungal. The 20 kg pail suits apartments, offices and large areas."
+    ]
+   },
+   "features": {
+    "ar": [
+     "لمعة إكشل خفيفة",
+     "داخلي وخارجي وفق الملصق",
+     "مقاوم للعفن وفق الملصق",
+     "أبيض 700",
+     "عبوة 20 كغم"
+    ],
+    "en": [
+     "Light eggshell sheen",
+     "Interior and exterior, as labelled",
+     "Anti-fungal, as labelled",
+     "White 700",
+     "20 kg pail"
+    ]
+   },
+   "uses": {
+    "ar": [
+     "غرف المعيشة والنوم",
+     "المكاتب والممرات",
+     "الشقق والمباني الكاملة",
+     "الواجهات المحمية"
+    ],
+    "en": [
+     "Living rooms and bedrooms",
+     "Offices and corridors",
+     "Apartments and whole buildings",
+     "Sheltered façades"
+    ]
+   },
+   "howToUse": {
+    "ar": [
+     "جهّز سطحاً نظيفاً وجافاً ومستوياً.",
+     "املأ العيوب بالمعجون واصنفر؛ اللمعة تُظهر عدم الاستواء.",
+     "ضع أساساً مناسباً على الأسطح الجديدة.",
+     "حرّك جيداً وخفّف وفق تعليمات العبوة فقط.",
+     "طبّق بالرول بحركات متصلة.",
+     "طبّق الطبقة الثانية بعد الجفاف التام."
+    ],
+    "en": [
+     "Prepare a clean, dry, level surface.",
+     "Fill flaws with putty and sand: a sheen shows unevenness.",
+     "Prime new surfaces with a suitable primer.",
+     "Stir well and thin only as the pack directs.",
+     "Roll on in continuous strokes.",
+     "Apply the second coat once fully dry."
+    ]
+   },
+   "tip": {
+    "ar": "أنهِ الجدار كاملاً في جلسة واحدة، من زاوية إلى زاوية، حتى تبقى اللمعة متجانسة.",
+    "en": "Finish a whole wall in one session, corner to corner, so the sheen stays even."
+   },
+   "variants": [
+    {
+     "id": "am-37",
+     "assetId": 37,
+     "filename": "37-KM-Eggshell-Large.png",
+     "image": "products/37-KM-Eggshell-Large.png",
+     "visualSize": "large",
+     "packaging": "plastic",
+     "quantity": 20,
+     "unit": "kg",
+     "quantityStatus": "confirmed_whatsapp",
+     "displayLabel": {
+      "ar": "20 كغم",
+      "en": "20 kg"
+     },
+     "box": {
+      "x": 0.062,
+      "y": 0.023,
+      "w": 0.876,
+      "h": 0.942
+     }
+    }
+   ]
+  },
+  {
+   "id": "km-antika-italian",
+   "slug": "km-antika-italian",
+   "brand": "KM",
+   "categoryId": "decorative-materials",
+   "categoryIds": [
+    "decorative-materials"
+   ],
+   "name": {
+    "ar": "كي إم أنتيكا إيطالي",
+    "en": "KM Italian Antika"
+   },
+   "defaultVariantId": "am-38",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "description": {
+    "ar": "أنتيكا إيطالي من كي إم: دهان ديكوري برقائق ملوّنة، متوفر بعدة ألوان، 1 كغم.",
+    "en": "KM Italian Antika: a decorative paint with coloured flakes, in several colours, 1 kg."
+   },
+   "about": {
+    "ar": [
+     "أنتيكا من كي إم دهان ديكوري تظهر فيه رقائق لونية متداخلة مع الأبيض، فيعطي الجدار ملمساً بصرياً غنياً يختلف من زاوية إلى أخرى.",
+     "العبوة شفافة لترى اللون الحقيقي قبل أن تختار. الصور هنا للأخضر والأحمر والأزرق، وتتوفر ألوان أخرى عند السؤال. يذكر الملصق: داخلي وخارجي ومقاوم للعفن."
+    ],
+    "en": [
+     "KM Antika is a decorative paint whose coloured flakes mingle with white, giving a wall a rich, lively look that shifts from one angle to the next.",
+     "The tub is clear, so you see the real colour before you choose. Green, red and blue are pictured; ask us for the others. The label reads interior and exterior, anti-fungal."
+    ]
+   },
+   "features": {
+    "ar": [
+     "رقائق لونية متداخلة",
+     "عدة ألوان",
+     "داخلي وخارجي وفق الملصق",
+     "مقاوم للعفن وفق الملصق",
+     "عبوة شفافة 1 كغم"
+    ],
+    "en": [
+     "Mingled coloured flakes",
+     "Several colours",
+     "Interior and exterior, as labelled",
+     "Anti-fungal, as labelled",
+     "Clear 1 kg tub"
+    ]
+   },
+   "uses": {
+    "ar": [
+     "الصالونات وغرف الضيوف",
+     "المداخل والممرات",
+     "جدار مميز خلف التلفاز أو السرير"
+    ],
+    "en": [
+     "Salons and guest rooms",
+     "Entrances and corridors",
+     "A feature wall behind the TV or bed"
+    ]
+   },
+   "howToUse": {
+    "ar": [
+     "جهّز جداراً أملس ونظيفاً وجافاً، وعالج العيوب بالمعجون واصنفر.",
+     "ضع أساساً مناسباً واتركه يجف.",
+     "جرّب اللون والحركة على لوح أو جزء صغير قبل البدء.",
+     "حرّك المادة بلطف وفق تعليمات العبوة.",
+     "طبّق طبقة منتظمة بالأداة المناسبة، واعمل على مساحة صغيرة في كل مرة.",
+     "اترك الطبقة تجف تماماً قبل أي طبقة تالية."
+    ],
+    "en": [
+     "Prepare a smooth, clean, dry wall; fill flaws with putty and sand.",
+     "Prime with a suitable primer and let it dry.",
+     "Test first the colour and hand movement on a board or a small area.",
+     "Stir gently, following the pack.",
+     "Apply an even coat with the right tool, one small area at a time.",
+     "Let the coat dry fully before another."
+    ]
+   },
+   "tip": {
+    "ar": "اطلب كمية المشروع كلها مرة واحدة ليبقى توزيع الرقائق واللون متطابقاً على الجدار.",
+    "en": "Order the whole project at once, so flakes and colour match across the wall."
+   },
+   "variants": [
+    {
+     "id": "am-38",
+     "assetId": 38,
+     "filename": "38-KM-Antika-Green.png",
+     "image": "products/38-KM-Antika-Green.png",
+     "visualSize": "small",
+     "packaging": "plastic_tub",
+     "quantity": 1,
+     "unit": "kg",
+     "quantityStatus": "confirmed_original_label",
+     "displayLabel": {
+      "ar": "1 كغم",
+      "en": "1 kg"
+     },
+     "colorsNote": "multiple",
+     "shade": {
+      "ar": "أخضر",
+      "en": "Green"
+     },
+     "box": {
+      "x": 0.053,
+      "y": 0.321,
+      "w": 0.895,
+      "h": 0.644
+     }
+    },
+    {
+     "id": "am-39",
+     "assetId": 39,
+     "filename": "39-KM-Antika-Red.png",
+     "image": "products/39-KM-Antika-Red.png",
+     "visualSize": "small",
+     "packaging": "plastic_tub",
+     "quantity": 1,
+     "unit": "kg",
+     "quantityStatus": "confirmed_original_label",
+     "displayLabel": {
+      "ar": "1 كغم",
+      "en": "1 kg"
+     },
+     "colorsNote": "multiple",
+     "shade": {
+      "ar": "أحمر",
+      "en": "Red"
+     },
+     "box": {
+      "x": 0.053,
+      "y": 0.285,
+      "w": 0.895,
+      "h": 0.68
+     }
+    },
+    {
+     "id": "am-40",
+     "assetId": 40,
+     "filename": "40-KM-Antika-Blue.png",
+     "image": "products/40-KM-Antika-Blue.png",
+     "visualSize": "small",
+     "packaging": "plastic_tub",
+     "quantity": 1,
+     "unit": "kg",
+     "quantityStatus": "confirmed_original_label",
+     "displayLabel": {
+      "ar": "1 كغم",
+      "en": "1 kg"
+     },
+     "colorsNote": "multiple",
+     "shade": {
+      "ar": "أزرق",
+      "en": "Blue"
+     },
+     "box": {
+      "x": 0.053,
+      "y": 0.291,
+      "w": 0.895,
+      "h": 0.674
+     }
+    }
+   ]
+  },
+  {
+   "id": "km-polo-tshento",
+   "slug": "km-polo-tshento",
+   "brand": "KM",
+   "categoryId": "decorative-materials",
+   "categoryIds": [
+    "decorative-materials"
+   ],
+   "name": {
+    "ar": "كي إم بولو + تشنتو",
+    "en": "KM Polo + Tshento"
+   },
+   "defaultVariantId": "am-41",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "description": {
+    "ar": "بولو + تشنتو من كي إم: دهان ديكوري بلمعة معدنية ناعمة، متوفر بعدة ألوان، 1 كغم.",
+    "en": "KM Polo + Tshento: a decorative paint with a soft metallic shimmer, in several colours, 1 kg."
+   },
+   "about": {
+    "ar": [
+     "بولو + تشنتو دهان ديكوري بلمعة معدنية ناعمة تتحرك مع الضوء، وتبرز مع حركة الأداة على الجدار.",
+     "اللون الظاهر في الصورة برونزي، والمنتج متوفر بعدة ألوان. يذكر الملصق: دهان ديكوري، داخلي وخارجي، ومقاوم للعفن."
+    ],
+    "en": [
+     "Polo + Tshento is a decorative paint with a soft metallic shimmer that moves with the light and follows the stroke of the tool.",
+     "The tub pictured is bronze; the product comes in several colours. The label reads Decorative Paint, interior and exterior, anti-fungal."
+    ]
+   },
+   "features": {
+    "ar": [
+     "لمعة معدنية ناعمة",
+     "عدة ألوان",
+     "داخلي وخارجي وفق الملصق",
+     "مقاوم للعفن وفق الملصق",
+     "عبوة 1 كغم"
+    ],
+    "en": [
+     "Soft metallic shimmer",
+     "Several colours",
+     "Interior and exterior, as labelled",
+     "Anti-fungal, as labelled",
+     "1 kg tub"
+    ]
+   },
+   "uses": {
+    "ar": [
+     "الصالونات وغرف الضيوف",
+     "المداخل والممرات",
+     "جدار مميز خلف التلفاز أو السرير"
+    ],
+    "en": [
+     "Salons and guest rooms",
+     "Entrances and corridors",
+     "A feature wall behind the TV or bed"
+    ]
+   },
+   "howToUse": {
+    "ar": [
+     "جهّز جداراً أملس ونظيفاً وجافاً، وعالج العيوب بالمعجون واصنفر.",
+     "ضع أساساً مناسباً واتركه يجف.",
+     "جرّب اللون والحركة على لوح أو جزء صغير قبل البدء.",
+     "حرّك المادة بلطف وفق تعليمات العبوة.",
+     "طبّق طبقة منتظمة بالأداة المناسبة، واعمل على مساحة صغيرة في كل مرة.",
+     "اترك الطبقة تجف تماماً قبل أي طبقة تالية."
+    ],
+    "en": [
+     "Prepare a smooth, clean, dry wall; fill flaws with putty and sand.",
+     "Prime with a suitable primer and let it dry.",
+     "Test first the colour and hand movement on a board or a small area.",
+     "Stir gently, following the pack.",
+     "Apply an even coat with the right tool, one small area at a time.",
+     "Let the coat dry fully before another."
+    ]
+   },
+   "tip": {
+    "ar": "شاهد العينة صباحاً ومساءً: اللمعة المعدنية تتغير كثيراً مع اتجاه الضوء.",
+    "en": "Look at the sample morning and evening: a metallic sheen changes a lot with the light."
+   },
+   "variants": [
+    {
+     "id": "am-41",
+     "assetId": 41,
+     "filename": "41-KM-Polo-Tshento.png",
+     "image": "products/41-KM-Polo-Tshento.png",
+     "visualSize": "small",
+     "packaging": "plastic_tub",
+     "quantity": 1,
+     "unit": "kg",
+     "quantityStatus": "confirmed_whatsapp",
+     "displayLabel": {
+      "ar": "1 كغم",
+      "en": "1 kg"
+     },
+     "colorsNote": "multiple",
+     "box": {
+      "x": 0.053,
+      "y": 0.301,
+      "w": 0.895,
+      "h": 0.663
+     }
+    }
+   ]
+  },
+  {
+   "id": "luxses-wood-glue",
+   "slug": "luxses-wood-glue",
+   "brand": "Luxses",
+   "categoryId": "adhesives",
+   "categoryIds": [
+    "adhesives"
+   ],
+   "name": {
+    "ar": "لوكسيس غراء خشب",
+    "en": "Luxses Wood Glue"
+   },
+   "defaultVariantId": "am-42",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "description": {
+    "ar": "غراء لوكسيس للخشب والورق والقماش والأشغال اليدوية، بعبوتين 1 و4 كغم.",
+    "en": "Luxses glue for wood, paper, fabric and crafts, in 1 kg and 4 kg packs."
+   },
+   "about": {
+    "ar": [
+     "غراء لوكسيس للصق الخشب، ويذكر الملصق أيضاً الورق والقماش والأشغال اليدوية. عبوة صغيرة للمنزل والهوايات، وأكبر للورش والنجارين.",
+     "يحمل الملصق عبارة جودة عالية. للاستخدامات الخاصة، مثل الخشب المعرّض للماء، اسألنا قبل البدء."
+    ],
+    "en": [
+     "Luxses glue bonds wood, and the label also lists paper, fabric and craft work. A small tub for home and hobbies, a larger one for workshops and carpenters.",
+     "The label reads Top Quality. For special uses, such as wood exposed to water, ask us before you start."
+    ]
+   },
+   "features": {
+    "ar": [
+     "للخشب والورق والقماش والأشغال اليدوية وفق الملصق",
+     "جودة عالية وفق الملصق",
+     "عبوتان: 1 و4 كغم"
+    ],
+    "en": [
+     "For wood, paper, fabric and crafts, as labelled",
+     "Top Quality, as labelled",
+     "Two packs: 1 kg and 4 kg"
+    ]
+   },
+   "uses": {
+    "ar": [
+     "أعمال النجارة والأثاث الخشبي",
+     "إصلاحات المنزل الخشبية",
+     "الورق والكرتون",
+     "القماش والأشغال اليدوية"
+    ],
+    "en": [
+     "Carpentry and wooden furniture",
+     "Wood repairs at home",
+     "Paper and card",
+     "Fabric and craft projects"
+    ]
+   },
+   "howToUse": {
+    "ar": [
+     "نظّف السطحين من الغبار والدهون والدهان القديم، واتركهما يجفان.",
+     "جرّب التطابق بين القطعتين قبل وضع الغراء.",
+     "افرد طبقة رقيقة ومنتظمة من الغراء على السطح.",
+     "اضغط القطعتين معاً وثبّتهما بملزمة أو وزن.",
+     "امسح الغراء الزائد فوراً بقطعة قماش رطبة.",
+     "اترك القطعة ثابتة حتى يجف الغراء تماماً، وأغلق العبوة بإحكام."
+    ],
+    "en": [
+     "Clean both surfaces of dust, grease and old paint, and let them dry.",
+     "Check the fit of the pieces before gluing.",
+     "Spread a thin, even layer of glue on the surface.",
+     "Press the pieces together and hold them with a clamp or weight.",
+     "Wipe off extra glue straight away with a damp cloth.",
+     "Leave undisturbed until fully dry, and close the pack tightly."
+    ]
+   },
+   "tip": {
+    "ar": "طبقة رقيقة وضغط جيد أقوى من طبقة سميكة: الزائد يضعف الوصلة ويظهر بعد الدهان.",
+    "en": "A thin layer and firm pressure hold better than a thick one: extra glue weakens the joint and shows after finishing."
+   },
+   "variants": [
+    {
+     "id": "am-42",
+     "assetId": 42,
+     "filename": "42-Luxses-Wood-Glue-Small.png",
+     "image": "products/42-Luxses-Wood-Glue-Small.png",
+     "visualSize": "small",
+     "packaging": "plastic",
+     "quantity": 1,
+     "unit": "kg",
+     "quantityStatus": "confirmed_whatsapp",
+     "displayLabel": {
+      "ar": "1 كغم",
+      "en": "1 kg"
+     },
+     "box": {
+      "x": 0.049,
+      "y": 0.036,
+      "w": 0.901,
+      "h": 0.929
+     }
+    },
+    {
+     "id": "am-43",
+     "assetId": 43,
+     "filename": "43-Luxses-Wood-Glue-Medium.png",
+     "image": "products/43-Luxses-Wood-Glue-Medium.png",
+     "visualSize": "medium",
+     "packaging": "plastic",
+     "quantity": 4,
+     "unit": "kg",
+     "quantityStatus": "confirmed_whatsapp",
+     "displayLabel": {
+      "ar": "4 كغم",
+      "en": "4 kg"
+     },
+     "box": {
+      "x": 0.04,
+      "y": 0.076,
+      "w": 0.92,
+      "h": 0.889
+     }
+    }
+   ]
+  },
+  {
+   "id": "sisar-wall-putty",
+   "slug": "sisar-wall-putty",
+   "brand": "SISAR",
+   "categoryId": "wall-preparation",
+   "categoryIds": [
+    "wall-preparation"
+   ],
+   "name": {
+    "ar": "سيزار معجونة جدران",
+    "en": "SISAR Acrylic Wall Putty"
+   },
+   "defaultVariantId": "am-44",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "description": {
+    "ar": "معجونة سيزار الأكريليك للجدران والأسقف، عبوة 20 كغم.",
+    "en": "SISAR acrylic putty for walls and ceilings, in a 20 kg pail."
+   },
+   "about": {
+    "ar": [
+     "معجونة سيزار الأكريليك تسوّي الجدار قبل الدهان: تملأ العيوب الصغيرة وتعطي سطحاً ناعماً تُبنى عليه طبقات الدهان.",
+     "يسمّيها الملصق معجونة أكريليك للجدران الداخلية، مع إشارة داخلي وخارجي وتجميل الجدران والأسقف. للاستعمال الخارجي اسألنا أولاً."
+    ],
+    "en": [
+     "SISAR acrylic putty levels a wall before painting: it fills small flaws and leaves a smooth surface for the paint coats.",
+     "The label names it Acrylic Interior Wall Putty, with a mark reading interior-exterior, makes walls & ceilings beautiful. For outdoor use, ask us first."
+    ]
+   },
+   "features": {
+    "ar": [
+     "أساس أكريليك",
+     "للجدران والأسقف وفق الملصق",
+     "سطح ناعم قبل الدهان",
+     "عبوة 20 كغم للمساحات الواسعة"
+    ],
+    "en": [
+     "Acrylic based",
+     "For walls and ceilings, as labelled",
+     "A smooth base for paint",
+     "20 kg pail for large areas"
+    ]
+   },
+   "uses": {
+    "ar": [
+     "تسوية الجدران الداخلية قبل الدهان",
+     "الأسقف",
+     "إصلاح العيوب والشقوق السطحية الصغيرة",
+     "الشقق والمشاريع"
+    ],
+    "en": [
+     "Levelling interior walls before painting",
+     "Ceilings",
+     "Small surface flaws and cracks",
+     "Apartments and projects"
+    ]
+   },
+   "howToUse": {
+    "ar": [
+     "أزل الأجزاء المفككة والغبار، ونظّف السطح واتركه يجف.",
+     "ضع أساساً على الأسطح شديدة الامتصاص إن لزم.",
+     "حرّك المعجونة ثم افردها بسكين نظيفة بطبقة رقيقة منتظمة.",
+     "ابنِ السماكة على طبقات رقيقة، واترك كل طبقة تجف قبل التالية.",
+     "بعد الجفاف التام اصنفر بخفة وامسح الغبار.",
+     "ضع أساساً قبل الدهان."
+    ],
+    "en": [
+     "Remove loose material and dust; clean the surface and let it dry.",
+     "Prime very absorbent surfaces if needed.",
+     "Stir, then spread the putty with a clean knife in a thin, even coat.",
+     "Build up in thin layers, letting each dry before the next.",
+     "Once fully dry, sand lightly and dust off.",
+     "Prime before painting."
+    ]
+   },
+   "tip": {
+    "ar": "مرّر ضوءاً جانبياً على الجدار بعد الصنفرة: يكشف لك كل ما يحتاج لمسة ثانية.",
+    "en": "Shine a light along the wall after sanding: it shows every spot that needs a second touch."
+   },
+   "variants": [
+    {
+     "id": "am-44",
+     "assetId": 44,
+     "filename": "44-Sisar-Wall-Putty-Large.png",
+     "image": "products/44-Sisar-Wall-Putty-Large.png",
+     "visualSize": "large",
+     "packaging": "plastic",
+     "quantity": 20,
+     "unit": "kg",
+     "quantityStatus": "confirmed_whatsapp",
+     "displayLabel": {
+      "ar": "20 كغم",
+      "en": "20 kg"
+     },
+     "box": {
+      "x": 0.078,
+      "y": 0.019,
+      "w": 0.844,
+      "h": 0.946
+     }
+    }
+   ]
+  },
+  {
+   "id": "lakers-wall-putty",
+   "slug": "lakers-wall-putty",
+   "brand": "Lakers",
+   "categoryId": "wall-preparation",
+   "categoryIds": [
+    "wall-preparation"
+   ],
+   "name": {
+    "ar": "ليكرز معجونة جدران",
+    "en": "Lakers Acrylic Wall Putty"
+   },
+   "defaultVariantId": "am-45",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "description": {
+    "ar": "معجونة ليكرز الأكريليك للجدران، داخلي وخارجي، عبوة 25 كغم.",
+    "en": "Lakers acrylic wall putty, interior and exterior, in a 25 kg pail."
+   },
+   "about": {
+    "ar": [
+     "معجونة ليكرز الأكريليك تجهّز الجدران للدهان: تُفرد بسهولة وتملأ العيوب، ثم تُصنفر للحصول على سطح مستوٍ.",
+     "يذكر الملصق أنها للداخل والخارج، ويصفها بقوام كريمي. عبوة 25 كغم اقتصادية للمقاولين والمساحات الكبيرة."
+    ],
+    "en": [
+     "Lakers acrylic putty prepares walls for paint: it spreads, fills flaws and sands back to a level surface.",
+     "The label marks it for interior and exterior and describes it as creamy. The 25 kg pail is a practical size for contractors and large areas."
+    ]
+   },
+   "features": {
+    "ar": [
+     "أساس أكريليك",
+     "داخلي وخارجي وفق الملصق",
+     "قوام كريمي وفق الملصق",
+     "عبوة 25 كغم للمشاريع"
+    ],
+    "en": [
+     "Acrylic based",
+     "Interior and exterior, as labelled",
+     "Creamy, as labelled",
+     "25 kg project pail"
+    ]
+   },
+   "uses": {
+    "ar": [
+     "تسوية الجدران قبل الدهان",
+     "عيوب القصارة والشقوق السطحية",
+     "الجدران الخارجية قبل الدهان",
+     "مشاريع البناء والتجديد"
+    ],
+    "en": [
+     "Levelling walls before painting",
+     "Plaster flaws and surface cracks",
+     "Exterior walls before painting",
+     "Building and renovation projects"
+    ]
+   },
+   "howToUse": {
+    "ar": [
+     "أزل الأجزاء المفككة والغبار، ونظّف السطح واتركه يجف.",
+     "ضع أساساً على الأسطح شديدة الامتصاص إن لزم.",
+     "حرّك المعجونة ثم افردها بسكين نظيفة بطبقة رقيقة منتظمة.",
+     "ابنِ السماكة على طبقات رقيقة، واترك كل طبقة تجف قبل التالية.",
+     "بعد الجفاف التام اصنفر بخفة وامسح الغبار.",
+     "ضع أساساً قبل الدهان."
+    ],
+    "en": [
+     "Remove loose material and dust; clean the surface and let it dry.",
+     "Prime very absorbent surfaces if needed.",
+     "Stir, then spread the putty with a clean knife in a thin, even coat.",
+     "Build up in thin layers, letting each dry before the next.",
+     "Once fully dry, sand lightly and dust off.",
+     "Prime before painting."
+    ]
+   },
+   "tip": {
+    "ar": "لا تترك العبوة مفتوحة أثناء العمل: خذ ما تحتاجه على اللوح وأغلق الغطاء ليبقى القوام كما هو.",
+    "en": "Do not leave the pail open while you work: take what you need on the board and close the lid."
+   },
+   "variants": [
+    {
+     "id": "am-45",
+     "assetId": 45,
+     "filename": "45-Lakers-Wall-Putty-Large.png",
+     "image": "products/45-Lakers-Wall-Putty-Large.png",
+     "visualSize": "large",
+     "packaging": "plastic",
+     "quantity": 25,
+     "unit": "kg",
+     "quantityStatus": "confirmed_whatsapp",
+     "displayLabel": {
+      "ar": "25 كغم",
+      "en": "25 kg"
+     },
+     "box": {
+      "x": 0.068,
+      "y": 0.022,
+      "w": 0.864,
+      "h": 0.943
+     }
+    }
+   ]
+  },
+  {
+   "id": "luxses-polo-tshento",
+   "slug": "luxses-polo-tshento",
+   "brand": "Luxses",
+   "categoryId": "decorative-materials",
+   "categoryIds": [
+    "decorative-materials"
+   ],
+   "name": {
+    "ar": "لوكسيس بولو + تشنتو",
+    "en": "Luxses Polo + Tshento"
+   },
+   "defaultVariantId": "am-46",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "description": {
+    "ar": "بولو + تشنتو من لوكسيس: دهان ديكوري للجدران المميزة، بعبوتين 1 و4 كغم.",
+    "en": "Luxses Polo + Tshento: a decorative paint for feature walls, in 1 kg and 4 kg packs."
+   },
+   "about": {
+    "ar": [
+     "بولو + تشنتو من لوكسيس دهان ديكوري يحوّل الجدار العادي إلى جدار مميز، وتتشكل ملامحه مع حركة الأداة.",
+     "يحمل الملصق عبارة دهانات ديكورية. العبوة الصغيرة لجدار واحد أو للتجربة، والأكبر للغرف. اسألنا عن الألوان والكمية المناسبة لمساحتك."
+    ],
+    "en": [
+     "Luxses Polo + Tshento is a decorative paint that turns a plain wall into a feature, its character following the movement of the tool.",
+     "The label reads Decorative Paints. The small pack suits a trial or a small wall, the larger one a room. Ask us about colours and the right quantity for your space."
+    ]
+   },
+   "features": {
+    "ar": [
+     "دهان ديكوري وفق الملصق",
+     "عبوتان: 1 و4 كغم",
+     "للجدران المميزة"
+    ],
+    "en": [
+     "Decorative paint, as labelled",
+     "Two packs: 1 kg and 4 kg",
+     "For feature walls"
+    ]
+   },
+   "uses": {
+    "ar": [
+     "الصالونات وغرف الضيوف",
+     "المداخل والممرات",
+     "جدار مميز خلف التلفاز أو السرير"
+    ],
+    "en": [
+     "Salons and guest rooms",
+     "Entrances and corridors",
+     "A feature wall behind the TV or bed"
+    ]
+   },
+   "howToUse": {
+    "ar": [
+     "جهّز جداراً أملس ونظيفاً وجافاً، وعالج العيوب بالمعجون واصنفر.",
+     "ضع أساساً مناسباً واتركه يجف.",
+     "جرّب اللون والحركة على لوح أو جزء صغير قبل البدء.",
+     "حرّك المادة بلطف وفق تعليمات العبوة.",
+     "طبّق طبقة منتظمة بالأداة المناسبة، واعمل على مساحة صغيرة في كل مرة.",
+     "اترك الطبقة تجف تماماً قبل أي طبقة تالية."
+    ],
+    "en": [
+     "Prepare a smooth, clean, dry wall; fill flaws with putty and sand.",
+     "Prime with a suitable primer and let it dry.",
+     "Test first the colour and hand movement on a board or a small area.",
+     "Stir gently, following the pack.",
+     "Apply an even coat with the right tool, one small area at a time.",
+     "Let the coat dry fully before another."
+    ]
+   },
+   "tip": {
+    "ar": "حافظ على نفس الحركة ونفس الأداة من أول الجدار إلى آخره؛ تغيير اليد يظهر في النتيجة.",
+    "en": "Keep the same movement and tool across the whole wall; a change of hand shows in the result."
+   },
+   "variants": [
+    {
+     "id": "am-46",
+     "assetId": 46,
+     "filename": "46-Luxses-Polo-Tshento-Small.png",
+     "image": "products/46-Luxses-Polo-Tshento-Small.png",
+     "visualSize": "small",
+     "packaging": "plastic",
+     "quantity": 1,
+     "unit": "kg",
+     "quantityStatus": "confirmed_original_label",
+     "displayLabel": {
+      "ar": "1 كغم",
+      "en": "1 kg"
+     },
+     "box": {
+      "x": 0.09,
+      "y": 0.025,
+      "w": 0.82,
+      "h": 0.94
+     }
+    },
+    {
+     "id": "am-47",
+     "assetId": 47,
+     "filename": "47-Luxses-Polo-Tshento-Medium.png",
+     "image": "products/47-Luxses-Polo-Tshento-Medium.png",
+     "visualSize": "medium",
+     "packaging": "plastic",
+     "quantity": 4,
+     "unit": "kg",
+     "quantityStatus": "confirmed_original_label",
+     "displayLabel": {
+      "ar": "4 كغم",
+      "en": "4 kg"
+     },
+     "box": {
+      "x": 0.036,
+      "y": 0.131,
+      "w": 0.928,
+      "h": 0.834
+     }
+    }
+   ]
+  },
+  {
+   "id": "sisar-decorative",
+   "slug": "sisar-decorative",
+   "brand": "SISAR",
+   "categoryId": "decorative-materials",
+   "categoryIds": [
+    "decorative-materials"
+   ],
+   "name": {
+    "ar": "سيزار دهان ديكوري",
+    "en": "SISAR Decorative Paint"
+   },
+   "defaultVariantId": "am-48",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "description": {
+    "ar": "دهان ديكوري من سيزار للجدران المميزة والتشطيبات الخاصة.",
+    "en": "A SISAR decorative paint for feature walls and special finishes."
+   },
+   "about": {
+    "ar": [
+     "دهان سيزار الديكوري للجدران التي تريدها مختلفة: صالون، مدخل، أو جدار واحد يلفت النظر.",
+     "يحمل الملصق عبارة دهانات ديكورية. تواصل معنا لمعرفة التأثيرات والألوان والأحجام المتوفرة."
+    ],
+    "en": [
+     "SISAR decorative paint is for the walls you want to stand out: a salon, an entrance, or a single eye-catching wall.",
+     "The label reads Decorative Paints. Contact us for the effects, colours and sizes available."
+    ]
+   },
+   "features": {
+    "ar": [
+     "دهان ديكوري وفق الملصق",
+     "للجدران المميزة",
+     "من عائلة سيزار"
+    ],
+    "en": [
+     "Decorative paint, as labelled",
+     "For feature walls",
+     "Part of the SISAR range"
+    ]
+   },
+   "uses": {
+    "ar": [
+     "الصالونات وغرف الضيوف",
+     "المداخل والممرات",
+     "جدار مميز خلف التلفاز أو السرير"
+    ],
+    "en": [
+     "Salons and guest rooms",
+     "Entrances and corridors",
+     "A feature wall behind the TV or bed"
+    ]
+   },
+   "howToUse": {
+    "ar": [
+     "جهّز جداراً أملس ونظيفاً وجافاً، وعالج العيوب بالمعجون واصنفر.",
+     "ضع أساساً مناسباً واتركه يجف.",
+     "جرّب اللون والحركة على لوح أو جزء صغير قبل البدء.",
+     "حرّك المادة بلطف وفق تعليمات العبوة.",
+     "طبّق طبقة منتظمة بالأداة المناسبة، واعمل على مساحة صغيرة في كل مرة.",
+     "اترك الطبقة تجف تماماً قبل أي طبقة تالية."
+    ],
+    "en": [
+     "Prepare a smooth, clean, dry wall; fill flaws with putty and sand.",
+     "Prime with a suitable primer and let it dry.",
+     "Test first the colour and hand movement on a board or a small area.",
+     "Stir gently, following the pack.",
+     "Apply an even coat with the right tool, one small area at a time.",
+     "Let the coat dry fully before another."
+    ]
+   },
+   "tip": {
+    "ar": "ابدأ بلوح تجريبي بمقاس كبير نسبياً؛ العينة الصغيرة لا تُظهر التأثير الديكوري كاملاً.",
+    "en": "Start with a fairly large test board; a small sample does not show a decorative effect in full."
+   },
+   "variants": [
+    {
+     "id": "am-48",
+     "assetId": 48,
+     "filename": "48-Sisar-Decorative.png",
+     "image": "products/48-Sisar-Decorative.png",
+     "visualSize": "small",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "عبوة صغيرة",
+      "en": "Small pack"
+     },
+     "box": {
+      "x": 0.096,
+      "y": 0.028,
+      "w": 0.809,
+      "h": 0.937
+     }
+    }
+   ]
+  },
+  {
+   "id": "sisar-fabiano",
+   "slug": "sisar-fabiano",
+   "brand": "SISAR",
+   "categoryId": "decorative-materials",
+   "categoryIds": [
+    "decorative-materials"
+   ],
+   "name": {
+    "ar": "سيزار فابيانو",
+    "en": "SISAR Fabiano"
+   },
+   "defaultVariantId": "am-49",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "description": {
+    "ar": "فابيانو من سيزار: دهان ديكوري للمساحات الداخلية الراقية.",
+    "en": "SISAR Fabiano: a decorative paint for refined interiors."
+   },
+   "about": {
+    "ar": [
+     "فابيانو من سيزار ضمن مجموعة الدهانات الديكورية، لمن يريد جداراً بطابع خاص بدل اللون السادة.",
+     "تعرض العبوة صور ديكورات داخلية كلاسيكية. اسألنا عن الألوان والأحجام المتوفرة قبل أن تبدأ."
+    ],
+    "en": [
+     "SISAR Fabiano belongs to the decorative paints, for anyone who wants a wall with character instead of a plain colour.",
+     "The pack pictures classic interiors. Ask us about the colours and sizes available before you start."
+    ]
+   },
+   "features": {
+    "ar": [
+     "دهان ديكوري",
+     "للمساحات الداخلية",
+     "من عائلة سيزار"
+    ],
+    "en": [
+     "Decorative paint",
+     "For interiors",
+     "Part of the SISAR range"
+    ]
+   },
+   "uses": {
+    "ar": [
+     "الصالونات وغرف الضيوف",
+     "المداخل والممرات",
+     "جدار مميز خلف التلفاز أو السرير"
+    ],
+    "en": [
+     "Salons and guest rooms",
+     "Entrances and corridors",
+     "A feature wall behind the TV or bed"
+    ]
+   },
+   "howToUse": {
+    "ar": [
+     "جهّز جداراً أملس ونظيفاً وجافاً، وعالج العيوب بالمعجون واصنفر.",
+     "ضع أساساً مناسباً واتركه يجف.",
+     "جرّب اللون والحركة على لوح أو جزء صغير قبل البدء.",
+     "حرّك المادة بلطف وفق تعليمات العبوة.",
+     "طبّق طبقة منتظمة بالأداة المناسبة، واعمل على مساحة صغيرة في كل مرة.",
+     "اترك الطبقة تجف تماماً قبل أي طبقة تالية."
+    ],
+    "en": [
+     "Prepare a smooth, clean, dry wall; fill flaws with putty and sand.",
+     "Prime with a suitable primer and let it dry.",
+     "Test first the colour and hand movement on a board or a small area.",
+     "Stir gently, following the pack.",
+     "Apply an even coat with the right tool, one small area at a time.",
+     "Let the coat dry fully before another."
+    ]
+   },
+   "tip": {
+    "ar": "اختر جداراً يصله ضوء جانبي؛ التشطيب الديكوري يظهر عليه أجمل.",
+    "en": "Choose a wall with light from the side; a decorative finish looks its best there."
+   },
+   "variants": [
+    {
+     "id": "am-49",
+     "assetId": 49,
+     "filename": "49-Sisar-Fabiano.png",
+     "image": "products/49-Sisar-Fabiano.png",
+     "visualSize": "small",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "عبوة صغيرة",
+      "en": "Small pack"
+     },
+     "box": {
+      "x": 0.104,
+      "y": 0.026,
+      "w": 0.793,
+      "h": 0.939
+     }
+    }
+   ]
+  },
+  {
+   "id": "luxses-fabiano",
+   "slug": "luxses-fabiano",
+   "brand": "Luxses",
+   "categoryId": "decorative-materials",
+   "categoryIds": [
+    "decorative-materials"
+   ],
+   "name": {
+    "ar": "لوكسيس فابيانو",
+    "en": "Luxses Fabiano"
+   },
+   "defaultVariantId": "am-50",
+   "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
+   "classificationStatus": "based_on_existing_label_review",
+   "description": {
+    "ar": "فابيانو من لوكسيس: دهانات ديكورية لجدار بطابع خاص.",
+    "en": "Luxses Fabiano: decorative paint for a wall with character."
+   },
+   "about": {
+    "ar": [
+     "فابيانو من لوكسيس دهان ديكوري للجدران المميزة في الصالونات والمداخل.",
+     "يحمل الملصق عبارة دهانات ديكورية. تواصل معنا لمعرفة الألوان والأحجام المتوفرة والكمية المناسبة لمساحتك."
+    ],
+    "en": [
+     "Luxses Fabiano is a decorative paint for feature walls in salons and entrances.",
+     "The label reads Decorative Paints (in Arabic). Contact us for the colours and sizes available, and the right quantity for your space."
+    ]
+   },
+   "features": {
+    "ar": [
+     "دهانات ديكورية وفق الملصق",
+     "للجدران المميزة",
+     "من عائلة لوكسيس"
+    ],
+    "en": [
+     "Decorative paint, as labelled",
+     "For feature walls",
+     "Part of the Luxses range"
+    ]
+   },
+   "uses": {
+    "ar": [
+     "الصالونات وغرف الضيوف",
+     "المداخل والممرات",
+     "جدار مميز خلف التلفاز أو السرير"
+    ],
+    "en": [
+     "Salons and guest rooms",
+     "Entrances and corridors",
+     "A feature wall behind the TV or bed"
+    ]
+   },
+   "howToUse": {
+    "ar": [
+     "جهّز جداراً أملس ونظيفاً وجافاً، وعالج العيوب بالمعجون واصنفر.",
+     "ضع أساساً مناسباً واتركه يجف.",
+     "جرّب اللون والحركة على لوح أو جزء صغير قبل البدء.",
+     "حرّك المادة بلطف وفق تعليمات العبوة.",
+     "طبّق طبقة منتظمة بالأداة المناسبة، واعمل على مساحة صغيرة في كل مرة.",
+     "اترك الطبقة تجف تماماً قبل أي طبقة تالية."
+    ],
+    "en": [
+     "Prepare a smooth, clean, dry wall; fill flaws with putty and sand.",
+     "Prime with a suitable primer and let it dry.",
+     "Test first the colour and hand movement on a board or a small area.",
+     "Stir gently, following the pack.",
+     "Apply an even coat with the right tool, one small area at a time.",
+     "Let the coat dry fully before another."
+    ]
+   },
+   "tip": {
+    "ar": "ادهن الجدران المجاورة بلون هادئ قريب؛ يبرز الجدار الديكوري دون أن يزدحم المكان.",
+    "en": "Paint the neighbouring walls a quiet related colour; the decorative wall stands out without crowding the room."
+   },
+   "variants": [
+    {
+     "id": "am-50",
+     "assetId": 50,
+     "filename": "50-Luxses-Fabiano.png",
+     "image": "products/50-Luxses-Fabiano.png",
+     "visualSize": "small",
+     "packaging": "plastic",
+     "quantity": null,
+     "unit": null,
+     "quantityStatus": "needs_supplier_confirmation",
+     "displayLabel": {
+      "ar": "عبوة صغيرة",
+      "en": "Small pack"
+     },
+     "box": {
+      "x": 0.102,
+      "y": 0.024,
+      "w": 0.796,
+      "h": 0.941
      }
     }
    ]

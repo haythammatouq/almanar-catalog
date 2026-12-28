@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { collection as C } from "@/content/collection";
-import { allPacks, isConfirmed, packLabel, packName, packScale } from "@/data/collection";
+import { allPacks, isConfirmed, sizeLabel, packName, packScale } from "@/data/collection";
 import { PackFigure } from "./PackFigure";
 import { FlyLink } from "./fx/FlyLink";
 
@@ -91,20 +91,20 @@ export function SizeScale({ locale: l }: { locale: Locale }) {
       <h2 id="sz-title" className="sz__title">{C.scale.title[l]}</h2>
       <div className="sz__grid">
         <div className="sz__control">
-          <p className="sz__readout" aria-hidden="true">{packLabel(stop.packs[0].v, l)}</p>
+          <p className="sz__readout" aria-hidden="true">{sizeLabel(stop.packs[0].v, l)}</p>
           <label className="sz__range">
             <span className="visually-hidden">{C.scale.label[l]}</span>
             <input
               type="range" min={0} max={all.length - 1} step={1} value={i}
               onChange={(e) => setI(Number(e.target.value))}
-              aria-valuetext={`${packLabel(stop.packs[0].v, l)} — ${fmt(stop.packs.length)} ${C.scale.packs[l]}`}
+              aria-valuetext={`${sizeLabel(stop.packs[0].v, l)} — ${fmt(stop.packs.length)} ${C.scale.packs[l]}`}
               style={{ "--p": all.length > 1 ? i / (all.length - 1) : 0 } as React.CSSProperties}
             />
           </label>
           <ol className="sz__ticks" aria-hidden="true">
             {all.map((s, k) => (
               <li key={s.key} className={k === i ? "is-on" : ""}>
-                <button type="button" tabIndex={-1} onClick={() => setI(k)}>{packLabel(s.packs[0].v, l)}</button>
+                <button type="button" tabIndex={-1} onClick={() => setI(k)}>{sizeLabel(s.packs[0].v, l)}</button>
               </li>
             ))}
           </ol>

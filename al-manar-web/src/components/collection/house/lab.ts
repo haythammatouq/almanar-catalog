@@ -91,9 +91,12 @@ const ROOF: Stage[] = [
   { match: /first coat|thin the first|use it as|bonding/i, make: (f, c) => ({ ...f, color: hexMix(f.color, roofCoat(c.slug).color, 0.55), crack: Math.min(f.crack, 0.08), rough: 0.8 }), tool: "roller" },
   { match: /apply|spread|press|further|second|crosswise|lay|protect/i, make: (f, c) => ({ ...f, ...roofCoat(c.slug), crack: 0 }), tool: "roller" },
 ];
+/** Stone enhancer, or a decorative paint in the colour its pack shows (they come in several). */
+const featureCoat = (slug: string) =>
+  slug.includes("super-bond") ? { color: "#dcc19a", rough: 0.42 } : slug === "km-antika-italian" ? { color: "#c3c79a", rough: 0.7 } : slug === "km-polo-tshento" ? { color: "#b98a5e", rough: 0.36 } : { color: "#c9a98a", rough: 0.45 };
 const STONE: Stage[] = [
   { match: /clean/i, make: (f) => ({ ...f, color: "#f6f1e8", crack: 0 }), tool: "brush" },
-  { match: /apply|coat/i, make: (f) => ({ ...f, color: "#dcc19a", rough: 0.42, crack: 0 }), tool: "brush" },
+  { match: /apply|coat/i, make: (f, c) => ({ ...f, ...featureCoat(c.slug), crack: 0 }), tool: "brush" },
 ];
 const WOOD: Stage[] = [
   { match: /clean|sand|prepare/i, make: (f, c) => ({ ...f, color: c.slug.includes("linseed") ? "#bd9e7b" : "#a8896a", crack: 0.08 }), tool: "brush" },

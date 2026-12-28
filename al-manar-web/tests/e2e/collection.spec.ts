@@ -7,12 +7,12 @@ const skipSplash = (page: Page) => page.addInitScript(() => { sessionStorage.set
 const cardIds = (page: Page) => page.locator(".cx-results .pk-card").evaluateAll((els) => els.map((e) => e.getAttribute("aria-labelledby")));
 const stageFile = (page: Page) => page.locator(".pd__stage .pk-fig.is-on").evaluate((img: HTMLImageElement) => img.currentSrc.split("/").pop());
 
-test("catalog: 25 unique products, grouped by the 7 brands, the 7 categories in order", async ({ page }) => {
+test("catalog: 35 unique products, grouped by the 7 brands, the 8 categories in order", async ({ page }) => {
   await skipSplash(page);
   await page.goto("/ar/products");
-  await expect(page.locator(".cx-results .pk-card")).toHaveCount(25);
+  await expect(page.locator(".cx-results .pk-card")).toHaveCount(35);
   const ids = await cardIds(page);
-  expect(new Set(ids).size).toBe(25);
+  expect(new Set(ids).size).toBe(35);
   expect(ids.map((id) => id!.slice(3)).sort()).toEqual(data.products.map((p) => p.id).sort());
   await expect(page.locator(".cx-brand h2")).toHaveCount(7);
   const tabs = await page.locator(".cx-tab").allTextContents();
@@ -79,13 +79,24 @@ test("lineup is a keyboard radio group; an unknown ?v falls back to the default 
   await expect(page).toHaveURL(/\?v=am-/);
 });
 
-test("all 46 product pages render; no internal estimates or notes are published", async ({ page }) => {
+test("every product page render; no internal estimates or notes are published", async ({ page }) => {
   for (const lang of ["ar", "en"]) for (const p of data.products) {
     const res = await page.request.get(`/${lang}/products/${p.slug}`);
     expect(res.status(), `${lang}/${p.slug}`).toBe(200);
     const html = await res.text();
     expect(html).not.toMatch(/internalMarketEstimate|reviewNote|16\.2–20|3\.6–4 L/);
   }
+});
+
+test("a product in several colours names each pack by its colour, and opens that colour", async ({ page }) => {
+  await page.goto("/en/products/km-antika-italian");
+  await expect(page.locator(".pd__opt-label")).toHaveText(["1 kg · Green", "1 kg · Red", "1 kg · Blue"]);
+  await page.goto("/ar/products/km-antika-italian?v=am-40");
+  await expect.poll(() => stageFile(page)).toBe("40-KM-Antika-Blue.webp");
+  await expect(page.locator(".pd__badge-v")).toContainText("أزرق");
+  await page.goto("/en/products?cat=adhesives");
+  await expect(page.locator(".cx-results .pk-card")).toHaveCount(1);
+  await expect(page.locator(".cx-results")).toContainText("Luxses Wood Glue");
 });
 
 test("sizes: kg labels, no size-source wording on the site, colours", async ({ page }) => {
@@ -125,8 +136,8 @@ test("one name per product on every size; client sizes, every pack sized; the pr
   expect([size("am-14").quantity, size("am-14").unit]).toEqual([0.5, "L"]);
   expect([size("am-22").quantity, size("am-22").unit]).toEqual([25, "kg"]);
   expect([size("am-12").quantity, size("am-12").unit]).toEqual([5, "kg"]);
-  // every pack has a size, except KM's two (added 2026-12-17, sizes not given yet)
-  expect(data.products.flatMap((p) => p.variants as V[]).filter((v) => !v.quantity).map((v) => v.id)).toEqual(["am-35", "am-36"]);
+  // every pack has a size, except those the client has not given sizes for yet (KM Vinyl Matt and Silk, SISAR Decorative, both Fabianos)
+  expect(data.products.flatMap((p) => p.variants as V[]).filter((v) => !v.quantity).map((v) => v.id)).toEqual(["am-35", "am-36", "am-48", "am-49", "am-50"]);
   expect([size("am-15").quantity, size("am-15").unit]).toEqual([7, "kg"]);
   // Polycoat is one product in 7, 10 and 25 kg
   const poly = data.products.find((p) => p.slug === "luxses-polycoat")!;

@@ -55,7 +55,7 @@ test.describe("without JavaScript", () => {
     await expect(page.getByText("من هنا بدأت المسيرة.")).toBeVisible();
     await expect(page.getByText("الالتزام بمعايير الجودة في مختلف مراحل التصنيع.")).toBeVisible();
     await expect(page.locator(".hb__slide--living img")).toBeVisible();
-    await expect(page.locator(".first__cat")).toHaveCount(7);
+    await expect(page.locator(".first__cat")).toHaveCount(8);
     await expect(page.locator(".v-craft__frame")).toBeVisible();   // the office still stands in for the live pour
     await expect(page.locator("#light .deck__chip").first()).toBeVisible();
   });
@@ -153,9 +153,9 @@ test("the whole catalog is in the homepage: the largest pack per brand, every pr
   await expect(shop.getByRole("heading", { name: "مجموعة المنتجات" })).toBeVisible();
   await expect(page.getByText("عينة تطوير")).toHaveCount(0);
   await expect(shop.locator(".cx-front > li")).toHaveCount(7);
-  await expect(shop.locator(".cx-front__brand")).toHaveText(["Luxses", "RT", "KM", "Lakers", "OPTEMA PLAST", "SISAR", "STEEL"]);
+  await expect(shop.locator(".cx-front__brand")).toHaveText(["Luxses", "KM", "RT", "SISAR", "Lakers", "OPTEMA PLAST", "STEEL"]);
   await expect(page.locator(".cx-we__n")).toContainText("٧");
-  await expect(shop.locator(".cx-results .pk-card")).toHaveCount(25);
+  await expect(shop.locator(".cx-results .pk-card")).toHaveCount(35);
   await expect(shop.locator("#warehouse")).toHaveCount(1);
   await expect(shop.locator('a[href="/ar/products"], a[href$="/products/warehouse"]')).toHaveCount(0);
   const sitemap = await (await page.request.get("/sitemap.xml")).text();

@@ -4,7 +4,7 @@ import { asset } from "@/lib/asset";
 
 /**
  * The client's product collection (bundle "Catalog 34 V2", imported by scripts/import-catalog.mjs).
- * 23 products · 34 packs · 7 categories · 6 brands, with the sizes the supplier and the client confirmed
+ * plus the products added later (additions-*.json), with the sizes the supplier and the client confirmed
  * (2026-12-17) applied on import. catalog.json is the single source of truth; this module only adds typed
  * accessors and display helpers. Internal size estimates were stripped on import.
  */
@@ -27,6 +27,8 @@ export type Pack = {
   colors?: L10n[];
   /** "multiple": several colours, no list given. */
   colorsNote?: "multiple";
+  /** The colour in the picture, when a product's packs differ by colour rather than size. */
+  shade?: L10n;
   box: Box;
 };
 export type CollectionProduct = {
@@ -114,6 +116,7 @@ export const packName = (p: CollectionProduct, v: Pack, l: Locale) => v.name?.[l
  * pack shapes only, never a stated capacity.
  */
 export function packScale(v: Pack): number {
+  if (v.packaging === "plastic_tub") return 0.46; // low and wide: about the volume of a 1 kg pail
   if (isConfirmed(v)) {
     const q = v.unit === "mL" ? v.quantity! / 1000 : v.quantity!;
     if (q <= 0.6) return 0.56;
@@ -143,8 +146,11 @@ export const sizeClass = (v: Pack): SizeClass => {
   return s < 0.7 ? "small" : s < 0.9 ? "medium" : "large";
 };
 
-/** The pack's label: the printed quantity when confirmed, otherwise the descriptive packaging option. */
-export function packLabel(v: Pack, l: Locale) {
+/** The pack's label: its size, with the colour when the product's packs differ by colour. */
+export const packLabel = (v: Pack, l: Locale) => (v.shade ? `${sizeLabel(v, l)} · ${v.shade[l]}` : sizeLabel(v, l));
+
+/** The size alone: the printed quantity when confirmed, otherwise the descriptive packaging option. */
+export function sizeLabel(v: Pack, l: Locale) {
   if (isConfirmed(v)) {
     const unit = { L: { ar: "لتر", en: "L" }, mL: { ar: "مل", en: "mL" }, kg: { ar: "كغم", en: "kg" } }[v.unit as "L" | "mL" | "kg"];
     if (unit) return `${new Intl.NumberFormat(l === "ar" ? "ar-JO" : "en-US").format(v.quantity!)} ${unit[l]}`;
@@ -169,7 +175,7 @@ export function searchText(p: CollectionProduct) {
     ...p.categoryIds.flatMap((id) => { const c = getCategory(id); return c ? [c.name.ar, c.name.en] : []; }),
     ...p.variants.flatMap((v) => [
       v.displayLabel.ar, v.displayLabel.en, isConfirmed(v) ? `${v.quantity} ${v.unit}` : "",
-      v.name?.ar, v.name?.en, ...(v.colors ?? []).flatMap((c) => [c.ar, c.en]),
+      v.name?.ar, v.name?.en, v.shade?.ar, v.shade?.en, ...(v.colors ?? []).flatMap((c) => [c.ar, c.en]),
     ]),
   ].filter(Boolean).join(" ");
 }
