@@ -220,6 +220,7 @@ export function createWarehouse(canvas: HTMLCanvasElement, bays: WareBay[], font
     aisle.add(g);
     const u = unit(g, bay.packs, bay.color, bay.brand, BAY_LEN - 0.6, 3, disposables, aislePacks);
     signs.push(u.sign);
+    u.sign.visible = !narrow && canvas.clientHeight > 560;   // on a phone the name at the top of the screen says it; the sign slid behind it
     aisleReady.push(...u.ready);
     const lamp = add(new THREE.SpotLight("#FFE3B5", 24, 8, 0.8, 0.6, 1.5), aisle);
     lamp.position.set(-side * 0.5, 3.25, zc);

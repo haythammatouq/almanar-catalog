@@ -2,6 +2,9 @@
 
 In priority order. Read `CLAUDE.md` and `PROJECT_STATUS.md` first. Current work: V10 on branch `redesign/homepage-v10` (local only). V9 is backed up as tag `backup/v9-midnight` and its branch; V8 is on `redesign/homepage-v8-luxury`.
 
+## Phone layout of 2026-12-29
+- Publish it once the client agrees (command under "Public preview on GitHub Pages"), then have it tried on a real iPhone and Android phone.
+
 ## New products of 2026-12-29: ask the client
 - Sizes of SISAR Decorative Paint, SISAR Fabiano and Luxses Fabiano (am-48, am-49, am-50); put them in a `size-updates-*.json` file.
 - The larger Luxses Polo + Tshento pail: the client confirmed 5 kg (2026-12-29), but the label in the picture prints 4 Kg. Ask for a photo of a 5 kg pail.

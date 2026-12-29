@@ -197,7 +197,8 @@ test("map loads only after the visitor asks for it", async ({ page }) => {
   await expect(page.locator(".place iframe")).toHaveAttribute("src", /31\.8839011,35\.9728383/);
 });
 
-test("floating WhatsApp steps aside over the hero and contact", async ({ page }) => {
+test("floating WhatsApp steps aside over the hero and contact", async ({ page, isMobile }) => {
+  test.skip(isMobile, "phones have WhatsApp in the header instead (phone-overlap.spec.ts)");
   await skipSplash(page);
   await page.goto("/ar");
   const fab = page.locator(".wa-float");

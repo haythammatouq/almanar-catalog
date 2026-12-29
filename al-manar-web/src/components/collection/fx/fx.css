@@ -552,3 +552,47 @@ html[dir="rtl"] .pm__close { margin: 0.9rem 0 -3.6rem 0.9rem; }
 .pm-brand__name { font-family: var(--font-latin); font-size: clamp(2.4rem, 6vw, 4.4rem); line-height: 1; color: var(--c-heading); margin: 0.3rem 0; }
 .pm-brand__name::after { content: ""; display: block; width: 4rem; height: 3px; margin: 0.8rem auto 0; background: var(--tint); border-radius: 2px; }
 .pm-brand__meta { color: var(--c-muted); }
+
+/* ------------------------------------------------------------ phones: words and shapes never share a place */
+@media (max-width: 1040px) {
+  /* an empty pail has nothing to show: it comes with the first pack, solid, so words never show through it */
+  .pail__btn:not(.has-items) { opacity: 0; visibility: hidden; }
+  .pail__btn.is-ready { opacity: 1; }
+  .pail__btn.is-ready:not(.has-items) { opacity: 0; }
+  .pail__btn { width: 52px; height: 52px; }
+}
+@media (max-width: 899px) {
+  /* the drawing on top, the title under it */
+  .cx-tool { min-height: 0; padding: calc(var(--space-4) + 48px + var(--space-4)) var(--space-4) var(--space-4); align-content: start; }
+  .cx-tool__n { inset-inline-start: var(--space-4); }
+  .cx-tool__icon { inset-inline-end: var(--space-4); }
+  .cx-tools li, .cx-tools li > a { height: 100%; }
+
+  /* the add button gets a row of its own under the sizes */
+  .pk-card__add { position: static; width: 100%; height: 2.6rem; margin-top: var(--space-3); border-radius: 999px; }
+  .pk-card__add:hover, .pk-card__add:focus-visible { transform: none; }
+
+  /* the hint stays clear of the pail in the corner */
+  .wh__hint { max-width: calc(100% - 7.5rem); min-height: 3.4rem; margin-inline: auto; line-height: 1.6; letter-spacing: 0; }
+  .wh__bottom { width: 100%; grid-template-columns: minmax(0, 1fr); }
+  .wh__controls { width: 100%; grid-template-columns: minmax(0, 1fr); }   /* the chips and the scale stay inside the box */
+  .wh__now { background: #0e0c0a; }
+
+  /* the popup's close button has its own bar, so the text scrolls under the bar and not under the button */
+  .pm__panel::before { content: ""; position: sticky; top: 0; z-index: 4; display: block; height: 3.75rem; background: var(--c-surface); border-bottom: 1px solid var(--c-line); }
+  .pm .pm__close, html[dir="rtl"] .pm .pm__close { float: none; top: 0.5rem; z-index: 5; margin: -3.25rem auto 0.5rem; margin-inline: auto 0.9rem; }
+  .pm__body { padding-top: 1.25rem; }
+  .pm-brand { padding-top: var(--space-5); }
+}
+/* phones on their side: one low row of controls, the shelves stay in view */
+@media (max-height: 560px) and (orientation: landscape) {
+  .wh__hud { padding-top: calc(var(--hdr-h) + 0.5rem); padding-bottom: 0.7rem; }
+  .wh__now { padding: 0.35rem 1.1rem; }
+  .wh__brand { font-size: 1.3rem; }
+  .wh__hint { display: none; }
+  .wh__bottom { width: calc(100% - 8.5rem); margin-inline: auto; grid-template-columns: minmax(0, 1fr); }
+  .wh__controls { display: flex; width: 100%; max-width: none; gap: 1rem; padding: 0.45rem 0.8rem; }
+  .wh__brands { flex: 1 1 0; min-width: 0; flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .wh__chip { flex: none; white-space: nowrap; }
+  .wh__scale { flex: none; width: 17rem; }
+}

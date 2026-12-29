@@ -64,7 +64,8 @@ html[dir="rtl"] .cx-hero::before { transform: scaleX(-1); }
 .cx-hero__text {
   display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-8); align-items: end;
 }
-.cx-hero__text > .v-label { grid-column: 1 / -1; }
+.cx-hero__text > .v-label { grid-column: 1 / -1; display: flex; align-items: center; gap: 0.85rem; margin: 0 0 var(--space-5); font-size: var(--step--1); color: var(--c-muted); }
+.cx-hero__text > .v-label > span { font-family: var(--font-latin); font-style: italic; font-size: 1.05rem; color: var(--c-gold); }
 .cx-hero__title { grid-row: 2 / span 2; }
 .cx-hero__title {
   font-size: var(--step-5); line-height: 1.15; letter-spacing: -0.01em; max-width: 15ch;
@@ -399,12 +400,14 @@ html[lang="en"] .pd__h { text-transform: uppercase; letter-spacing: 0.18em; font
   .cx-hero__text { grid-template-columns: minmax(0, 1fr); }
   .cx-hero__title { grid-row: auto; }
   .cx-hero__intro { margin-top: var(--space-5); }
-  .cx-ladder { --H: 150px; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; width: auto; margin-inline: 0; padding-inline: var(--gutter); padding-top: 1rem; }
+  .cx-ladder { --H: 150px; gap: 1.4rem; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; width: auto; margin-inline: 0; padding-inline: var(--gutter); padding-top: 1rem; }
   .cx-ladder::-webkit-scrollbar { display: none; }
   .cx-stats { gap: var(--space-5); margin-top: var(--space-5); }
   .cx-stats dd { font-size: var(--step-3); }
   .pd { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-  .pd__stage { position: relative; top: 0; max-height: 70vh; }
+  .pd__stage { position: relative; top: 0; max-height: 70vh; --max-h: 64cqh; }   /* the pack stays under the size written above it */
+  .pd__badge { top: var(--space-3); inset-inline-start: var(--space-4); }
+  .cx-bar { background: var(--c-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .pd__info { padding-top: 0; }
 }
 @media (max-width: 699px) {
@@ -417,7 +420,7 @@ html[lang="en"] .pd__h { text-transform: uppercase; letter-spacing: 0.18em; font
   .pk-card__body { padding: var(--space-3); }
   .pk-card__name { font-size: var(--step-0); }
   html[lang="en"] .pk-card__name { font-size: 1.12rem; }
-  .pk-card__brand { top: 0.6rem; inset-inline-start: 0.7rem; font-size: 0.58rem; letter-spacing: 0.2em; }
+  .pk-card__brand { display: none; }   /* it lay on the pack; the group heading and the name already say it */
   .pk-chip { font-size: 0.72rem; padding-inline: 0.55rem; min-height: 2.2rem; }
   .cx-brand__head { flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
   .cx-brand__head h2 { font-size: var(--step-3); }

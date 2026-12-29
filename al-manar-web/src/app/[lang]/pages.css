@@ -48,3 +48,8 @@ html[dir="rtl"] .values li { padding: var(--space-6) 0 var(--space-6) var(--spac
 @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
 .legal h2 { font-size: var(--step-2); margin: var(--space-7) 0 var(--space-3); }
 .legal p, .legal li { max-width: 68ch; }
+/* phones: the year stands above the title, not behind the words */
+@media (max-width: 899px) {
+  .about-hero__year { position: static; margin: 0 0 var(--space-5); font-size: 6rem; line-height: 0.9; }
+}
+@media (max-width: 700px) { .timeline::before { display: none; } .timeline li::after { top: 2.85rem; } }

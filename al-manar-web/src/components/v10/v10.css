@@ -87,19 +87,19 @@ html[lang="en"] .v-h2 { font-weight: 400; line-height: 1.02; letter-spacing: -0.
 }
 .v-craft__window figcaption { margin-top: var(--space-3); font-size: var(--step--2); color: var(--c-muted); }
 @media (max-width: 899px) {
-  /* Phones: the text, colours and scene don't fit one screen, so only the scene is pinned (under the
-     header) while the copy and the colour chips scroll beneath it; the scroll still tips and lifts the pail. */
+  /* Phones: nothing is pinned, so no words ever pass under the scene. Words first, then the scene with the
+     colour chips right under it; the pail tips while the scene comes up the screen (Pour.tsx). */
   .v-craft { height: auto; }
   .v-craft__sticky { position: static; height: auto; overflow: visible; display: block; padding-block: var(--space-7); }
   .v-craft__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
   .v-craft__text { display: contents; }
-  .v-craft__text > .v-label { order: 1; }
+  .v-craft__text > .v-label { order: 1; margin-bottom: 0; }
   .v-craft__text > .v-h2 { order: 2; }
-  .v-craft__window { order: 3; position: sticky; top: var(--hdr-h); z-index: 2; align-self: start; background: var(--c-bg); padding-block: var(--space-2) var(--space-3); }
+  .v-craft__text > .v-body { order: 3; margin-top: 0; font-size: var(--step-0); }
+  .v-craft__window { order: 4; margin-top: var(--space-3); }
   .v-craft__window::before { display: none; }
-  .v-craft__text > .v-craft__pick { order: 4; margin-top: 0; }
-  .v-craft__text > .deck { order: 5; margin-top: 0; }
-  .v-craft__text > .v-body { order: 6; font-size: var(--step-0); }
+  .v-craft__text > .v-craft__pick { order: 5; margin-top: var(--space-2); }
+  .v-craft__text > .deck { order: 6; margin-top: 0; }
   .v-craft .deck[data-compact] .deck__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.45rem; }
   .v-craft .deck[data-compact] .deck__fam { padding: 0.6rem 0.7rem; }
 }
@@ -338,3 +338,21 @@ html[data-theme="light"] .site-footer__giant { -webkit-text-stroke-color: rgb(26
 html[data-theme="light"] .v-craft__window::before { background: radial-gradient(closest-side, rgb(255 210 140 / 0.35), transparent); }
 
 [data-away], [data-away] * { animation-play-state: paused !important; }
+
+/* ------------------------------------------------------------ phones: words and shapes never share a place */
+@media (max-width: 899px), (max-height: 560px) {
+  .v-value__en { display: none; }   /* the outlined word ran through the Arabic title */
+  .v-light__tools .v-label { margin: 0; }
+  /* the arrows stand beside the colour families, not on them */
+  .deck__famsbar { padding-inline: 2.9rem; }
+  .deck__famsbar::before, .deck__famsbar::after { width: 1.2rem; }
+  .deck__famsbar::before { inset-inline-start: 2.9rem; }
+  .deck__famsbar::after { inset-inline-end: 2.9rem; }
+  .deck__arrow--prev { inset-inline-start: 0; }
+  .deck__arrow--next { inset-inline-end: 0; }
+}
+/* phones on their side: too low to pin a whole chapter, so it scrolls and nothing is cut */
+@media (min-width: 900px) and (max-height: 560px) {
+  .v-craft, .v-craft__sticky { height: auto; }
+  .v-craft__sticky { position: static; overflow: visible; padding-block: var(--space-7); }
+}

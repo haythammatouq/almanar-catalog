@@ -27,7 +27,7 @@ function canRun3D(): boolean {
 /**
  * "Quality starts in the details": a daylit studio desk (Blender backdrop) where the pail pours the
  * visitor's colour, live in three.js with the backdrop's own camera. The section is tall with a
- * sticky stage: scrolling tilts the pail and starts the pour; the colour chips below pour a new colour
+ * sticky stage (on phones nothing sticks): scrolling tilts the pail and starts the pour; the colour chips below pour a new colour
  * over the last. Without WebGL the backdrop stays as a still; with reduced motion the pour is drawn
  * once, at rest, and redrawn when the colour changes.
  */
@@ -66,10 +66,12 @@ export function Pour({ locale, children }: { locale: Locale; children: ReactNode
   useGSAP(() => {
     const el = root.current;
     if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    ScrollTrigger.create({
-      trigger: el, start: "top top", end: "bottom bottom",
-      onUpdate: (s) => scene.current?.setProgress(s.progress),
-    });
+    const onUpdate = (s: ScrollTrigger) => scene.current?.setProgress(s.progress);
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 900px) and (min-height: 561px)", () => { ScrollTrigger.create({ trigger: el, start: "top top", end: "bottom bottom", onUpdate }); });
+    // phones: the scene is not pinned; it pours while it comes up the screen
+    mm.add("(max-width: 899px), (max-height: 560px)", () => { ScrollTrigger.create({ trigger: el.querySelector(".v-craft__window"), start: "top 85%", end: "top 12%", onUpdate }); });
+    return () => mm.revert();
   }, { scope: root });
 
   return (

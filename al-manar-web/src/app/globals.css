@@ -247,7 +247,8 @@ html[lang="en"] .site-footer h2 { letter-spacing: 0.16em; text-transform: upperc
   box-shadow: 0 0 10px var(--c-gold);
 }
 html[dir="ltr"] .site-header { --progress-origin: left; }
-.site-header::before { background: color-mix(in oklab, var(--c-bg) 96%, transparent); }
+/* solid: a see-through bar let the words under it show through the name */
+.site-header::before { background: var(--c-bg); }
 .primary-nav a { font-size: var(--step--1); }
 /* V10 footer: an oversized, lit wordmark line */
 .site-footer { background: var(--c-bg); }
@@ -259,3 +260,5 @@ html[dir="ltr"] .site-header { --progress-origin: left; }
   -webkit-background-clip: text; background-clip: text; user-select: none;
 }
 
+/* phones: the header already carries WhatsApp at all times, so nothing floats over the words */
+@media (max-width: 1040px) { .wa-float { display: none; } }
