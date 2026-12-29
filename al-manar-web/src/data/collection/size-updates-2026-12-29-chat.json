@@ -1,0 +1,74 @@
+{
+ "schemaVersion": 1,
+ "type": "size_updates",
+ "sourceDate": "2026-12-29",
+ "source": "The last five sizes, given by the client in the project chat after a numbered picture of the five packs (production/design/size-request/missing-sizes-1-5.jpg).",
+ "updates": [
+  {
+   "existingProductId": "km-emulsion-700",
+   "variantId": "am-35",
+   "filename": "35-KM-Vinyl-Matt.png",
+   "sourceTextAr": "درامات الكي ام الازرق 25 كيلو",
+   "quantityStatus": "confirmed_whatsapp",
+   "quantity": 25,
+   "unit": "kg",
+   "displayLabel": {
+    "ar": "25 كغم",
+    "en": "25 kg"
+   }
+  },
+  {
+   "existingProductId": "km-vinyl-silk-700",
+   "variantId": "am-36",
+   "filename": "36-KM-Vinyl-Silk.png",
+   "sourceTextAr": "والبرتقالي 18 كيلو",
+   "quantityStatus": "confirmed_whatsapp",
+   "quantity": 18,
+   "unit": "kg",
+   "displayLabel": {
+    "ar": "18 كغم",
+    "en": "18 kg"
+   }
+  },
+  {
+   "existingProductId": "sisar-decorative",
+   "variantId": "am-48",
+   "filename": "48-Sisar-Decorative.png",
+   "sourceTextAr": "وباقي العبوات كلها واحد كيلو",
+   "quantityStatus": "confirmed_whatsapp",
+   "quantity": 1,
+   "unit": "kg",
+   "displayLabel": {
+    "ar": "1 كغم",
+    "en": "1 kg"
+   }
+  },
+  {
+   "existingProductId": "sisar-fabiano",
+   "variantId": "am-49",
+   "filename": "49-Sisar-Fabiano.png",
+   "sourceTextAr": "وباقي العبوات كلها واحد كيلو",
+   "quantityStatus": "confirmed_whatsapp",
+   "quantity": 1,
+   "unit": "kg",
+   "displayLabel": {
+    "ar": "1 كغم",
+    "en": "1 kg"
+   }
+  },
+  {
+   "existingProductId": "luxses-fabiano",
+   "variantId": "am-50",
+   "filename": "50-Luxses-Fabiano.png",
+   "sourceTextAr": "وباقي العبوات كلها واحد كيلو",
+   "quantityStatus": "confirmed_whatsapp",
+   "quantity": 1,
+   "unit": "kg",
+   "displayLabel": {
+    "ar": "1 كغم",
+    "en": "1 kg"
+   }
+  }
+ ],
+ "suggestedGrouping": []
+}

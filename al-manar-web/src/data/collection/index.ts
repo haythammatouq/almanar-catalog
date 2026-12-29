@@ -116,7 +116,7 @@ export const packName = (p: CollectionProduct, v: Pack, l: Locale) => v.name?.[l
  * pack shapes only, never a stated capacity.
  */
 export function packScale(v: Pack): number {
-  if (v.packaging === "plastic_tub") return 0.46; // low and wide: about the volume of a 1 kg pail
+  if (v.packaging === "plastic_tub") return 0.58; // the low, wide 1 kg KM tubs: shown a little larger at the client's request (2026-12-29)
   if (isConfirmed(v)) {
     const q = v.unit === "mL" ? v.quantity! / 1000 : v.quantity!;
     if (q <= 0.6) return 0.56;

@@ -1053,12 +1053,12 @@
    "contentStatus": "draft_general_guidance_pending_manufacturer_tds_sds",
    "classificationStatus": "based_on_existing_label_review",
    "description": {
-    "ar": "أملشن سيسار فاينل مات للداخل والخارج، بسطح مطفي متجانس.",
+    "ar": "أملشن سيزار فاينل مات للداخل والخارج، بسطح مطفي متجانس.",
     "en": "SISAR vinyl matt emulsion for interiors and exteriors, with an even matt surface."
    },
    "about": {
     "ar": [
-     "سيسار إملشن دهان فاينل مطفي يمنح الجدران سطحاً هادئاً متجانساً، ويُخفي عيوب الجدار الصغيرة بفضل لمسته غير العاكسة.",
+     "سيزار إملشن دهان فاينل مطفي يمنح الجدران سطحاً هادئاً متجانساً، ويُخفي عيوب الجدار الصغيرة بفضل لمسته غير العاكسة.",
      "يحمل الملصق عبارة داخلي وخارجي والرمز 400–500، ويتوفر في عبوتين لتناسب الإصلاحات الصغيرة والمشاريع الكبيرة على حد سواء."
     ],
     "en": [
@@ -2964,12 +2964,12 @@
      "image": "products/35-KM-Vinyl-Matt.png",
      "visualSize": "large",
      "packaging": "plastic",
-     "quantity": null,
-     "unit": null,
-     "quantityStatus": "needs_supplier_confirmation",
+     "quantity": 25,
+     "unit": "kg",
+     "quantityStatus": "confirmed_whatsapp",
      "displayLabel": {
-      "ar": "كبير / درم",
-      "en": "Large / drum"
+      "ar": "25 كغم",
+      "en": "25 kg"
      },
      "box": {
       "x": 0.089,
@@ -3070,12 +3070,12 @@
      "image": "products/36-KM-Vinyl-Silk.png",
      "visualSize": "large",
      "packaging": "plastic",
-     "quantity": null,
-     "unit": null,
-     "quantityStatus": "needs_supplier_confirmation",
+     "quantity": 18,
+     "unit": "kg",
+     "quantityStatus": "confirmed_whatsapp",
      "displayLabel": {
-      "ar": "كبير / درم",
-      "en": "Large / drum"
+      "ar": "18 كغم",
+      "en": "18 kg"
      },
      "box": {
       "x": 0.089,
@@ -3989,12 +3989,12 @@
      "image": "products/48-Sisar-Decorative.png",
      "visualSize": "small",
      "packaging": "plastic",
-     "quantity": null,
-     "unit": null,
-     "quantityStatus": "needs_supplier_confirmation",
+     "quantity": 1,
+     "unit": "kg",
+     "quantityStatus": "confirmed_whatsapp",
      "displayLabel": {
-      "ar": "عبوة صغيرة",
-      "en": "Small pack"
+      "ar": "1 كغم",
+      "en": "1 kg"
      },
      "box": {
       "x": 0.096,
@@ -4088,12 +4088,12 @@
      "image": "products/49-Sisar-Fabiano.png",
      "visualSize": "small",
      "packaging": "plastic",
-     "quantity": null,
-     "unit": null,
-     "quantityStatus": "needs_supplier_confirmation",
+     "quantity": 1,
+     "unit": "kg",
+     "quantityStatus": "confirmed_whatsapp",
      "displayLabel": {
-      "ar": "عبوة صغيرة",
-      "en": "Small pack"
+      "ar": "1 كغم",
+      "en": "1 kg"
      },
      "box": {
       "x": 0.104,
@@ -4187,12 +4187,12 @@
      "image": "products/50-Luxses-Fabiano.png",
      "visualSize": "small",
      "packaging": "plastic",
-     "quantity": null,
-     "unit": null,
-     "quantityStatus": "needs_supplier_confirmation",
+     "quantity": 1,
+     "unit": "kg",
+     "quantityStatus": "confirmed_whatsapp",
      "displayLabel": {
-      "ar": "عبوة صغيرة",
-      "en": "Small pack"
+      "ar": "1 كغم",
+      "en": "1 kg"
      },
      "box": {
       "x": 0.102,

@@ -6,7 +6,6 @@ In priority order. Read `CLAUDE.md` and `PROJECT_STATUS.md` first. Current work:
 - Publish it once the client agrees (command under "Public preview on GitHub Pages"), then have it tried on a real iPhone and Android phone.
 
 ## New products of 2026-12-29: ask the client
-- Sizes of SISAR Decorative Paint, SISAR Fabiano and Luxses Fabiano (am-48, am-49, am-50); put them in a `size-updates-*.json` file.
 - The larger Luxses Polo + Tshento pail: the client confirmed 5 kg (2026-12-29), but the label in the picture prints 4 Kg. Ask for a photo of a 5 kg pail.
 - Confirm that the three flake tubs are Antika and the bronze tub is Polo + Tshento, and get the full colour lists.
 - Confirm the new category "الغراء واللواصق / Glues & Adhesives", and the general usage steps (or send the TDS).
@@ -22,7 +21,7 @@ In priority order. Read `CLAUDE.md` and `PROJECT_STATUS.md` first. Current work:
 - Show the client the full light room. The lab's colours are site swatches, not an official range; when the client supplies one, the lab uses it through `palette.ts`.
 - The lab maps each part to one category (roof → waterproofing, door → gloss paints and linseed oils, and so on, in `house/lab.ts`). Confirm with the client that these pairings and the step-by-step stages read right.
 - The room's Luxses stand and the agent card's flags are new (2026-12-17): show them to the client. The stand uses the Luxses wordmark from the pack photo, the same rights caveat as the pack artwork.
-- Rebuild the PDFs whenever the catalog data changes: `npm run build && npx next start -p 3100`, then `node scripts/build-catalog-pdf.mjs`.
+- Rebuild the PDFs whenever the catalog data changes: `npm run build && npx next start -p 3100`, then `node scripts/build-catalog-pdf.mjs`. The script stops if any text runs off a page.
 - The PDF and the warehouse show the pack artwork, including the KM Paints / "Al Manar Paint" pail: internal preview only until the rights are confirmed.
 - Optional: real 3D models (or photos from several angles) of the drum, pail and small tin would let the warehouse show true 3D packs instead of the flat artwork.
 - Optional: the client's best sellers, if they want a "most requested" mark.
@@ -93,5 +92,4 @@ In priority order. Read `CLAUDE.md` and `PROJECT_STATUS.md` first. Current work:
 - The preview is `noindex`. Products: production shows no products until real ones are added (fixtures are dev-only).
 
 ## From 2026-12-17
-- Ask the client for KM pack sizes. The supplier calls the matt "داخلي", but the label says Interior / Exterior.
 - Rich short and full descriptions for every product (in progress).

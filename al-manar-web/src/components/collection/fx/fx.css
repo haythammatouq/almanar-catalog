@@ -596,3 +596,7 @@ html[dir="rtl"] .pm__close { margin: 0.9rem 0 -3.6rem 0.9rem; }
   .wh__chip { flex: none; white-space: nowrap; }
   .wh__scale { flex: none; width: 17rem; }
 }
+/* desktop cards: the size chips wrap before they reach the add button */
+@media (min-width: 900px) {
+  .pk-card__sizes { padding-inline-end: 3.2rem; }
+}

@@ -137,8 +137,9 @@ test("one name per product on every size; client sizes, every pack sized; the pr
   expect([size("am-14").quantity, size("am-14").unit]).toEqual([0.5, "L"]);
   expect([size("am-22").quantity, size("am-22").unit]).toEqual([25, "kg"]);
   expect([size("am-12").quantity, size("am-12").unit]).toEqual([5, "kg"]);
-  // every pack has a size, except those the client has not given sizes for yet (KM Vinyl Matt and Silk, SISAR Decorative, both Fabianos)
-  expect(data.products.flatMap((p) => p.variants as V[]).filter((v) => !v.quantity).map((v) => v.id)).toEqual(["am-35", "am-36", "am-48", "am-49", "am-50"]);
+  // every pack has a size (the last five came on 2026-12-29)
+  expect(data.products.flatMap((p) => p.variants as V[]).filter((v) => !v.quantity).map((v) => v.id)).toEqual([]);
+  expect(["am-35", "am-36", "am-48", "am-49", "am-50"].map((id) => `${size(id).quantity} ${size(id).unit}`)).toEqual(["25 kg", "18 kg", "1 kg", "1 kg", "1 kg"]);
   expect([size("am-15").quantity, size("am-15").unit]).toEqual([7, "kg"]);
   // Polycoat is one product in 7, 10 and 25 kg
   const poly = data.products.find((p) => p.slug === "luxses-polycoat")!;
@@ -156,4 +157,14 @@ test("one name per product on every size; client sizes, every pack sized; the pr
 test("linseed oil keeps its fire-safety note", async ({ page }) => {
   await page.goto("/ar/products/luxses-linseed-oil");
   await expect(page.locator(".pd__safety")).toContainText("تشتعل ذاتيًا");
+});
+
+test("cards: the add button never lies on a size chip", async ({ page }) => {
+  await page.goto("/ar/products");
+  await expect(page.locator(".pk-card__add").first()).toBeVisible();
+  const hits = await page.locator(".pk-card").evaluateAll((cards) => cards.flatMap((c) => {
+    const a = c.querySelector(".pk-card__add")!.getBoundingClientRect();
+    return [...c.querySelectorAll(".pk-card__sizes > *")].filter((x) => { const b = x.getBoundingClientRect(); return b.left < a.right - 1 && b.right > a.left + 1 && b.top < a.bottom - 1 && b.bottom > a.top + 1; }).map((x) => `${c.querySelector("h3, h2")?.textContent} / ${x.textContent}`);
+  }));
+  expect(hits).toEqual([]);
 });
