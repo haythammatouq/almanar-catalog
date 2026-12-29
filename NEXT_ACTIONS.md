@@ -2,6 +2,11 @@
 
 In priority order. Read `CLAUDE.md` and `PROJECT_STATUS.md` first. Current work: V10 on branch `redesign/homepage-v10` (local only). V9 is backed up as tag `backup/v9-midnight` and its branch; V8 is on `redesign/homepage-v8-luxury`.
 
+## Light site and catalog of 2026-12-29
+- Publish once the client agrees (command under "Public preview on GitHub Pages").
+- Print a few pages and scan a QR code with a real phone.
+- The same one-brand catalog can be made for any other brand (`--brand=luxses`, `rt`, ...).
+
 ## Phone layout of 2026-12-29
 - Publish it once the client agrees (command under "Public preview on GitHub Pages"), then have it tried on a real iPhone and Android phone.
 

@@ -182,6 +182,15 @@ test("magazine catalog: print pages, and the PDF downloads from the catalog", as
   expect((await pdf.body()).subarray(0, 5).toString()).toBe("%PDF-");
 });
 
+test("one brand's own catalog holds that brand only; an unknown brand is a 404", async ({ page }) => {
+  await quiet(page);
+  await page.goto("/ar/products/print/km");
+  await expect(page.locator(".mag-prod")).toHaveCount(5);
+  await expect(page.locator(".mag-page")).toHaveCount(14);
+  await expect(page.locator(".mag")).not.toContainText("لوكسيز");
+  expect((await page.goto("/ar/products/print/nobody"))!.status()).toBe(404);
+});
+
 test("reduced motion: no paint curtain, titles are plain, the sitemap lists the brand walls", async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: "reduce" });
   const page = await ctx.newPage();

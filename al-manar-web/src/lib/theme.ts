@@ -3,22 +3,22 @@
 import { useSyncExternalStore } from "react";
 
 /**
- * Dark (obsidian, the default) and light (daylight) modes on html[data-theme].
- * The server renders data-theme="dark"; themeBootScript runs in <head> before first
+ * Light (daylight, the default) and dark (obsidian) modes on html[data-theme].
+ * The server renders data-theme="light"; themeBootScript runs in <head> before first
  * paint and applies a saved choice, so the page never flashes the wrong mode.
  */
 export type Mode = "dark" | "light";
 const KEY = "am-theme";
 const EVENT = "am-theme";
 
-const read = (): Mode => (document.documentElement.dataset.theme === "light" ? "light" : "dark");
+const read = (): Mode => (document.documentElement.dataset.theme === "dark" ? "dark" : "light");
 const subscribe = (cb: () => void) => {
   window.addEventListener(EVENT, cb);
   return () => window.removeEventListener(EVENT, cb);
 };
 
 export function useTheme(): Mode {
-  return useSyncExternalStore(subscribe, read, () => "dark");
+  return useSyncExternalStore(subscribe, read, () => "light");
 }
 
 export function setTheme(mode: Mode) {

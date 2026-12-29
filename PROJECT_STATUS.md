@@ -1,10 +1,17 @@
 # Project Status: Al Manar International
 
+## Site opens light; daylight PDF catalog; KM catalog (2026-12-29, not published yet)
+- The site opens in light mode for everyone (client request), whatever the device prefers; the header switch still turns it dark and is remembered. The splash follows.
+- PDF catalog redesigned all in light: four sunlit plaster sets rendered in Blender (`build_catalog_sets.py`, then `scripts/build-catalog-sets.mjs`), each wall painted in the colour of the pack standing in it (`scripts/build-catalog-tints.mjs`, `print-tints.json`). 50 A4 landscape pages per language. The document is `components/collection/print/Catalog.tsx`; styles in `fx/mag.css`.
+- One brand's own catalog: `/[lang]/products/print/<brand>` (not indexed, not linked). KM in Arabic is `production/catalogs/al-manar-km-catalog-ar.pdf`, 14 pages with a comparison table and its decorative finishes. Build: `node scripts/build-catalog-pdf.mjs --brand=km --lang=ar --out=../production/catalogs`.
+- Checks: 20 unit and 106 browser tests pass (16 skipped); every page viewed; all QR codes decode by software. Not printed on paper, codes not scanned with a phone.
+
 ## PDF catalog redesigned, last sizes, larger KM decorative tubs (2026-12-29)
 - Client sizes: KM Vinyl Matt (blue) 25 kg, KM Vinyl Silk (orange) 18 kg, SISAR Decorative, SISAR Fabiano and Luxses Fabiano 1 kg (`size-updates-2026-12-29-chat.json`). Every pack now has a size.
 - KM Antika and KM Polo + Tshento are drawn about a quarter larger everywhere (`packScale`, plastic_tub 0.58). The add button no longer covers a size chip on desktop.
 - PDF catalog: A4 landscape, 50 pages per language, after ideas (not art or text) in a catalog the client sent. A full page per product with features, uses, steps, tip, pack table and a WhatsApp QR; a dark opener per brand; index by job; sheen guide; order list. Copy in `content/catalogPrint.ts`, parts in `components/collection/print/`, styles in `fx/mag.css`. New dependency: `uqr` (QR codes).
-- Checks: 20 unit and 104 browser tests pass (16 skipped); every page viewed in both languages; all 74 QR codes decode by software. Not printed on paper, codes not scanned with a phone. Not published yet.
+- Checks: 20 unit and 104 browser tests pass (16 skipped); every page viewed in both languages; all 74 QR codes decode by software. Not printed on paper, codes not scanned with a phone.
+- Published to GitHub Pages at the client's request (snapshot `a8e66bd`, 2026-12-29).
 
 ## Phone layout: words clear of shapes and motion (2026-12-29)
 - From the client: on phones the words ran into the animations and drawings. Causes and fixes: tool drawings lay on their titles (now above them); the outlined English word crossed the value titles (hidden on phones); the pouring scene was pinned and text passed under it (scrolls with the page now); the floating WhatsApp and the see-through empty pail covered text (phones use WhatsApp in the header, and the pail appears solid once it holds a pack); the add button lay on the size chips (own row); see-through header (solid); popup close button on the title (own bar); 3D shelf signs slid behind the name (off on phones); 1990 behind the About text; warehouse controls ran off the screen on a phone held sideways.

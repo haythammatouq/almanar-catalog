@@ -3,18 +3,20 @@ import { renderSVG } from "uqr";
 import type { Locale } from "@/i18n/config";
 import { brand } from "@/config/brand";
 import { packScale, type CollectionProduct, type Pack } from "@/data/collection";
+import sets from "@/data/catalog-sets.json";
+import tints from "@/data/collection/print-tints.json";
 import { PackFigure } from "@/components/collection/PackFigure";
+import { asset } from "@/lib/asset";
 import { whatsappUrl } from "@/lib/whatsapp";
 
 export const num = (n: number, l: Locale) => new Intl.NumberFormat(l === "ar" ? "ar-JO" : "en-US").format(n);
-export const num2 = (n: number, l: Locale) => num(n, l).padStart(2, l === "ar" ? "٠" : "0");
 export const css = (o: Record<string, string | number>) => o as CSSProperties;
 
-/** Header and footer of the paper pages. */
+/** Header and footer of the plain pages. */
 export function Page({ n, l, run, className = "", children }: { n: number; l: Locale; run: string; className?: string; children: ReactNode }) {
   return (
-    <section className={`mag-page mag-paper ${className}`} id={`p${n}`}>
-      <header className="mag-run"><b>{brand.shortName[l]}</b><span>{run}</span><i>{num2(n, l)}</i></header>
+    <section className={`mag-page ${className}`} id={`p${n}`}>
+      <header className="mag-run"><b>{brand.shortName[l]}</b><span>{run}</span></header>
       {children}
       <Foot n={n} l={l} />
     </section>
@@ -28,15 +30,43 @@ export function Foot({ n, l }: { n: number; l: Locale }) {
 /** A WhatsApp code: it carries only the company's number and a ready message, so a printed copy never goes out of date. */
 export function Qr({ message, label }: { message: string; label: string }) {
   const url = whatsappUrl(message);
-  const svg = renderSVG(url, { ecc: "M", border: 2, whiteColor: "#fffdf8", blackColor: "#0b0a09" });
+  const svg = renderSVG(url, { ecc: "M", border: 2, whiteColor: "#ffffff", blackColor: "#1a1612" });
   return <a className="mag-qr" href={url} aria-label={label} dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 
-/** Light for a brand's pages: its own colour, except that dimmed yellow turns olive, so yellows glow amber; near-black blues are lifted. */
-export function glow(hex: string) {
-  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
-  if (r > g && g > r * 0.65 && b < g * 0.5) return "#c4841d";
-  return Math.max(r, g, b) < 130 ? `color-mix(in oklab, ${hex} 55%, #5a6ad8)` : hex;
+/** Yellow turns green when it is made pale or deep, so yellows lean to amber. */
+const warm = (h: number) => (h > 84 && h < 118 ? 82 : h);
+
+/** A product's wall colour, taken from its own pack (scripts/build-catalog-tints.mjs). */
+export const productHue = (p: CollectionProduct) => warm((tints as Record<string, { hue: number }>)[p.id]?.hue ?? 75);
+
+/** The oklch hue of a hex colour. */
+export function hexHue(hex: string, exact = false) {
+  const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+  const L = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b), M = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b), S = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+  const h = Math.round((Math.atan2(0.0259040371 * L + 0.7827717662 * M - 0.808675766 * S, 1.9779984951 * L - 2.428592205 * M + 0.4505937099 * S) * 180) / Math.PI + 360) % 360;
+  return exact ? h : warm(h);
+}
+
+export type SetName = "niche" | "step1" | "step2" | "cover";
+type Spot = [number, number];
+
+/** A rendered sunlit set, its wall painted in the page's --wash. `flip` mirrors it, light and all. */
+export function Scene({ set, flip, children }: { set: SetName; flip?: boolean; children?: ReactNode }) {
+  const url = (s: string) => `url(${asset(`/media/catalog-sets/${set}${s}.webp`)})`;
+  return (
+    <div className={`mag-set is-${set} ${flip ? "is-flip" : ""}`} data-flatten>
+      <div className="mag-set__pic" style={css({ "--pic": url(""), "--mask": url("-mask") })} aria-hidden="true"><i /></div>
+      {children}
+    </div>
+  );
+}
+
+/** Where packs stand in a set: mm from its left and bottom edges, mirrored with it. */
+export function spot(set: SetName, at: string, flip?: boolean): Spot {
+  const s = sets[set] as unknown as Record<string, Spot> & { w: number };
+  const [x, y] = s[at];
+  return [flip ? s.w - x : x, y];
 }
 
 export type Item = { p: CollectionProduct; v: Pack };
@@ -50,37 +80,30 @@ export function Figure({ item: { p, v }, l, large }: { item: Item; l: Locale; la
   );
 }
 
-/** One straight row of packs that always fits `width` mm; packs at most `max` mm tall. */
-export function Row({ items, l, width, max, gap = 3 }: { items: Item[]; l: Locale; width: number; max: number; gap?: number }) {
+/** One straight row of packs that always fits `width` mm; packs at most `max` mm tall; `at` stands its middle on a spot. */
+export function Row({ items, l, width, max, gap = 3, at }: { items: Item[]; l: Locale; width: number; max: number; gap?: number; at?: Spot }) {
   const top = Math.max(...items.map(({ v }) => packScale(v)));
   const H = Math.min(max / top, (width - gap * (items.length - 1)) / items.reduce((n, x) => n + wide(x), 0));
-  return <ul className="mag-row" style={css({ "--H": `${H.toFixed(2)}mm`, gap: `${gap}mm` })}>{items.map((x) => <Figure key={x.v.id} item={x} l={l} large={items.length < 6} />)}</ul>;
+  return (
+    <ul className={`mag-row ${at ? "is-placed" : ""}`} style={css({ "--H": `${H.toFixed(2)}mm`, gap: `${gap}mm`, ...(at ? { left: `${at[0]}mm`, bottom: `${at[1]}mm` } : {}) })}>
+      {items.map((x) => <Figure key={x.v.id} item={x} l={l} large={items.length < 6} />)}
+    </ul>
+  );
 }
 
-/**
- * The packs of one product on a lit plinth, at their relative sizes. Three packs stand in two tiers:
- * the largest behind on a taller plinth, or, for low tubs, on top of the other two.
- */
-/** Top of the gold ring, so it frames the packs whatever their height (the floor is 165 mm down). */
-export const ringTop = (h: number) => `${Math.min(75, Math.max(44, 165 - h - 26)).toFixed(1)}mm`;
-
-export function Stage({ p, l }: { p: CollectionProduct; l: Locale }) {
+/** The packs of one product on the round plinth, at their relative sizes. Of three, the largest stands behind the other two, or on top when they are low tubs. */
+export function Stage({ p, l, flip }: { p: CollectionProduct; l: Locale; flip?: boolean }) {
   const items = [...p.variants].sort((a, b) => packScale(a) - packScale(b)).map((v) => ({ p, v }));
-  if (items.length !== 3) {
-    const top = Math.max(...items.map(({ v }) => packScale(v)));
-    const h = Math.min(96, (top * (88 - 3 * (items.length - 1))) / items.reduce((n, x) => n + wide(x), 0));
-    return <><i className="mag-ring" style={css({ "--ring": ringTop(h) })} aria-hidden="true" /><div className="mag-plinth"><Row items={items} l={l} width={88} max={96} /></div></>;
-  }
+  const [x, y] = spot("niche", "floor", flip);
+  if (items.length !== 3) return <Row items={items} l={l} width={items.length > 1 ? 96 : 90} max={104} at={[x, y]} />;
   const front = items.slice(0, 2), back = items[2];
-  const H = Math.min(88 / front.reduce((n, x) => n + wide(x), 0.06), 74 / packScale(back.v));
+  const H = Math.min(94 / front.reduce((n, i) => n + wide(i), 0.04), 92 / packScale(back.v));
   const tub = back.v.packaging === "plastic_tub";
   const frontTop = Math.max(...front.map(({ v }) => packScale(v))) * H;
-  const rise = tub ? frontTop * 0.965 : frontTop * 0.97;
-  return (
-    <><i className="mag-ring" style={css({ "--ring": ringTop(rise + packScale(back.v) * H) })} aria-hidden="true" />
-    <div className={`mag-plinth ${tub ? "is-stack" : "is-tier"}`} style={css({ "--H": `${H.toFixed(2)}mm`, "--rise": `${rise.toFixed(2)}mm` })}>
-      <ul className="mag-row mag-row--back"><Figure item={back} l={l} large /></ul>
-      <ul className="mag-row">{front.map((x) => <Figure key={x.v.id} item={x} l={l} large />)}</ul>
-    </div></>
-  );
+  const size = (i: Item[]) => ({ max: H * Math.max(...i.map(({ v }) => packScale(v))), width: 400, l, items: i, gap: 2 });
+  const behind = <Row {...size([back])} at={[x, tub ? y + frontTop * 0.965 : y + 7]} />;
+  if (tub) return <><Row {...size(front)} at={[x, y]} />{behind}</>;
+  // tins: the big one a step back in the middle, the small ones in front to either side
+  const w = wide(back) * H;
+  return <>{behind}{front.map((f, i) => <Row key={f.v.id} {...size([f])} at={[x + (i ? 1 : -1) * Math.min(w * 0.42, 49 - (wide(f) * H) / 2), y - 5]} />)}</>;
 }

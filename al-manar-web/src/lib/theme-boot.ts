@@ -1,2 +1,2 @@
-/** Runs in <head> before first paint: applies the saved mode (default dark). Dependency-free on purpose. */
-export const themeBootScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('am-theme');d.setAttribute('data-theme',t==='light'?'light':'dark');if(t==='light'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#F3EEE6')}}catch(e){d.setAttribute('data-theme','dark')}})();`;
+/** Runs in <head> before first paint: applies the saved mode (default light). Dependency-free on purpose. */
+export const themeBootScript = `(function(){var d=document.documentElement;try{var t=localStorage.getItem('am-theme');d.setAttribute('data-theme',t==='dark'?'dark':'light');if(t==='dark'){var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#0B0A09')}}catch(e){d.setAttribute('data-theme','light')}})();`;

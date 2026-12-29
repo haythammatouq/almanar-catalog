@@ -15,6 +15,7 @@ function unknownCatalogPath(pathname: string) {
   if (!m) return false;
   const [, a, b] = m;
   if (a === "brands") return !b || !BRANDS.has(b);
+  if (a === "print" && b) return !BRANDS.has(b); // one brand's own printed catalog
   return !SLUGS.has(a) || (b !== undefined);
 }
 

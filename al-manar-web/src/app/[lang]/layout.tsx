@@ -51,7 +51,7 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
-export const viewport: Viewport = { themeColor: "#0B0A09", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#F3EEE6", width: "device-width", initialScale: 1 };
 
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -74,7 +74,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    <html lang={lang} dir={dirOf(lang)} className={fontVars} data-theme="dark" suppressHydrationWarning>
+    <html lang={lang} dir={dirOf(lang)} className={fontVars} data-theme="light" suppressHydrationWarning>
       <head>
         <style dangerouslySetInnerHTML={{ __html: cssMediaVars }} />
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />

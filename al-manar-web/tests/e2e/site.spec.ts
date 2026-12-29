@@ -96,21 +96,23 @@ test("desktop: no horizontal overflow in Arabic or English, values track include
   }
 });
 
-test("theme switch flips to daylight, persists, and applies before first paint", async ({ page }) => {
+test("the site opens in daylight whatever the device prefers; the switch turns it dark, persists, and applies before first paint", async ({ page }) => {
   await skipSplash(page);
+  await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/ar");
   const html = page.locator("html");
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(11, 10, 9)");
-  const sw = page.getByRole("switch", { name: "الوضع الفاتح" }).first();
-  await expect(sw).toHaveAttribute("aria-checked", "false");
-  await sw.click();
   await expect(html).toHaveAttribute("data-theme", "light");
-  await expect(sw).toHaveAttribute("aria-checked", "true");
-  expect(await page.evaluate(() => localStorage.getItem("am-theme"))).toBe("light");
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(243, 238, 230)");
+  const sw = page.getByRole("switch", { name: "الوضع الفاتح" }).first();
+  await expect(sw).toHaveAttribute("aria-checked", "true");
+  await sw.click();
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await expect(sw).toHaveAttribute("aria-checked", "false");
+  expect(await page.evaluate(() => localStorage.getItem("am-theme"))).toBe("dark");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(11, 10, 9)");
   await page.route("**/_next/static/**", (r) => r.abort());
   await page.reload();
-  await expect(html).toHaveAttribute("data-theme", "light");
+  await expect(html).toHaveAttribute("data-theme", "dark");
 });
 
 test("colour library: search by code, pick a colour, the room wall and the pour follow", async ({ page }) => {

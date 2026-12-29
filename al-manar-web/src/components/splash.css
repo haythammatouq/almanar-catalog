@@ -6,13 +6,13 @@
 html[data-splash="1"] .splash {
   display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; overflow: hidden;
   pointer-events: none;             /* never blocks the page underneath */
-  background: radial-gradient(70% 60% at 50% 50%, #15120F 0%, #0B0A09 70%);
+  background: radial-gradient(70% 60% at 50% 50%, #FBF8F3 0%, #F3EEE6 70%);
   animation: splash-out 350ms ease 1.15s forwards, splash-end 1ms linear 1.6s forwards;
 }
 .splash__inner { display: grid; justify-items: center; gap: 1.1rem; padding-inline: 1.5rem; text-align: center; }
 .splash__ar, .splash__en {
   margin: 0; color: transparent; -webkit-background-clip: text; background-clip: text;
-  background-image: linear-gradient(90deg, #F3EDE3 0 38%, #FFE7C2 46%, #E9A23B 50%, rgb(243 237 227 / 0.06) 58% 100%);
+  background-image: linear-gradient(90deg, #1A1612 0 38%, #94560B 46%, #E9A23B 50%, rgb(26 22 18 / 0.05) 58% 100%);
   background-size: 260% 100%; background-position: 100% 0;
   animation: splash-light 950ms cubic-bezier(0.65, 0, 0.35, 1) 0.05s forwards;
 }
@@ -25,8 +25,8 @@ html[data-splash="1"] .splash {
 .splash__en i { width: 2.4rem; height: 1px; background: #E9A23B; opacity: 0.7; }
 .splash__beam {
   position: absolute; top: -10%; bottom: -10%; left: 0; width: 2px;
-  background: linear-gradient(180deg, transparent, #FFE7C2 30%, #fff 50%, #FFE7C2 70%, transparent);
-  box-shadow: 0 0 40px 12px rgb(255 231 194 / 0.35), 0 0 160px 60px rgb(233 162 59 / 0.12);
+  background: linear-gradient(180deg, transparent, #E9A23B 30%, #C27A16 50%, #E9A23B 70%, transparent);
+  box-shadow: 0 0 40px 12px rgb(233 162 59 / 0.28), 0 0 160px 60px rgb(255 214 150 / 0.35);
   translate: -10vw 0; animation: splash-beam 1000ms cubic-bezier(0.65, 0, 0.35, 1) 0.05s forwards;
 }
 
@@ -37,3 +37,8 @@ html[data-splash="1"] .splash {
 @keyframes splash-end { from, to { visibility: hidden; opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) { .splash { display: none !important; } }
+
+/* a visitor who chose the dark mode gets the dark curtain */
+html[data-splash="1"][data-theme="dark"] .splash { background: radial-gradient(70% 60% at 50% 50%, #15120F 0%, #0B0A09 70%); }
+html[data-theme="dark"] :is(.splash__ar, .splash__en) { background-image: linear-gradient(90deg, #F3EDE3 0 38%, #FFE7C2 46%, #E9A23B 50%, rgb(243 237 227 / 0.06) 58% 100%); }
+html[data-theme="dark"] .splash__beam { background: linear-gradient(180deg, transparent, #FFE7C2 30%, #fff 50%, #FFE7C2 70%, transparent); box-shadow: 0 0 40px 12px rgb(255 231 194 / 0.35), 0 0 160px 60px rgb(233 162 59 / 0.12); }
