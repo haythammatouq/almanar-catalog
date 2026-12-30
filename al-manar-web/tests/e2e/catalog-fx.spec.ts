@@ -188,6 +188,12 @@ test("one brand's own catalog holds that brand only; an unknown brand is a 404",
   await expect(page.locator(".mag-prod")).toHaveCount(5);
   await expect(page.locator(".mag-page")).toHaveCount(14);
   await expect(page.locator(".mag")).not.toContainText("لوكسيز");
+  // the 5 kg pail is a plastic pack and clearly smaller than the 25 kg drum beside it
+  const emulsion = page.locator(".mag-prod").first();
+  await expect(emulsion.locator("tbody tr")).toContainText(["عبوة بلاستيكية", "درم"]);
+  const heights = await emulsion.locator(".cx-ladder__fig").evaluateAll((els) => els.map((e) => (e as HTMLElement).offsetHeight).sort((x, y) => x - y));
+  expect(heights).toHaveLength(2);
+  expect(heights[0] / heights[1]).toBeLessThan(0.7);
   expect((await page.goto("/ar/products/print/nobody"))!.status()).toBe(404);
 });
 

@@ -2,8 +2,12 @@
 
 In priority order. Read `CLAUDE.md` and `PROJECT_STATUS.md` first. Current work: V10 on branch `redesign/homepage-v10` (local only). V9 is backed up as tag `backup/v9-midnight` and its branch; V8 is on `redesign/homepage-v8-luxury`.
 
+## KM 5 kg packs of 2026-12-30
+- Publish once the client agrees.
+- Replace the three composed pictures with photos of the real 5 kg pails when they are available.
+- "بلاستيكي / Plastic Pail" is still part of some product names (KM Vinyl Silk, Luxses and RT Eggshell) whose large pack is now called a drum: ask whether to drop it.
+
 ## Light site and catalog of 2026-12-29
-- Publish once the client agrees (command under "Public preview on GitHub Pages").
 - Print a few pages and scan a QR code with a real phone.
 - The same one-brand catalog can be made for any other brand (`--brand=luxses`, `rt`, ...).
 

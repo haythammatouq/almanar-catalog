@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import { renderSVG } from "uqr";
 import type { Locale } from "@/i18n/config";
 import { brand } from "@/config/brand";
-import { packScale, type CollectionProduct, type Pack } from "@/data/collection";
+import { realScale, type CollectionProduct, type Pack } from "@/data/collection";
 import sets from "@/data/catalog-sets.json";
 import tints from "@/data/collection/print-tints.json";
 import { PackFigure } from "@/components/collection/PackFigure";
@@ -70,40 +70,46 @@ export function spot(set: SetName, at: string, flip?: boolean): Spot {
 }
 
 export type Item = { p: CollectionProduct; v: Pack };
-const wide = ({ v }: Item) => (packScale(v) * v.box.w) / v.box.h;
+/** On a page of its own a small pack may stand somewhat larger than life beside a drum's page, but never as large as the drum. */
+const softScale = (v: Pack) => realScale(v) ** 0.6;
+const wide = ({ v }: Item, scale = realScale) => (scale(v) * v.box.w) / v.box.h;
 
-export function Figure({ item: { p, v }, l, large }: { item: Item; l: Locale; large?: boolean }) {
+export function Figure({ item: { p, v }, l, large, scale }: { item: Item; l: Locale; large?: boolean; scale: number }) {
   return (
-    <li className="mag-fig" style={css({ "--s": packScale(v), "--bw": v.box.w, "--bh": v.box.h })}>
-      <span className="cx-ladder__fig"><PackFigure product={p} pack={v} locale={l} size={large ? "large" : "small"} sizes="380px" className="is-on" /></span>
+    <li className="mag-fig" style={css({ "--s": scale, "--bw": v.box.w, "--bh": v.box.h })}>
+      <span className="cx-ladder__fig"><PackFigure product={p} pack={v} locale={l} size={large ? "large" : "small"} sizes="380px" className="is-on" scale={scale} /></span>
     </li>
   );
 }
 
-/** One straight row of packs that always fits `width` mm; packs at most `max` mm tall; `at` stands its middle on a spot. */
-export function Row({ items, l, width, max, gap = 3, at }: { items: Item[]; l: Locale; width: number; max: number; gap?: number; at?: Spot }) {
-  const top = Math.max(...items.map(({ v }) => packScale(v)));
-  const H = Math.min(max / top, (width - gap * (items.length - 1)) / items.reduce((n, x) => n + wide(x), 0));
+/**
+ * One straight row of packs at their real sizes: `drum` is the height in mm a 25 kg drum would have, less when the row must fit `width`.
+ * `at` stands its middle on a spot; `soft` narrows the difference where the smallest would be lost.
+ */
+export function Row({ items, l, width, drum, gap = 3, at, soft }: { items: Item[]; l: Locale; width: number; drum: number; gap?: number; at?: Spot; soft?: boolean }) {
+  const scale = soft ? softScale : realScale;
+  const H = Math.min(drum, (width - gap * (items.length - 1)) / items.reduce((n, x) => n + wide(x, scale), 0));
   return (
-    <ul className={`mag-row ${at ? "is-placed" : ""}`} style={css({ "--H": `${H.toFixed(2)}mm`, gap: `${gap}mm`, ...(at ? { left: `${at[0]}mm`, bottom: `${at[1]}mm` } : {}) })}>
-      {items.map((x) => <Figure key={x.v.id} item={x} l={l} large={items.length < 6} />)}
+    <ul className={`mag-row ${at ? "is-placed" : ""}`} style={css({ "--H": `${H.toFixed(2)}mm`, gap: `${gap}mm`, ...(at ? { left: `${at[0].toFixed(2)}mm`, bottom: `${at[1].toFixed(2)}mm` } : {}) })}>
+      {items.map((x) => <Figure key={x.v.id} item={x} l={l} large={items.length < 6} scale={scale(x.v)} />)}
     </ul>
   );
 }
 
-/** The packs of one product on the round plinth, at their relative sizes. Of three, the largest stands behind the other two, or on top when they are low tubs. */
+/** The packs of one product on the round plinth, at their real sizes beside each other: the largest behind, the smaller ones in front of it. */
 export function Stage({ p, l, flip }: { p: CollectionProduct; l: Locale; flip?: boolean }) {
-  const items = [...p.variants].sort((a, b) => packScale(a) - packScale(b)).map((v) => ({ p, v }));
+  const items = [...p.variants].sort((a, b) => realScale(a) - realScale(b)).map((v) => ({ p, v }));
   const [x, y] = spot("niche", "floor", flip);
-  if (items.length !== 3) return <Row items={items} l={l} width={items.length > 1 ? 96 : 90} max={104} at={[x, y]} />;
-  const front = items.slice(0, 2), back = items[2];
-  const H = Math.min(94 / front.reduce((n, i) => n + wide(i), 0.04), 92 / packScale(back.v));
-  const tub = back.v.packaging === "plastic_tub";
-  const frontTop = Math.max(...front.map(({ v }) => packScale(v))) * H;
-  const size = (i: Item[]) => ({ max: H * Math.max(...i.map(({ v }) => packScale(v))), width: 400, l, items: i, gap: 2 });
-  const behind = <Row {...size([back])} at={[x, tub ? y + frontTop * 0.965 : y + 7]} />;
-  if (tub) return <><Row {...size(front)} at={[x, y]} />{behind}</>;
-  // tins: the big one a step back in the middle, the small ones in front to either side
-  const w = wide(back) * H;
-  return <>{behind}{front.map((f, i) => <Row key={f.v.id} {...size([f])} at={[x + (i ? 1 : -1) * Math.min(w * 0.42, 49 - (wide(f) * H) / 2), y - 5]} />)}</>;
+  const big = items[items.length - 1], front = items.slice(0, -1);
+  if (!front.length) return <Row items={items} l={l} width={94} drum={104} soft at={[x, y]} />;
+  // the largest pack is as tall as it would be on a page alone, unless the group gets too wide
+  const alone = (104 * softScale(big.v)) / realScale(big.v);
+  const put = (i: Item[], drum: number, at: Spot) => <Row key={i[0].v.id} items={i} l={l} width={400} drum={drum} gap={2} at={at} />;
+  if (front.length === 1) {
+    const [b, s] = [wide(big), wide(front[0])], H = Math.min(alone, 106 / (b + s * 0.84)), span = (b + s * 0.84) * H;
+    return <>{put([big], H, [x - span / 2 + (b * H) / 2, y + 3])}{put(front, H, [x + span / 2 - (s * H) / 2, y - 5])}</>;
+  }
+  const H = Math.min(alone * 0.92, 94 / front.reduce((n, i) => n + wide(i), 0.04));
+  if (big.v.packaging === "plastic_tub") return <>{put(front, H, [x, y])}{put([big], H, [x, y + Math.max(...front.map(({ v }) => realScale(v))) * H * 0.965])}</>;
+  return <>{put([big], H, [x, y + 7])}{front.map((f, i) => put([f], H, [x + (i ? 1 : -1) * Math.min(wide(big) * H * 0.42, 49 - (wide(f) * H) / 2), y - 5]))}</>;
 }

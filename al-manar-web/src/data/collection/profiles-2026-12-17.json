@@ -113,8 +113,8 @@
     ]
    },
    "features": {
-    "ar": ["لمعة حريرية تعكس الضوء بنعومة", "سطح متين سهل التنظيف", "للداخل والخارج وفق الملصق", "يُبرز غنى الألوان", "عبوة كبيرة للمشاريع"],
-    "en": ["Silky sheen that softly reflects light", "Durable, easy-clean surface", "Interior and exterior, as labelled", "Brings out rich colour", "Large pail for projects"]
+    "ar": ["لمعة حريرية تعكس الضوء بنعومة", "سطح متين سهل التنظيف", "للداخل والخارج وفق الملصق", "يُبرز غنى الألوان", "درم للمشاريع"],
+    "en": ["Silky sheen that softly reflects light", "Durable, easy-clean surface", "Interior and exterior, as labelled", "Brings out rich colour", "Drum for projects"]
    },
    "uses": {
     "ar": ["الصالونات وغرف الاستقبال", "المداخل والممرات", "الفنادق والمكاتب", "الواجهات الخارجية المحمية"],
@@ -195,22 +195,22 @@
   },
   "luxses-eggshell": {
    "summary": {
-    "ar": "إكشل لوكسيز 700 بلمعة خفيفة أنيقة، للداخل والخارج، في عبوة كبيرة للمشاريع.",
-    "en": "Luxses Eggshell 700 with a light, elegant sheen, for inside and out, in a large project pail."
+    "ar": "إكشل لوكسيز 700 بلمعة خفيفة أنيقة، للداخل والخارج، في درم للمشاريع.",
+    "en": "Luxses Eggshell 700 with a light, elegant sheen, for inside and out, in a project drum."
    },
    "about": {
     "ar": [
      "إكشل لوكسيز يمنح المساحات الكبيرة لمعة قشرة البيض الراقية: أنعم من المطفي، وأهدأ من اللامع، ومتين بما يكفي للاستعمال اليومي.",
-     "يحمل الملصق عبارة داخلي وخارجي ورقم 700، وتجعل العبوة البلاستيكية الكبيرة منه خياراً عملياً للمقاولين في الشقق والمكاتب والمباني الكاملة."
+     "يحمل الملصق عبارة داخلي وخارجي ورقم 700، ويجعل حجم الدرم منه خياراً عملياً للمقاولين في الشقق والمكاتب والمباني الكاملة."
     ],
     "en": [
      "Luxses Eggshell brings a refined eggshell sheen to large spaces: smoother than matt, calmer than gloss, and tough enough for daily use.",
-     "The label reads interior and exterior, 700, and the large plastic pail makes it a practical choice for contractors on apartments, offices and whole buildings."
+     "The label reads interior and exterior, 700, and the drum makes it a practical choice for contractors on apartments, offices and whole buildings."
     ]
    },
    "features": {
-    "ar": ["لمعة إكشل خفيفة", "للداخل والخارج وفق الملصق", "سطح متين سهل التنظيف", "عبوة بلاستيكية كبيرة للمشاريع"],
-    "en": ["Light eggshell sheen", "Interior and exterior, as labelled", "Durable, easy-clean surface", "Large plastic pail for projects"]
+    "ar": ["لمعة إكشل خفيفة", "للداخل والخارج وفق الملصق", "سطح متين سهل التنظيف", "درم للمشاريع"],
+    "en": ["Light eggshell sheen", "Interior and exterior, as labelled", "Durable, easy-clean surface", "Drum for projects"]
    },
    "uses": {
     "ar": ["الشقق والمباني الكاملة", "المكاتب والممرات", "الواجهات الخارجية المحمية", "الأماكن كثيرة الاستعمال"],
@@ -337,8 +337,8 @@
     ]
    },
    "features": {
-    "ar": ["قوام غني وكريمي", "لون مثالي وتشطيب متين وفق الملصق", "لمسة مطفية دافئة", "عبوة كبيرة"],
-    "en": ["Rich, creamy body", "Perfect colour and durable finish, as labelled", "Warm matt look", "Large pail"]
+    "ar": ["قوام غني وكريمي", "لون مثالي وتشطيب متين وفق الملصق", "لمسة مطفية دافئة", "درم"],
+    "en": ["Rich, creamy body", "Perfect colour and durable finish, as labelled", "Warm matt look", "Drum"]
    },
    "uses": {
     "ar": ["الجدران الداخلية", "الأسقف", "غرف المعيشة والنوم", "مشاريع التشطيب"],
@@ -713,16 +713,16 @@
    "about": {
     "ar": [
      "هذه العبوة من بوليكوت مخصّصة للأسطح ومنع الرطوبة: مستحلب بيتوميني بأساس مائي يُطبَّق على البارد، ويكوّن غشاءً متصلاً يحمي البناء من الماء.",
-     "يذكر الملصق: عزل الأسطح، العزل المائي، ومنع الرطوبة، مع عبارة مقاوم للرطوبة والعفن، داخلي وخارجي، في عبوة كبيرة للمشاريع."
+     "يذكر الملصق: عزل الأسطح، العزل المائي، ومنع الرطوبة، مع عبارة مقاوم للرطوبة والعفن، داخلي وخارجي، في درم للمشاريع."
     ],
     "en": [
-     "This Polycoat pail is set for roofs and damp proofing: a water-based bitumen emulsion applied cold that forms a continuous film protecting the building from water.",
-     "The label reads roofing, water proofing and damp proof, with moisture and mould resistant, interior and exterior, in a large project pail."
+     "This Polycoat drum is set for roofs and damp proofing: a water-based bitumen emulsion applied cold that forms a continuous film protecting the building from water.",
+     "The label reads roofing, water proofing and damp proof, with moisture and mould resistant, interior and exterior, in a project drum."
     ]
    },
    "features": {
-    "ar": ["أساس مائي يُطبَّق على البارد", "للأسطح والعزل ومنع الرطوبة وفق الملصق", "مقاوم للرطوبة والعفن", "عبوة كبيرة للمشاريع"],
-    "en": ["Water based, applied cold", "For roofing, waterproofing and damp proofing, as labelled", "Moisture and mould resistant", "Large project pail"]
+    "ar": ["أساس مائي يُطبَّق على البارد", "للأسطح والعزل ومنع الرطوبة وفق الملصق", "مقاوم للرطوبة والعفن", "درم للمشاريع"],
+    "en": ["Water based, applied cold", "For roofing, waterproofing and damp proofing, as labelled", "Moisture and mould resistant", "Project drum"]
    },
    "uses": {
     "ar": ["عزل الأسطح", "الجدران المعرّضة للرطوبة", "الأساسات والجدران الاستنادية", "المناطق الرطبة في البناء"],

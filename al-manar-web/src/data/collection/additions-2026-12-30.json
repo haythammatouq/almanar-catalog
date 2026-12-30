@@ -1,0 +1,60 @@
+{
+ "source": "Client in the project chat, 2026-12-30: KM emulsion, vinyl silk and eggshell also come in 5 kg; there is no photo, so the client asked for the same wrap on a 5 kg pail. The pictures are Blender renders of a generic small white pail carrying the drum's own artwork (production/blender/scripts/prep_km_5kg_labels.mjs), not photographs of the real pail.",
+ "variants": [
+  {
+   "productId": "km-emulsion-700",
+   "variant": {
+    "id": "am-51",
+    "assetId": 51,
+    "filename": "51-KM-Vinyl-Matt-5kg.png",
+    "image": "products/51-KM-Vinyl-Matt-5kg.png",
+    "visualSize": "medium",
+    "packaging": "plastic",
+    "quantity": 5,
+    "unit": "kg",
+    "quantityStatus": "confirmed_whatsapp",
+    "displayLabel": {
+     "ar": "5 كغم",
+     "en": "5 kg"
+    }
+   }
+  },
+  {
+   "productId": "km-vinyl-silk-700",
+   "variant": {
+    "id": "am-52",
+    "assetId": 52,
+    "filename": "52-KM-Vinyl-Silk-5kg.png",
+    "image": "products/52-KM-Vinyl-Silk-5kg.png",
+    "visualSize": "medium",
+    "packaging": "plastic",
+    "quantity": 5,
+    "unit": "kg",
+    "quantityStatus": "confirmed_whatsapp",
+    "displayLabel": {
+     "ar": "5 كغم",
+     "en": "5 kg"
+    }
+   }
+  },
+  {
+   "productId": "km-eggshell-700",
+   "variant": {
+    "id": "am-53",
+    "assetId": 53,
+    "filename": "53-KM-Eggshell-5kg.png",
+    "image": "products/53-KM-Eggshell-5kg.png",
+    "visualSize": "medium",
+    "packaging": "plastic",
+    "quantity": 5,
+    "unit": "kg",
+    "quantityStatus": "confirmed_whatsapp",
+    "displayLabel": {
+     "ar": "5 كغم",
+     "en": "5 kg"
+    }
+   }
+  }
+ ],
+ "products": []
+}

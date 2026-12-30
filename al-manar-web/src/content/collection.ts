@@ -26,7 +26,7 @@ export const collection = {
   sizeClass: {
     small: { ar: "عبوات صغيرة", en: "Small packs" },
     medium: { ar: "جالون وتنكة", en: "Gallons & tins" },
-    large: { ar: "درم وعبوات كبيرة", en: "Drums & large pails" },
+    large: { ar: "درم", en: "Drums" },
   },
   results: { ar: "منتج", en: "products" },
   shownPacks: { ar: "عبوة", en: "packs" },

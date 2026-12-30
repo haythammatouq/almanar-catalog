@@ -268,7 +268,7 @@ test("a product opens in a popup on the homepage, with everything, and closes ba
   await expect(page).toHaveURL(/\/ar(#products)?$/);
   // a shared link opens straight into the popup
   await page.goto("/ar?p=luxses-polycoat&v=am-19");
-  await expect(page.getByRole("dialog").locator(".pd__badge-v")).toHaveText("٢٥ كغم");
+  await expect(page.getByRole("dialog").locator(".pd__badge-v")).toHaveText("درم ٢٥ كغم");
 });
 
 test("the 3D warehouse: a brand or a size brings one shelf in front, the aisle comes back", async ({ page }) => {

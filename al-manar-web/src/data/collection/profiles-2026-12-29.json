@@ -3,17 +3,17 @@
  "profiles": {
   "km-eggshell-700": {
    "summary": {
-    "ar": "كي إم إكشل أبيض 700 بلمعة خفيفة هادئة، للداخل والخارج، في عبوة 20 كغم.",
-    "en": "KM Eggshell, White 700: a soft, quiet sheen for inside and out, in a 20 kg pail."
+    "ar": "كي إم إكشل أبيض 700 بلمعة خفيفة هادئة، للداخل والخارج، في درم 20 كغم وعبوة 5 كغم.",
+    "en": "KM Eggshell, White 700: a soft, quiet sheen for inside and out, in a 20 kg drum and a 5 kg pail."
    },
    "about": {
     "ar": [
      "كي إم إكشل يعطي الجدار لمعة قشرة البيض: أنعم من المطفي وأهدأ من الحريري، فيبدو اللون دافئاً دون انعكاس مزعج.",
-     "يذكر الملصق: أبيض 700، المنار للدهانات، داخلي وخارجي، ومقاوم للعفن. عبوة 20 كغم مناسبة للشقق والمكاتب والمساحات الواسعة."
+     "يذكر الملصق: أبيض 700، المنار للدهانات، داخلي وخارجي، ومقاوم للعفن. درم 20 كغم مناسب للشقق والمكاتب والمساحات الواسعة."
     ],
     "en": [
      "KM Eggshell gives a wall the sheen of an eggshell: smoother than matt and calmer than silk, so colour looks warm without glare.",
-     "The label reads White 700, Al Manar Paint, interior and exterior, anti-fungal. The 20 kg pail suits apartments, offices and large areas."
+     "The label reads White 700, Al Manar Paint, interior and exterior, anti-fungal. The 20 kg drum suits apartments, offices and large areas."
     ]
    },
    "features": {
@@ -22,14 +22,14 @@
      "داخلي وخارجي وفق الملصق",
      "مقاوم للعفن وفق الملصق",
      "أبيض 700",
-     "عبوة 20 كغم"
+     "درم 20 كغم وعبوة 5 كغم"
     ],
     "en": [
      "Light eggshell sheen",
      "Interior and exterior, as labelled",
      "Anti-fungal, as labelled",
      "White 700",
-     "20 kg pail"
+     "20 kg drum and 5 kg pail"
     ]
    },
    "uses": {
@@ -267,8 +267,8 @@
   },
   "sisar-wall-putty": {
    "summary": {
-    "ar": "معجونة سيزار الأكريليك للجدران والأسقف، عبوة 20 كغم.",
-    "en": "SISAR acrylic putty for walls and ceilings, in a 20 kg pail."
+    "ar": "معجونة سيزار الأكريليك للجدران والأسقف، درم 20 كغم.",
+    "en": "SISAR acrylic putty for walls and ceilings, in a 20 kg drum."
    },
    "about": {
     "ar": [
@@ -285,13 +285,13 @@
      "أساس أكريليك",
      "للجدران والأسقف وفق الملصق",
      "سطح ناعم قبل الدهان",
-     "عبوة 20 كغم للمساحات الواسعة"
+     "درم 20 كغم للمساحات الواسعة"
     ],
     "en": [
      "Acrylic based",
      "For walls and ceilings, as labelled",
      "A smooth base for paint",
-     "20 kg pail for large areas"
+     "20 kg drum for large areas"
     ]
    },
    "uses": {
@@ -333,17 +333,17 @@
   },
   "lakers-wall-putty": {
    "summary": {
-    "ar": "معجونة ليكرز الأكريليك للجدران، داخلي وخارجي، عبوة 25 كغم.",
-    "en": "Lakers acrylic wall putty, interior and exterior, in a 25 kg pail."
+    "ar": "معجونة ليكرز الأكريليك للجدران، داخلي وخارجي، درم 25 كغم.",
+    "en": "Lakers acrylic wall putty, interior and exterior, in a 25 kg drum."
    },
    "about": {
     "ar": [
      "معجونة ليكرز الأكريليك تجهّز الجدران للدهان: تُفرد بسهولة وتملأ العيوب، ثم تُصنفر للحصول على سطح مستوٍ.",
-     "يذكر الملصق أنها للداخل والخارج، ويصفها بقوام كريمي. عبوة 25 كغم اقتصادية للمقاولين والمساحات الكبيرة."
+     "يذكر الملصق أنها للداخل والخارج، ويصفها بقوام كريمي. درم 25 كغم اقتصادي للمقاولين والمساحات الكبيرة."
     ],
     "en": [
      "Lakers acrylic putty prepares walls for paint: it spreads, fills flaws and sands back to a level surface.",
-     "The label marks it for interior and exterior and describes it as creamy. The 25 kg pail is a practical size for contractors and large areas."
+     "The label marks it for interior and exterior and describes it as creamy. The 25 kg drum is a practical size for contractors and large areas."
     ]
    },
    "features": {
@@ -351,13 +351,13 @@
      "أساس أكريليك",
      "داخلي وخارجي وفق الملصق",
      "قوام كريمي وفق الملصق",
-     "عبوة 25 كغم للمشاريع"
+     "درم 25 كغم للمشاريع"
     ],
     "en": [
      "Acrylic based",
      "Interior and exterior, as labelled",
      "Creamy, as labelled",
-     "25 kg project pail"
+     "25 kg project drum"
     ]
    },
    "uses": {

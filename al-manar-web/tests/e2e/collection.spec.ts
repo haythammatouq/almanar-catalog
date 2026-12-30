@@ -52,7 +52,7 @@ test("RT Metal Primer: each confirmed size shows its exact pack and goes into th
   for (const [label, file, id] of cases) {
     await page.getByRole("radio", { name: new RegExp(`^${label.replace(".", "\\.")}`) }).click();
     await expect.poll(() => stageFile(page)).toMatch(new RegExp(`^${file}\\.webp$`));
-    await expect(page.locator(".pd__badge-v")).toHaveText(label);
+    await expect(page.locator(".pd__badge-v")).toHaveText(`Metal tin, ${label}`);
     expect(decodeURIComponent((await page.locator(".pd__cta").getAttribute("href"))!)).toContain(`${label}. Pack ref: ${id}`);
   }
   await expect(page).toHaveURL(/\?v=am-05$/);
@@ -91,7 +91,7 @@ test("every product page renders; no internal estimates or notes are published",
 
 test("a product in several colours names each pack by its colour, and opens that colour", async ({ page }) => {
   await page.goto("/en/products/km-antika-italian");
-  await expect(page.locator(".pd__opt-label")).toHaveText(["1 kg · Green", "1 kg · Red", "1 kg · Blue"]);
+  await expect(page.locator(".pd__opt-label")).toHaveText(["1 kg · GreenClear plastic tub", "1 kg · RedClear plastic tub", "1 kg · BlueClear plastic tub"]);
   await page.goto("/ar/products/km-antika-italian?v=am-40");
   await expect.poll(() => stageFile(page)).toBe("40-KM-Antika-Blue.webp");
   await expect(page.locator(".pd__badge-v")).toContainText("أزرق");
@@ -102,14 +102,14 @@ test("a product in several colours names each pack by its colour, and opens that
 
 test("sizes: kg labels, no size-source wording on the site, colours", async ({ page }) => {
   await page.goto("/en/products/luxses-hardware-hot-black");
-  await expect(page.locator(".pd__opt-label")).toHaveText(["15 kg", "20 kg"]);
+  await expect(page.locator(".pd__opt-label")).toHaveText(["15 kgWhite metal drum", "20 kgYellow metal drum"]);
   await expect(page.locator(".pd__opt-k")).toHaveCount(0);
   await expect(page.locator("main")).not.toContainText(/confirmed by the company|Printed on the pack/);
   await expect(async () => { // retried: a click before hydration on a cold server does nothing
     await page.getByRole("radio", { name: /^20 kg/ }).click();
     expect(await stageFile(page)).toBe("23-Luxses-Hardware-Yellow.webp");
   }).toPass();
-  expect(decodeURIComponent((await page.locator(".pd__cta").getAttribute("href"))!)).toContain("Luxses Hot Black Bitumen Waterproofing (Luxses) — pack: 20 kg. Pack ref: am-23");
+  expect(decodeURIComponent((await page.locator(".pd__cta").getAttribute("href"))!)).toContain("Luxses Hot Black Bitumen Waterproofing (Luxses) — pack: Yellow metal drum, 20 kg. Pack ref: am-23");
 
   await page.goto("/ar/products/luxses-vinyl-matt-washable");
   await expect(page.locator(".pd__colors")).toContainText("أسود");
@@ -117,7 +117,7 @@ test("sizes: kg labels, no size-source wording on the site, colours", async ({ p
   await expect(page.locator(".pd__steps li").first()).toBeVisible(); // general type guidance, client request 2026-12-17
 
   await page.goto("/en/products/luxses-super-paint-gloss?v=am-10");
-  await expect(page.locator(".pd__badge-v")).toHaveText("3.6 L");
+  await expect(page.locator(".pd__badge-v")).toHaveText("Metal tin, 3.6 L");
   // every size of a product carries the product's one name, so no separate pack-name badge
   await expect(page.locator("h1")).toHaveText("Luxses Gloss Oil Paint");
   await expect(page.locator(".pd__badge-n")).toHaveCount(0);
@@ -141,6 +141,9 @@ test("one name per product on every size; client sizes, every pack sized; the pr
   expect(data.products.flatMap((p) => p.variants as V[]).filter((v) => !v.quantity).map((v) => v.id)).toEqual([]);
   expect(["am-35", "am-36", "am-48", "am-49", "am-50"].map((id) => `${size(id).quantity} ${size(id).unit}`)).toEqual(["25 kg", "18 kg", "1 kg", "1 kg", "1 kg"]);
   expect([size("am-15").quantity, size("am-15").unit]).toEqual([7, "kg"]);
+  // the three KM drums also come in a 5 kg pail (2026-12-30), smallest first
+  for (const [id, packs] of [["km-emulsion-700", "5 25"], ["km-vinyl-silk-700", "5 18"], ["km-eggshell-700", "5 20"]])
+    expect(data.products.find((p) => p.id === id)!.variants.map((v) => v.quantity).join(" ")).toBe(packs);
   // Polycoat is one product in 7, 10 and 25 kg
   const poly = data.products.find((p) => p.slug === "luxses-polycoat")!;
   expect(poly.variants.map((v) => `${v.quantity} ${v.unit}`)).toEqual(["7 kg", "10 kg", "25 kg"]);
@@ -151,7 +154,7 @@ test("one name per product on every size; client sizes, every pack sized; the pr
   // Super Bond 2000: the label's 4.5 L, not the message's 3.6 L
   expect([size("am-09").quantity, size("am-09").unit, size("am-09").quantityStatus]).toEqual([4.5, "L", "confirmed_original_label"]);
   await page.goto("/ar/products/luxses-polycoat?v=am-15");
-  await expect(page.locator(".pd__badge-v")).toHaveText("٧ كغم");
+  await expect(page.locator(".pd__badge-v")).toHaveText("عبوة بلاستيكية ٧ كغم");
 });
 
 test("linseed oil keeps its fire-safety note", async ({ page }) => {

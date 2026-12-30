@@ -4,6 +4,7 @@ import { useEffect, useLayoutEffect, useRef, type KeyboardEvent } from "react";
 import type { Locale } from "@/i18n/config";
 import { brand as company } from "@/config/brand";
 import { collection as C } from "@/content/collection";
+import { packFull, packType } from "@/content/packaging";
 import { packImage, packLabel, packName, packOf, packsBySize, type CollectionProduct } from "@/data/collection";
 import { useQuery } from "@/lib/query-state";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -29,7 +30,7 @@ export function ProductDetail({ product: p, locale: l, children, titleAs: Title 
   useLayoutEffect(() => {
     land(arrived.current, stage.current?.querySelector<HTMLImageElement>(".pk-fig.is-on") ?? null);
   }, []);
-  const label = packLabel(pack, l);
+  const label = packFull(pack, l);
   const name = packName(p, pack, l);
 
   // Warm the cache with the other packs of this product, so a switch is instant.
@@ -106,7 +107,7 @@ export function ProductDetail({ product: p, locale: l, children, titleAs: Title 
                   <span className="pd__opt-stage pk-stage" aria-hidden="true">
                     <PackFigure product={p} pack={v} locale={l} className="is-on" />
                   </span>
-                  <span className="pd__opt-label">{packLabel(v, l)}</span>
+                  <span className="pd__opt-label">{packLabel(v, l)}<small>{packType(v, l)}</small></span>
                 </button>
               );
             })}

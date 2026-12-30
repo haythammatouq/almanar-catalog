@@ -29,6 +29,12 @@ for (const f of fs.readdirSync(path.join(root, "src/data/collection")).filter((n
     if (raw.products.some((x) => x.id === p.id)) throw new Error(`Addition: ${p.id} already exists`);
     raw.products.push(p);
   }
+  // a new size of a product that is already in: { productId, variant }, smallest first
+  for (const { productId, variant } of add.variants ?? []) {
+    const p = raw.products.find((x) => x.id === productId);
+    if (!p) throw new Error(`Addition: no product ${productId} for ${variant.id}`);
+    p.variants.unshift(variant);
+  }
 }
 const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
 

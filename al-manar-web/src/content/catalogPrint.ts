@@ -35,16 +35,6 @@ export const catalogPrint = {
     code: { ar: "على الملصق", en: "On the label" },
     many: { ar: "عدة ألوان", en: "Several colours" },
   },
-  /** Pack types as they look in the pictures. */
-  packaging: {
-    metal: { ar: "تنكة معدنية", en: "Metal tin" },
-    rectangular_metal: { ar: "تنكة معدنية مستطيلة", en: "Rectangular metal tin" },
-    white_metal: { ar: "سطل معدني أبيض", en: "White metal pail" },
-    yellow_metal: { ar: "سطل معدني أصفر", en: "Yellow metal pail" },
-    plastic: { ar: "عبوة بلاستيكية", en: "Plastic pail" },
-    plastic_black_lid: { ar: "عبوة بلاستيكية بغطاء أسود", en: "Plastic pail, black lid" },
-    plastic_tub: { ar: "علبة بلاستيكية شفافة", en: "Clear plastic tub" },
-  } as Record<string, L10n>,
   decor: { ar: "التشطيبات الديكورية", en: "Decorative finishes" },
   decorative: { ar: "ديكوري", en: "Decorative" },
   compare: { ar: "قارن واختر", en: "Compare and choose" },

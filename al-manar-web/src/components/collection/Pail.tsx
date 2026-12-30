@@ -4,7 +4,8 @@ import { useParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/config";
 import { collection as C } from "@/content/collection";
-import { findPack, packLabel, packName } from "@/data/collection";
+import { packFull } from "@/content/packaging";
+import { findPack, packName } from "@/data/collection";
 import { pail, usePail } from "@/lib/pail-store";
 import { whatsappUrl } from "@/lib/whatsapp";
 import { PackFigure } from "./PackFigure";
@@ -28,7 +29,7 @@ export function pailMessage(items: { id: string; n: number }[], l: Locale) {
   const lines = items.flatMap(({ id, n }, i) => {
     const hit = findPack(id);
     if (!hit) return [];
-    return [`${i + 1}. ${packName(hit.p, hit.v, l)} (${hit.p.brand}) — ${packLabel(hit.v, l)} — ${C.pail.count[l]}: ${n} — ${C.pail.ref[l]}: ${id}`];
+    return [`${i + 1}. ${packName(hit.p, hit.v, l)} (${hit.p.brand}) — ${packFull(hit.v, l)} — ${C.pail.count[l]}: ${n} — ${C.pail.ref[l]}: ${id}`];
   });
   return [C.pail.message[l], ...lines].join("\n");
 }
@@ -108,7 +109,7 @@ export function Pail() {
                     </span>
                     <span className="pail-item__text">
                       <strong>{packName(p, v, l)}</strong>
-                      <span>{p.brand} · {packLabel(v, l)} · <span lang="en">{id}</span></span>
+                      <span>{p.brand} · {packFull(v, l)} · <span lang="en">{id}</span></span>
                     </span>
                     <span className="pail-item__qty" role="group" aria-label={`${C.pail.qty[l]}: ${packName(p, v, l)}`}>
                       <button type="button" onClick={() => pail.set(id, n - 1)} aria-label={n > 1 ? C.pail.less[l] : C.pail.remove[l]}>{n > 1 ? "−" : "×"}</button>

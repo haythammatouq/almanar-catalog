@@ -8,12 +8,12 @@ import { packImage, packLabel, packName, packScale, type CollectionProduct, type
  * pack, and shifted so the pack's own base sits on the floor line. Geometry runs on container units
  * of the nearest `.pk-stage`.
  */
-export function PackFigure({ product, pack, locale, size = "small", priority = false, className = "", sizes }: {
-  product: CollectionProduct; pack: Pack; locale: Locale; size?: "small" | "large"; priority?: boolean; className?: string; sizes?: string;
+export function PackFigure({ product, pack, locale, size = "small", priority = false, className = "", sizes, scale }: {
+  product: CollectionProduct; pack: Pack; locale: Locale; size?: "small" | "large"; priority?: boolean; className?: string; sizes?: string; scale?: number;
 }) {
   const img = packImage(pack);
   const style = {
-    "--s": packScale(pack), "--bx": pack.box.x, "--by": pack.box.y, "--bw": pack.box.w, "--bh": pack.box.h,
+    "--s": scale ?? packScale(pack), "--bx": pack.box.x, "--by": pack.box.y, "--bw": pack.box.w, "--bh": pack.box.h,
   } as CSSProperties;
   const alt = locale === "ar"
     ? `عبوة ${packName(product, pack, "ar")} — ${packLabel(pack, "ar")}`

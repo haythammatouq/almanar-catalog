@@ -344,6 +344,7 @@ html[lang="en"] .pd__h { text-transform: uppercase; letter-spacing: 0.18em; font
 .pd__opt[aria-checked="true"] { border-color: var(--c-gold); background: color-mix(in oklab, var(--c-card) 70%, var(--c-gold) 8%); }
 .pd__opt[aria-checked="true"] .pk-fig { opacity: 1; filter: var(--img-shadow); transform: translateY(-3%); }
 .pd__opt-label { padding-inline: 0.4rem; font-size: var(--step--1); color: var(--c-heading); line-height: 1.35; }
+.pd__opt-label small { display: block; font-size: 0.72rem; color: var(--c-muted); }
 .pd__opt-k { padding-inline: 0.4rem; font-size: 0.68rem; color: var(--c-muted); line-height: 1.3; }
 .pd__opt-k.is-ok { color: var(--c-gold); }
 .pd__note { margin: var(--space-3) 0 0; font-size: var(--step--2); color: var(--c-muted); max-width: 60ch; }

@@ -1,10 +1,18 @@
 # Project Status: Al Manar International
 
-## Site opens light; daylight PDF catalog; KM catalog (2026-12-29, not published yet)
+## KM in 5 kg, real pack sizes in the catalog, drum and plastic pack (2026-12-30)
+- KM Vinyl Matt, Vinyl Silk and Eggshell also come in 5 kg (client): am-51 to am-53, on the site and in all catalogs (35 products, 53 packs). There is no photo, so the client asked for the same wrap on a small pail: the pictures are composed renders of a generic white pail (`prep_km_5kg_labels.mjs`, `render_pack_shots.py`), not photographs. Data: `additions-2026-12-30.json`; the import can now add a pack to an existing product (`variants`).
+- PDF catalogs draw packs at their real sizes beside each other (`realScale`: a 5 kg pail is about 0.6 of a 25 kg drum's height, estimated from the weight, not measured); alone on a page or on the busiest shelf the difference is softened. The site uses a gentler version (`packScale`).
+- Names (client): large packs are "درم / Drum" (14 kg and up), small ones "عبوة بلاستيكية / Plastic pail"; metal tins keep "تنكة معدنية". In `content/packaging.ts`.
+- Checks: type check, lint, 20 unit and 106 browser tests pass (16 skipped); Arabic and KM pages all viewed, English in part; QR codes decode by software.
+- Not published yet.
+
+## Site opens light; daylight PDF catalog; KM catalog (2026-12-29)
 - The site opens in light mode for everyone (client request), whatever the device prefers; the header switch still turns it dark and is remembered. The splash follows.
 - PDF catalog redesigned all in light: four sunlit plaster sets rendered in Blender (`build_catalog_sets.py`, then `scripts/build-catalog-sets.mjs`), each wall painted in the colour of the pack standing in it (`scripts/build-catalog-tints.mjs`, `print-tints.json`). 50 A4 landscape pages per language. The document is `components/collection/print/Catalog.tsx`; styles in `fx/mag.css`.
 - One brand's own catalog: `/[lang]/products/print/<brand>` (not indexed, not linked). KM in Arabic is `production/catalogs/al-manar-km-catalog-ar.pdf`, 14 pages with a comparison table and its decorative finishes. Build: `node scripts/build-catalog-pdf.mjs --brand=km --lang=ar --out=../production/catalogs`.
 - Checks: 20 unit and 106 browser tests pass (16 skipped); every page viewed; all QR codes decode by software. Not printed on paper, codes not scanned with a phone.
+- Published to GitHub Pages at the client's request (snapshot `b2b5ead`, 2026-12-29). The KM PDF was sent to the client and left out of the public repository.
 
 ## PDF catalog redesigned, last sizes, larger KM decorative tubs (2026-12-29)
 - Client sizes: KM Vinyl Matt (blue) 25 kg, KM Vinyl Silk (orange) 18 kg, SISAR Decorative, SISAR Fabiano and Luxses Fabiano 1 kg (`size-updates-2026-12-29-chat.json`). Every pack now has a size.

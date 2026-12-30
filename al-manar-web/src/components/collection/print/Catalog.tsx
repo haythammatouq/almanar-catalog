@@ -2,10 +2,11 @@ import type { ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import { brand } from "@/config/brand";
 import { collection as C } from "@/content/collection";
+import { packType } from "@/content/packaging";
 import { catalogPrint as T } from "@/content/catalogPrint";
 import { about } from "@/content/company";
 import { v10 } from "@/content/v10";
-import { brandHero, brands, categories, packScale, products, sizeLabel, type CollectionProduct } from "@/data/collection";
+import { brandHero, brands, categories, realScale, products, sizeClass, sizeLabel, type CollectionProduct } from "@/data/collection";
 import { PrintButton } from "@/components/collection/PrintButton";
 import { messages, whatsappUrl } from "@/lib/whatsapp";
 import { asset } from "@/lib/asset";
@@ -24,10 +25,10 @@ const hue = (h: number) => css({ "--hue": h });
 const catsOf = (p: CollectionProduct) => p.categoryIds ?? [p.categoryId];
 const catName = (id: string, l: Locale) => categories.find((c) => c.id === id)?.name[l] ?? "";
 const allPacksOf = (list: CollectionProduct[]): Item[] => list.flatMap((p) => p.variants.map((v) => ({ p, v })));
-const biggest = (p: CollectionProduct): Item => ({ p, v: [...p.variants].sort((a, b) => packScale(b) - packScale(a))[0] });
+const biggest = (p: CollectionProduct): Item => ({ p, v: [...p.variants].sort((a, b) => realScale(b) - realScale(a))[0] });
 /** Tallest in the middle, smaller ones to either side. */
 const middle = <T,>(xs: T[]) => xs.reduce<T[]>((out, x, i) => (i % 2 ? [x, ...out] : [...out, x]), []);
-const byHeight = (xs: Item[]) => [...xs].sort((a, b) => packScale(b.v) - packScale(a.v));
+const byHeight = (xs: Item[]) => [...xs].sort((a, b) => realScale(b.v) - realScale(a.v));
 
 /**
  * The printed catalog, all in daylight: A4 landscape pages for print and for scripts/build-catalog-pdf.mjs.
@@ -50,7 +51,9 @@ export function Catalog({ l, only }: { l: Locale; only?: string }) {
 
   // front cover: three on the columns, four on the stage
   const heroes: Item[] = own ? byHeight(allPacksOf(range)) : brands.map((b) => brandHero(b.name)).filter(Boolean);
-  const back3 = middle(heroes.slice(0, 3)), front4 = heroes.slice(3, 7);
+  // a brand's own cover: its drums behind, its smaller packs in front, one tub per product
+  const back3 = middle(heroes.slice(0, 3)), rest = heroes.slice(3).filter(({ p, v }, i, all) => v.packaging !== "plastic_tub" || all.findIndex((x) => x.p === p) === i);
+  const [f1, f2] = [spot("cover", "f1", flip), spot("cover", "f2", flip)];
 
   return (
     <div className="mag" lang={l} style={hue(own ? hexHue(own.color) : 75)}>
@@ -58,8 +61,9 @@ export function Catalog({ l, only }: { l: Locale; only?: string }) {
 
       <section className="mag-page mag-cover">
         <Scene set="cover" flip={flip}>
-          {back3.map((x, i) => <Row key={x.v.id} items={[x]} l={l} width={47} max={57 * packScale(x.v)} at={spot("cover", `b${i}`, flip)} />)}
-          {front4.map((x, i) => <Row key={x.v.id} items={[x]} l={l} width={37} max={45 * packScale(x.v)} at={spot("cover", `f${i + (front4.length < 3 ? 1 : 0)}`, flip)} />)}
+          {back3.map((x, i) => <Row key={x.v.id} items={[x]} l={l} width={47} drum={57} at={spot("cover", `b${i}`, flip)} />)}
+          {own ? rest.length > 0 && <Row items={middle(rest.slice(0, 5))} l={l} width={152} drum={57} gap={3} at={[(f1[0] + f2[0]) / 2, f1[1]]} />
+            : rest.map((x, i) => <Row key={x.v.id} items={[x]} l={l} width={37} drum={45} at={spot("cover", `f${i}`, flip)} />)}
         </Scene>
         <div className="mag-cover__main">
           <p className="mag-cover__name">{brand.name[l]}</p>
@@ -97,7 +101,7 @@ export function Catalog({ l, only }: { l: Locale; only?: string }) {
             {sections.map(({ b, list }, i) => (
               <li key={b.id} style={hue(hexHue(b.color))}>
                 <a href={`#p${starts[i]}`}>
-                  <div className="mag-door" data-flatten><Row items={[brandHero(b.name)]} l={l} width={28} max={44} /></div>
+                  <div className="mag-door" data-flatten><Row items={[brandHero(b.name)]} l={l} width={28} drum={44} /></div>
                   <b lang="en" dir="ltr">{b.name}</b>
                   <em>{count(list.length, l, "products")}</em>
                   <span>{[...new Set(list.map((p) => catName(p.categoryId, l)))].join(l === "ar" ? "، " : ", ")}</span>
@@ -131,7 +135,7 @@ export function Catalog({ l, only }: { l: Locale; only?: string }) {
             if (own && !list.length) return null;
             return (
               <li key={f}>
-                <div className={`mag-swatch is-${f}`} data-flatten><i />{list[0] && <Row items={[biggest(list[0])]} l={l} width={own ? 62 : 44} max={own ? 66 : 46} />}</div>
+                <div className={`mag-swatch is-${f}`} data-flatten><i />{list[0] && <Row items={[byHeight(list.map(biggest))[0]]} l={l} width={own ? 62 : 44} drum={own ? 66 : 46} />}</div>
                 <h3>{T.finish[f].name[l]}<small lang={other(l)}>{T.finish[f].name[other(l)]}</small></h3>
                 <Sheen level={i} l={l} />
                 <p>{T.finish[f].body[l]}</p>
@@ -152,7 +156,7 @@ export function Catalog({ l, only }: { l: Locale; only?: string }) {
 
       {own && decor.length > 0 && (
         <section className="mag-page mag-opener mag-decor" id={`p${++next}`} style={hue(135)}>
-          <Scene set="step1" flip={flip}><Row items={byHeight(allPacksOf(decor))} l={l} width={258} max={64} gap={5} at={spot("step1", "floor", flip)} /></Scene>
+          <Scene set="step1" flip={flip}><Row items={byHeight(allPacksOf(decor))} l={l} width={258} drum={180} gap={5} at={spot("step1", "floor", flip)} /></Scene>
           <div className="mag-opener__head"><h2 className="is-text">{T.decor[l]}</h2></div>
           <ul className="mag-decor__list">
             {decor.map((p) => <li key={p.id}><b>{p.name[l]}</b><span>{[coloursOf(p, l), ...new Set(p.variants.map((v) => sizeLabel(v, l)))].join(l === "ar" ? "، " : ", ")}</span><p>{p.about[l][0]}</p></li>)}
@@ -169,7 +173,7 @@ export function Catalog({ l, only }: { l: Locale; only?: string }) {
             <tbody>
               {range.map((p) => (
                 <tr key={p.id} style={hue(productHue(p))}>
-                  <td className="mag-compare__pic"><div data-flatten><Row items={[biggest(p)]} l={l} width={20} max={18} /></div></td>
+                  <td className="mag-compare__pic"><div data-flatten><Row items={[biggest(p)]} l={l} width={26} drum={20} soft /></div></td>
                   <th><a href={`#p${pageOf.get(p.id)}`}>{p.name[l]}</a></th>
                   <td>{p.finish ? T.finish[p.finish].name[l] : T.decorative[l]}</td>
                   <td>{[...new Set(p.variants.map((v) => sizeLabel(v, l)))].join(l === "ar" ? "، " : ", ")}</td>
@@ -197,7 +201,7 @@ export function Catalog({ l, only }: { l: Locale; only?: string }) {
       </Page>
 
       <section className="mag-page mag-opener mag-back" style={hue(own ? productHue(heroes[0].p) : 75)}>
-        <Scene set="step1" flip={flip}><Row items={middle(byHeight(own ? range.map(biggest) : heroes))} l={l} width={own ? 210 : 236} max={56} gap={own ? 7 : 5} at={spot("step1", "floor", flip)} /></Scene>
+        <Scene set="step1" flip={flip}><Row items={middle(byHeight(own ? heroes.filter(({ v }) => v.packaging !== "plastic_tub") : heroes).slice(0, 7))} l={l} width={236} drum={56} gap={own ? 7 : 5} at={spot("step1", "floor", flip)} /></Scene>
         <div className="mag-back__main">
           <h2>{brand.name[l]}</h2>
           <p>{about.closing[l]}</p>
@@ -233,17 +237,20 @@ function Sheen({ level, l }: { level: number; l: Locale }) {
 
 /** A brand's painted wall: its name on the wall, one pack of every product on the ledge, or on two when there are many. */
 function Opener({ n, l, name, list, aside }: { n: number; l: Locale; name: string; list: CollectionProduct[]; aside: ReactNode }) {
-  const items = byHeight(list.map(biggest));
+  // every pack when they fill two ledges, otherwise one of each product
+  const packs = allPacksOf(list), every = packs.length > 9 && packs.length <= 12;
+  const items = byHeight(every ? packs : list.map(biggest));
   const two = items.length > 9;
   const flip = l !== "ar";
-  const half = Math.ceil(items.length / 2);
+  const drums = every ? items.filter(({ v }) => sizeClass(v) === "large").length : Math.floor(items.length / 2);
+  const unit = 33;
   return (
     <section className={`mag-page mag-opener ${two ? "is-two" : ""}`} id={`p${n}`}>
       <Scene set={two ? "step2" : "step1"} flip={flip}>
         {two ? <>
-          <Row items={middle(items.slice(half))} l={l} width={252} max={42} gap={5} at={spot("step2", "back", flip)} />
-          <Row items={middle(items.slice(0, half))} l={l} width={266} max={46} gap={4} at={spot("step2", "floor", flip)} />
-        </> : <Row items={middle(items)} l={l} width={250} max={items.length === 1 ? 104 : 84} gap={7} at={spot("step1", "floor", flip)} />}
+          <Row items={middle(items.slice(0, drums))} l={l} width={260} drum={every ? 64 : unit} gap={every ? 9 : 4} soft={!every} at={spot("step2", "back", flip)} />
+          <Row items={middle(items.slice(drums))} l={l} width={270} drum={every ? 64 : unit} gap={every ? 6 : 4} soft={!every} at={spot("step2", "floor", flip)} />
+        </> : <Row items={middle(items)} l={l} width={250} drum={items.length === 1 ? 104 : 84} gap={7} at={spot("step1", "floor", flip)} />}
       </Scene>
       <div className="mag-opener__head">
         <h2 lang="en" dir="ltr">{name}</h2>
@@ -257,7 +264,7 @@ function Opener({ n, l, name, list, aside }: { n: number; l: Locale; name: strin
 
 function ProductPage({ p, n, l }: { p: CollectionProduct; n: number; l: Locale }) {
   const level = p.finish ? FINISHES.indexOf(p.finish) : -1;
-  const packs = [...p.variants].sort((a, b) => packScale(a) - packScale(b));
+  const packs = [...p.variants].sort((a, b) => realScale(a) - realScale(b));
   const colours = packs.some((v) => v.shade || v.colors?.length || v.colorsNote);
   const O = other(l);
   const flip = l !== "ar";
@@ -288,7 +295,7 @@ function ProductPage({ p, n, l }: { p: CollectionProduct; n: number; l: Locale }
             <tbody>
               {packs.map((v) => (
                 <tr key={v.id}>
-                  <td>{sizeLabel(v, l)}</td><td>{T.packaging[v.packaging]?.[l]}</td>
+                  <td>{sizeLabel(v, l)}</td><td>{packType(v, l)}</td>
                   {colours && <td>{v.shade?.[l] ?? (v.colors?.length ? v.colors.map((c) => c[l]).join(l === "ar" ? "، " : ", ") : v.colorsNote ? T.table.many[l] : "—")}</td>}
                   {p.labelCode && <td dir="ltr">{p.labelCode}</td>}
                 </tr>

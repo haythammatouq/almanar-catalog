@@ -110,41 +110,26 @@ export const isConfirmed = (v: Pack) => sizeSource(v) !== null;
 /** The pack's own name, or the product's. */
 export const packName = (p: CollectionProduct, v: Pack, l: Locale) => v.name?.[l] ?? p.name[l];
 
+/** A pack's contents in kilograms; litres of paint count 1.3 each. Every pack has a size; the class is only a fallback. */
+const weight = (v: Pack) => isConfirmed(v)
+  ? v.quantity! * (v.unit === "kg" ? 1 : v.unit === "mL" ? 0.0013 : 1.3)
+  : { small: 1, medium: 5 }[v.visualSize] ?? 25;
+
+/** Height of a pack beside a 25 kg drum (1), as the real packs stand: a 5 kg pail is about 0.6 of it, a 1 kg tub under 0.4. Used in the printed catalog. */
+export const realScale = (v: Pack) => (v.packaging === "plastic_tub" ? 0.36 : Math.min(1, (weight(v) / 25) ** 0.3));
+
 /**
- * Relative on-screen height of a pack (1 = a large drum). Confirmed quantities (on the label or from the company)
- * order the tins; otherwise the packaging class from the catalog decides. This is a visual comparison of
- * pack shapes only, never a stated capacity.
+ * Relative on-screen height of a pack (1 = a 25 kg drum): the real difference, softened so the small packs stay
+ * readable on small cards. A visual comparison only, never a stated capacity.
  */
 export function packScale(v: Pack): number {
   if (v.packaging === "plastic_tub") return 0.58; // the low, wide 1 kg KM tubs: shown a little larger at the client's request (2026-12-29)
-  if (isConfirmed(v)) {
-    const q = v.unit === "mL" ? v.quantity! / 1000 : v.quantity!;
-    if (q <= 0.6) return 0.56;
-    if (q <= 1) return 0.64;
-    if (q <= 6) return v.unit === "kg" ? 0.84 : 0.8;
-    if (q <= 12) return 0.88;
-    if (q <= 16) return 0.94;
-    if (q <= 20) return 0.97;
-    return 1;
-  }
-  const tin = v.packaging.includes("metal");
-  switch (v.visualSize) {
-    case "small": return tin ? 0.62 : 0.66;
-    case "medium": return tin ? 0.8 : 0.82;
-    case "metal": return 0.8;
-    case "large-wide": return 0.94;
-    case "large-tall": return 1;
-    case "large": return tin ? 0.84 : 1;
-    default: return 0.8;
-  }
+  return Math.round((0.3 + 0.7 * realScale(v)) * 1000) / 1000;
 }
 
-/** Size class used by the filter: small packs, gallons and tins, drums and large pails. */
+/** Size class used by the filter and the pack's name: small packs, gallons and tins, drums. */
 export type SizeClass = "small" | "medium" | "large";
-export const sizeClass = (v: Pack): SizeClass => {
-  const s = packScale(v);
-  return s < 0.7 ? "small" : s < 0.9 ? "medium" : "large";
-};
+export const sizeClass = (v: Pack): SizeClass => (weight(v) < 1.6 ? "small" : weight(v) < 14 ? "medium" : "large");
 
 /** The pack's label: its size, with the colour when the product's packs differ by colour. */
 export const packLabel = (v: Pack, l: Locale) => (v.shade ? `${sizeLabel(v, l)} · ${v.shade[l]}` : sizeLabel(v, l));
